@@ -369,6 +369,7 @@ test('server.json and packages/mcp/package.json stay synchronized for Official M
     fs.readFileSync(path.join(root, 'server.json'), 'utf8')
   ) as {
     name: string;
+    description: string;
     version: string;
     packages: { registryType: string; identifier: string; version: string }[];
     remotes: { type: string; url: string }[];
@@ -386,6 +387,10 @@ test('server.json and packages/mcp/package.json stay synchronized for Official M
   ) as { version: string };
 
   assert.equal(serverJson.name, mcpPkg.mcpName);
+  assert.ok(
+    serverJson.description.length <= 100,
+    `server.json description must be <= 100 chars (got ${serverJson.description.length})`
+  );
   assert.equal(serverJson.version, mcpPkg.version);
   assert.equal(serverJson.version, SERVER_INFO.version);
   assert.equal(serverJson.version, rootPkg.version);
