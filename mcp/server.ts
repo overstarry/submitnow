@@ -4,6 +4,11 @@ import path from 'node:path';
 import readline from 'node:readline';
 import { pathToFileURL } from 'node:url';
 import {
+  inspectRedirectAndCanonical,
+  inspectRemoteSitemap,
+  inspectRobotsAndAiCrawlers,
+} from '../lib/diagnostic-runtime.ts';
+import {
   fetchRemoteSitemapEntries,
   generateSecureKey,
   submitIndexNowBatches,
@@ -20,7 +25,7 @@ export const DEFAULT_PROTOCOL_VERSION = '2025-03-26';
 
 export const SERVER_INFO = {
   name: 'submitnow',
-  version: '2.2.0',
+  version: '2.3.0',
 } as const;
 
 export type JsonRpcId = string | number | null;
@@ -160,6 +165,94 @@ export const MCP_TOOLS = [
       openWorldHint: true,
     },
   },
+  {
+    name: 'seo_inspect_sitemap',
+    description:
+      'Inspect a public XML sitemap, .xml.gz file, or nested sitemapindex and return health diagnostics (mixed hosts, HTTPS coverage, lastmod completeness, top path sections, and IndexNow readiness warnings) plus a bounded list of entries (SSRF-guarded).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        url: {
+          type: 'string',
+          description:
+            'Public http(s) URL to sitemap.xml / sitemap index, or bare domain (auto-discovers via robots.txt)',
+        },
+        maxAgeDays: {
+          type: 'number',
+          description: 'Optional lastmod lookback window in days (e.g. 1, 7, 30)',
+        },
+        maxUrls: {
+          type: 'number',
+          description:
+            'Maximum URL entries to include in the response payload (default 200, max 50000; health stats always cover all extracted URLs)',
+        },
+      },
+      required: ['url'],
+      additionalProperties: false,
+    },
+    annotations: {
+      title: 'Inspect XML Sitemap Health',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
+  },
+  {
+    name: 'seo_check_redirects',
+    description:
+      'Trace hop-by-hop HTTP redirects (up to 10 hops) under SSRF guards, detect redirect loops, temporary redirects, HTTP downgrades, and cross-host hops, and inspect HTML/HTTP canonical tags and X-Robots-Tag / meta robots noindex directives.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        url: {
+          type: 'string',
+          description: 'Public http(s) URL or domain to trace',
+        },
+      },
+      required: ['url'],
+      additionalProperties: false,
+    },
+    annotations: {
+      title: 'Check HTTP Redirects & Canonical Tags',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
+  },
+  {
+    name: 'seo_check_robots',
+    description:
+      'Audit /robots.txt (live fetch or inline text) against 9 Search & AI crawlers (Bingbot, OAI-SearchBot, Googlebot, PerplexityBot, YandexBot, GPTBot, ClaudeBot, Applebot-Extended, CCBot) using RFC 9309 rules, inspect declared Sitemap directives, and check /llms.txt.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        target: {
+          type: 'string',
+          description:
+            'Public domain or URL to fetch /robots.txt and /llms.txt from (optional when robotsTxt is provided)',
+        },
+        testPath: {
+          type: 'string',
+          description: 'URL path to test against robots.txt rules (defaults to /)',
+        },
+        robotsTxt: {
+          type: 'string',
+          description:
+            'Optional raw robots.txt content to evaluate offline without making network requests',
+        },
+      },
+      additionalProperties: false,
+    },
+    annotations: {
+      title: 'Check robots.txt, AI Crawlers & llms.txt',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
+  },
 ] as const;
 
 function negotiateProtocolVersion(requested: unknown): string {
@@ -230,6 +323,42 @@ async function callTool(
       endpointId:
         typeof args.endpointId === 'string' ? args.endpointId : undefined,
       dryRun: Boolean(args.dryRun),
+    });
+    return {
+      content: [{ type: 'text', text: JSON.stringify(result, null, 2) }],
+      isError: !result.ok,
+    };
+  }
+
+  if (name === 'seo_inspect_sitemap') {
+    const result = await inspectRemoteSitemap({
+      url: String(args.url ?? ''),
+      maxAgeDays:
+        typeof args.maxAgeDays === 'number' ? args.maxAgeDays : undefined,
+      maxUrls: typeof args.maxUrls === 'number' ? args.maxUrls : undefined,
+    });
+    return {
+      content: [{ type: 'text', text: JSON.stringify(result, null, 2) }],
+      isError: !result.ok,
+    };
+  }
+
+  if (name === 'seo_check_redirects') {
+    const result = await inspectRedirectAndCanonical({
+      url: String(args.url ?? ''),
+    });
+    return {
+      content: [{ type: 'text', text: JSON.stringify(result, null, 2) }],
+      isError: !result.ok,
+    };
+  }
+
+  if (name === 'seo_check_robots') {
+    const result = await inspectRobotsAndAiCrawlers({
+      target: typeof args.target === 'string' ? args.target : undefined,
+      testPath: typeof args.testPath === 'string' ? args.testPath : undefined,
+      robotsTxt:
+        typeof args.robotsTxt === 'string' ? args.robotsTxt : undefined,
     });
     return {
       content: [{ type: 'text', text: JSON.stringify(result, null, 2) }],

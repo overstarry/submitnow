@@ -38,12 +38,18 @@ Add to Claude Code, Cursor, Windsurf, or Antigravity:
 | `indexnow_check_key` | Verify a public `<key>.txt` file for 404s, soft-404 HTML, UTF-8 BOMs, off-host redirects, and exact body match. |
 | `indexnow_fetch_sitemap` | Fetch a public `sitemap.xml`, `.xml.gz`, or nested `<sitemapindex>` with optional `lastmod` day filtering (`maxAgeDays`). |
 | `indexnow_submit_urls` | Validate host, protocol, and subdirectory `keyLocation` scope, then submit same-host URLs (auto-chunked in 10,000-URL batches) with optional `dryRun`. |
+| `seo_inspect_sitemap` | Inspect a public XML / `.xml.gz` sitemap or nested `<sitemapindex>` and return health diagnostics (mixed hosts, HTTPS coverage, `lastmod` health, path buckets, and warnings) plus a bounded URL sample (`maxUrls`). |
+| `seo_check_redirects` | Trace hop-by-hop HTTP redirects (up to 10 hops, SSRF-guarded), detect loops, 302s, downgrades, and cross-host hops, and inspect HTML/HTTP canonical tags and `X-Robots-Tag` / `meta robots` `noindex` directives. |
+| `seo_check_robots` | Audit `/robots.txt` (live fetch or offline `robotsTxt`) against 9 Search & AI crawlers (`Bingbot`, `OAI-SearchBot`, `Googlebot`, `PerplexityBot`, `YandexBot`, `GPTBot`, `ClaudeBot`, `Applebot-Extended`, `CCBot`) using RFC 9309 rules, list declared sitemaps, and inspect `/llms.txt`. |
 
 ## CLI Usage
 
 ```bash
 npx -y -p submitnow-mcp submitnow generate-key --write
 npx -y -p submitnow-mcp submitnow check-key --host www.example.com --key "$INDEXNOW_KEY"
+npx -y -p submitnow-mcp submitnow inspect-sitemap --url https://www.example.com/sitemap.xml
+npx -y -p submitnow-mcp submitnow check-redirects --url https://example.com/old-page
+npx -y -p submitnow-mcp submitnow check-robots --target https://www.example.com --path /blog/
 npx -y -p submitnow-mcp submitnow submit --sitemap https://www.example.com/sitemap.xml --lastmod-days 7 --key "$INDEXNOW_KEY" --dry-run
 ```
 

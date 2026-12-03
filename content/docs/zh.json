@@ -1048,7 +1048,7 @@
       "AI Agent SEO 工具"
     ],
     "publishedAt": "2026-11-25",
-    "updatedAt": "2026-11-25",
+    "updatedAt": "2026-12-03",
     "sections": [
       {
         "title": "零依赖本地 CLI",
@@ -1089,6 +1089,18 @@
           {
             "title": "indexnow_submit_urls",
             "description": "校验主机、协议和子目录 keyLocation 边界，并向指定 IndexNow 端点自动分批提交。"
+          },
+          {
+            "title": "seo_inspect_sitemap",
+            "description": "抓取远程 XML / .xml.gz 站点地图及嵌套 sitemapindex，返回主机一致性、HTTPS 占比、lastmod 质量、目录分布与告警统计，并附可控上限的 URL 列表。"
+          },
+          {
+            "title": "seo_check_redirects",
+            "description": "在 SSRF 防护下逐跳追踪 HTTP 重定向（最多 10 跳），检测循环跳转、临时跳转与跨主机跳转，并解析 HTML/HTTP Canonical 标签与 X-Robots-Tag / meta robots noindex。"
+          },
+          {
+            "title": "seo_check_robots",
+            "description": "按 RFC 9309 规则测试线上或内联 robots.txt 对 9 个搜索与 AI 爬虫（Bingbot、OAI-SearchBot、Googlebot、PerplexityBot、YandexBot、GPTBot、ClaudeBot 等）的放行结果，提取声明的 Sitemap 并核查 /llms.txt。"
           }
         ]
       }
@@ -1101,7 +1113,10 @@
     "relatedTools": [
       "codeGenerator",
       "keyChecker",
-      "sitemapDiff"
+      "sitemapDiff",
+      "sitemapViewer",
+      "redirectChecker",
+      "robotsTxtChecker"
     ]
   }
 ]

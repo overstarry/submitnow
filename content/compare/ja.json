@@ -9,7 +9,7 @@
     "IndexNow MCP サーバー 比較",
     "IndexNow 自動化"
   ],
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-12-03",
   "badge": "2026 年選定ガイド・比較表",
   "title": "IndexNow 一括送信ツール・GUI・MCP サーバー徹底比較（2026 年版）",
   "shortAnswerLabel": "結論から",
@@ -33,7 +33,7 @@
         "不要",
         "対応（404・ソフト 404 HTML・UTF-8 BOM・別ホスト転送を検知）",
         "対応（.xml/.xml.gz/インデックス最大 5 万件取得、lastmod 絞り込み、1 万件超自動分割）",
-        "ホスト型 Streamable HTTP MCP (www.submitnow.dev/mcp) + npx submitnow-mcp stdio・CLI（4 ツール）",
+        "ホスト型 Streamable HTTP MCP (www.submitnow.dev/mcp) + npx submitnow-mcp stdio・CLI（7 ツール）",
         "MIT オープンソース・サーバー DB 非保存"
       ],
       [
@@ -117,7 +117,7 @@
         },
         {
           "label": "IndexNow 以外の汎用 SEO 診断ツールもまとめて MCP で使いたい",
-          "detail": "submitnow はホスト型 HTTP とローカル npx stdio の両方で IndexNow 専用 4 ツールに特化しています。汎用リダイレクト・メタ・llms.txt チェックも 1 つの MCP にまとめたい場合は Instant IndexNow の追加診断ツールが便利です。"
+          "detail": "submitnow はホスト型 HTTP とローカル npx stdio の両方で 7 つの IndexNow・SEO 診断 MCP ツール（キー生成・公開キー検証・サイトマップ取得＆健全性診断・リダイレクト＆canonical 追跡・robots.txt/AI クローラー/llms.txt 検査・自動分割送信）を提供しています。商用 SaaS が必要なのはクラウド定期クロールやチーム向け履歴保存が必要な場合のみです。"
         },
         {
           "label": "標準的な WordPress 運用や Cloudflare 利用サイト",
@@ -128,7 +128,7 @@
     {
       "heading": "submitnow の CLI・MCP サーバーは他の自動化手段とどう違うか？",
       "paragraphs": [
-        "多くの Web 専用ツールは手動フォーム止まりで、CI 化するときに検証や分割ロジックを書き直す必要があります。submitnow は Web ワークベンチ・ホスト型 Streamable HTTP MCP（/mcp）・npx submitnow-mcp stdio・cli/submitnow.ts が同一のテスト済みランタイムを共有します。",
+        "Claude Code・Cursor・Antigravity に submitnow MCP サーバーを接続すると、indexnow_generate_key・indexnow_check_key・indexnow_fetch_sitemap・indexnow_submit_urls・seo_inspect_sitemap・seo_check_redirects・seo_check_robots の 7 ツールを IDE から直接呼び出せます。",
         "Claude Code・Cursor・Antigravity に submitnow MCP サーバーを接続すると、indexnow_generate_key・indexnow_check_key・indexnow_fetch_sitemap・indexnow_submit_urls の 4 ツールを IDE から直接呼び出せます。"
       ]
     }
@@ -136,7 +136,11 @@
   "scenarios": {
     "title": "チーム・構成別のおすすめ選定表",
     "intro": "重複送信による HTTP 429 を避けつつ、運用コストを最小化する組み合わせです。",
-    "headers": ["チーム / 技術スタック", "推奨構成", "理由"],
+    "headers": [
+      "チーム / 技術スタック",
+      "推奨構成",
+      "理由"
+    ],
     "rows": [
       [
         "Next.js / Astro / Hugo のデプロイパイプライン",

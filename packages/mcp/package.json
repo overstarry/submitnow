@@ -1,7 +1,7 @@
 {
   "name": "submitnow-mcp",
-  "version": "2.2.0",
-  "description": "Zero-dependency IndexNow & AI Search (Bing, ChatGPT Search, Copilot) MCP server and CLI from submitnow.dev",
+  "version": "2.3.0",
+  "description": "Zero-dependency IndexNow, Sitemap, Redirect/Canonical & AI Crawler (robots.txt/llms.txt) MCP server and CLI from submitnow.dev",
   "mcpName": "io.github.overstarry/submitnow",
   "type": "module",
   "license": "MIT",
@@ -24,6 +24,9 @@
     "copilot",
     "seo",
     "sitemap",
+    "redirect-checker",
+    "robots-txt",
+    "llms-txt",
     "submitnow"
   ],
   "engines": {

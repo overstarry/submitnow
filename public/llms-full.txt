@@ -76,7 +76,7 @@ submitnow forwards IndexNow batch submission requests server-side to `https://ap
 - **Shopify** (`https://www.submitnow.dev/docs/integrations/shopify`): Avoid `cdn.shopify.com` off-host redirect and App Proxy subdirectory scope traps using Cloudflare O2O/Workers or Hydrogen + product webhooks.
 - **GitHub Actions** (`https://www.submitnow.dev/docs/integrations/github-actions`): Post-deploy key verification and delta-only submission with `INDEXNOW_KEY` secrets.
 - **Astro, Hugo & Static Sites** (`https://www.submitnow.dev/docs/integrations/astro-hugo`): Static key file placement and canonical trailing-slash alignment.
-- **CLI & MCP Server** (`https://www.submitnow.dev/docs/integrations/cli-and-mcp`): Connect Claude Code, Cursor, or Antigravity directly to the zero-install hosted Streamable HTTP MCP (`https://www.submitnow.dev/mcp`), run the local stdio MCP server via `npx -y submitnow-mcp` (zero hosted IP limits), or run the CLI (`npx -y -p submitnow-mcp submitnow` / `node cli/submitnow.ts`) in terminals/CI (`indexnow_generate_key`, `indexnow_check_key`, `indexnow_fetch_sitemap`, `indexnow_submit_urls`).
+- **CLI & MCP Server** (`https://www.submitnow.dev/docs/integrations/cli-and-mcp`): Connect Claude Code, Cursor, or Antigravity directly to the zero-install hosted Streamable HTTP MCP (`https://www.submitnow.dev/mcp`), run the local stdio MCP server via `npx -y submitnow-mcp` (zero hosted IP limits), or run the CLI (`npx -y -p submitnow-mcp submitnow` / `node cli/submitnow.ts`) in terminals/CI (`indexnow_generate_key`, `indexnow_check_key`, `indexnow_fetch_sitemap`, `indexnow_submit_urls`, `seo_inspect_sitemap`, `seo_check_redirects`, `seo_check_robots`).
 
 ---
 

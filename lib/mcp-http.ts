@@ -10,7 +10,9 @@ import {
 export type McpRateLimitScope =
   | 'indexnow_submit'
   | 'key_check'
-  | 'sitemap_fetch';
+  | 'sitemap_fetch'
+  | 'redirect_check'
+  | 'robots_check';
 
 export type McpRateLimitChecker = (
   scope: McpRateLimitScope
@@ -63,7 +65,18 @@ function resolveRateLimitScope(
       : {};
 
   if (toolName === 'indexnow_check_key') return 'key_check';
-  if (toolName === 'indexnow_fetch_sitemap') return 'sitemap_fetch';
+  if (
+    toolName === 'indexnow_fetch_sitemap' ||
+    toolName === 'seo_inspect_sitemap'
+  ) {
+    return 'sitemap_fetch';
+  }
+  if (toolName === 'seo_check_redirects') return 'redirect_check';
+  if (toolName === 'seo_check_robots') {
+    const hasInlineRobots =
+      typeof args.robotsTxt === 'string' && args.robotsTxt.trim().length > 0;
+    return hasInlineRobots ? null : 'robots_check';
+  }
   if (toolName === 'indexnow_submit_urls' && !args.dryRun) {
     return 'indexnow_submit';
   }

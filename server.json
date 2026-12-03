@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.overstarry/submitnow",
   "title": "submitnow — IndexNow & AI Search Indexing",
-  "description": "Free open-source IndexNow MCP server for Bing, ChatGPT Search, Copilot, Yandex, Naver, Seznam & Yep.",
-  "version": "2.2.0",
+  "description": "Free open-source IndexNow, Sitemap, Redirect/Canonical & AI Crawler (robots.txt/llms.txt) MCP server for Bing, ChatGPT Search, Copilot, Yandex, Naver, Seznam & Yep.",
+  "version": "2.3.0",
   "websiteUrl": "https://www.submitnow.dev",
   "repository": {
     "url": "https://github.com/overstarry/submitnow",
@@ -13,7 +13,7 @@
     {
       "registryType": "npm",
       "identifier": "submitnow-mcp",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"

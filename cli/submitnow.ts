@@ -4,6 +4,11 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
+  inspectRedirectAndCanonical,
+  inspectRemoteSitemap,
+  inspectRobotsAndAiCrawlers,
+} from '../lib/diagnostic-runtime.ts';
+import {
   fetchRemoteSitemapEntries,
   generateSecureKey,
   submitIndexNowBatches,
@@ -78,6 +83,15 @@ Commands:
   fetch-sitemap --url <sitemapUrl> [--lastmod-days <n>] [--json]
       Fetch a sitemap.xml, .xml.gz, or nested sitemap index and list URLs.
 
+  inspect-sitemap --url <sitemapUrl> [--lastmod-days <n>] [--max-urls <n>]
+      Inspect a sitemap and output health stats, path buckets, and IndexNow warnings as JSON.
+
+  check-redirects --url <url>
+      Trace HTTP redirect hops, canonical tags, and noindex headers as JSON.
+
+  check-robots --target <domainOrUrl> [--path <path>]
+      Evaluate robots.txt for 9 search & AI crawlers and inspect /llms.txt as JSON.
+
   submit [--key <key>] [--host <host>] [--key-location <url>]
          [--endpoint indexnow|bing|yandex|seznam|naver|yep]
          [--urls <url1> <url2>...] [--file <path>]
@@ -139,6 +153,49 @@ export async function runCli(argv: string[]): Promise<number> {
       }
     }
     return 0;
+  }
+
+  if (command === 'inspect-sitemap') {
+    const url = getStringFlag(flags, 'url') ?? '';
+    const lastmodStr = getStringFlag(flags, 'lastmod-days');
+    const maxUrlsStr = getStringFlag(flags, 'max-urls');
+    const result = await inspectRemoteSitemap({
+      url,
+      maxAgeDays: lastmodStr ? Number(lastmodStr) : null,
+      maxUrls: maxUrlsStr ? Number(maxUrlsStr) : undefined,
+    });
+    const output = JSON.stringify(result, null, 2) + '\n';
+    if (result.ok) {
+      process.stdout.write(output);
+      return 0;
+    }
+    process.stderr.write(output);
+    return 1;
+  }
+
+  if (command === 'check-redirects') {
+    const url = getStringFlag(flags, 'url') ?? '';
+    const result = await inspectRedirectAndCanonical({ url });
+    const output = JSON.stringify(result, null, 2) + '\n';
+    if (result.ok) {
+      process.stdout.write(output);
+      return result.diagnostics.readyForIndexNow ? 0 : 1;
+    }
+    process.stderr.write(output);
+    return 1;
+  }
+
+  if (command === 'check-robots') {
+    const target = getStringFlag(flags, 'target') ?? getStringFlag(flags, 'url') ?? '';
+    const testPath = getStringFlag(flags, 'path') ?? '/';
+    const result = await inspectRobotsAndAiCrawlers({ target, testPath });
+    const output = JSON.stringify(result, null, 2) + '\n';
+    if (result.ok) {
+      process.stdout.write(output);
+      return 0;
+    }
+    process.stderr.write(output);
+    return 1;
   }
 
   if (command === 'submit') {

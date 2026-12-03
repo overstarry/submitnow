@@ -9,7 +9,7 @@
     "IndexNow MCP Server 对比",
     "IndexNow 自动提交方案"
   ],
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-12-03",
   "badge": "2026 选型指南与横向矩阵",
   "title": "2026 IndexNow 批量提交工具、GUI 与 MCP Server 选型对比",
   "shortAnswerLabel": "直接给结论",
@@ -33,7 +33,7 @@
         "不需要",
         "支持（精准识别 404、软 404 HTML、UTF-8 BOM、跨主机跳转）",
         "支持（拉取 .xml/.xml.gz/嵌套索引最多 5 万条、lastmod 过滤、超 10,000 条自动分批）",
-        "托管 Streamable HTTP MCP (www.submitnow.dev/mcp) + npx submitnow-mcp 本地 stdio 与 CLI（4 工具）",
+        "托管 Streamable HTTP MCP (www.submitnow.dev/mcp) + npx submitnow-mcp stdio 与 CLI（7 个工具）",
         "MIT 开源；服务端零数据库留存"
       ],
       [
@@ -117,7 +117,7 @@
         },
         {
           "label": "需要 IndexNow 之外的泛 SEO 诊断工具合集",
-          "detail": "submitnow 专注提供 4 个核心 IndexNow MCP 工具（同时支持托管 HTTP 端点与本地 npx stdio）。如果需要在一个 MCP 内打包额外的 robots/redirect/llms.txt 通用检查器，Instant IndexNow 附带了更多泛 SEO 工具。"
+          "detail": "submitnow 已同时通过托管 HTTP 与本地 npx stdio 提供 7 个聚焦 IndexNow 与收录诊断的 MCP 工具（密钥生成、公钥核验、Sitemap 拉取与体检、重定向与 Canonical 追踪、robots.txt / AI 爬虫 / llms.txt 检测、自动分批提交）；只有在需要云端定时轮询与托管团队历史日志时才需要商业 SaaS。"
         },
         {
           "label": "常规 WordPress 博客或已深度使用 Cloudflare",
@@ -128,7 +128,7 @@
     {
       "heading": "submitnow 的 CLI 与 MCP Server 与传统网页工具有什么不同？",
       "paragraphs": [
-        "绝大多数 IndexNow 在线工具只提供手工表单，团队落地自动化时仍要自己重写去重、主机校验、子目录 keyLocation 边界检查与分批逻辑。submitnow 在 Web 工作台、托管 Streamable HTTP MCP（/mcp）、npx submitnow-mcp 本地 stdio 服务与 cli/submitnow.ts 之间共用同一套经测试的运行时内核。",
+        "在 Claude Code、Cursor 或 Antigravity 中接入 submitnow MCP Server 后，AI 助手可直接调用 indexnow_generate_key、indexnow_check_key、indexnow_fetch_sitemap、indexnow_submit_urls、seo_inspect_sitemap、seo_check_redirects 与 seo_check_robots 七个工具，发版前后一站完成体检、公网验签与增量推送。",
         "在 Claude Code、Cursor 或 Antigravity 中接入 submitnow MCP Server 后，AI 助手可直接调用 indexnow_generate_key、indexnow_check_key、indexnow_fetch_sitemap 与 indexnow_submit_urls 四个工具，发版后一句话完成公网验签与增量推送。"
       ]
     }
@@ -136,7 +136,11 @@
   "scenarios": {
     "title": "不同团队与技术栈怎么选？",
     "intro": "按站点架构匹配最简洁、不会互相冲突触发 429 限流的组合方案。",
-    "headers": ["团队 / 技术栈场景", "推荐组合", "推荐依据"],
+    "headers": [
+      "团队 / 技术栈场景",
+      "推荐组合",
+      "推荐依据"
+    ],
     "rows": [
       [
         "Next.js / Astro / Hugo 发版流水线",

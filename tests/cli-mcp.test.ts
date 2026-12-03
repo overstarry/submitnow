@@ -14,7 +14,11 @@ import {
   handleMcpOptions,
   handleMcpPost,
 } from '../lib/mcp-http.ts';
-import { handleJsonRpcMessage, MCP_TOOLS } from '../mcp/server.ts';
+import {
+  handleJsonRpcMessage,
+  MCP_TOOLS,
+  SERVER_INFO,
+} from '../mcp/server.ts';
 
 test('parseCliArgs parses commands, flags, key=value pairs, and URL lists', () => {
   const parsed = parseCliArgs([
@@ -113,7 +117,7 @@ test('MCP server handles initialize, notifications, tools/list, and tools/call c
     method: 'tools/list',
   });
   assert.ok(listRes && listRes.result);
-  assert.equal(MCP_TOOLS.length, 4);
+  assert.equal(MCP_TOOLS.length, 7);
 
   // Generate key via MCP tool call
   const genRes = await handleJsonRpcMessage({
@@ -159,18 +163,65 @@ test('MCP server handles initialize, notifications, tools/list, and tools/call c
   assert.equal(parsedSubmit.endpointUrl, 'https://www.bing.com/indexnow');
   assert.equal(parsedSubmit.submittedCount, 2);
 
-  // SSRF check via MCP tool call must fail safely
-  const ssrfRes = await handleJsonRpcMessage({
+  // SSRF checks via new diagnostic MCP tools must fail safely
+  for (const [toolName, args] of [
+    ['indexnow_fetch_sitemap', { url: 'http://127.0.0.1/sitemap.xml' }],
+    ['seo_inspect_sitemap', { url: 'http://127.0.0.1/sitemap.xml' }],
+    ['seo_check_redirects', { url: 'http://169.254.169.254/latest/meta-data/' }],
+    ['seo_check_robots', { target: 'http://127.0.0.1' }],
+  ] as const) {
+    const ssrfRes = await handleJsonRpcMessage({
+      jsonrpc: '2.0',
+      id: 5,
+      method: 'tools/call',
+      params: {
+        name: toolName,
+        arguments: args as Record<string, unknown>,
+      },
+    });
+    assert.ok(ssrfRes && ssrfRes.result);
+    assert.equal(
+      (ssrfRes.result as { isError?: boolean }).isError,
+      true,
+      `${toolName} should reject private/metadata SSRF target`
+    );
+  }
+
+  // Offline robots.txt evaluation via seo_check_robots
+  const robotsRes = await handleJsonRpcMessage({
     jsonrpc: '2.0',
-    id: 5,
+    id: 55,
     method: 'tools/call',
     params: {
-      name: 'indexnow_fetch_sitemap',
-      arguments: { url: 'http://127.0.0.1/sitemap.xml' },
+      name: 'seo_check_robots',
+      arguments: {
+        robotsTxt:
+          'User-agent: *\nAllow: /\nUser-agent: GPTBot\nDisallow: /\nSitemap: https://www.example.com/sitemap.xml',
+        testPath: '/blog/post',
+      },
     },
   });
-  assert.ok(ssrfRes && ssrfRes.result);
-  assert.equal((ssrfRes.result as { isError?: boolean }).isError, true);
+  assert.ok(robotsRes && robotsRes.result);
+  const robotsResult = robotsRes.result as {
+    isError?: boolean;
+    content: { text: string }[];
+  };
+  assert.equal(robotsResult.isError, false);
+  const robotsPayload = JSON.parse(robotsResult.content[0].text) as {
+    ok: boolean;
+    sitemaps: string[];
+    verdicts: { crawler: { id: string }; allowed: boolean }[];
+  };
+  assert.equal(robotsPayload.ok, true);
+  assert.deepEqual(robotsPayload.sitemaps, ['https://www.example.com/sitemap.xml']);
+  assert.equal(
+    robotsPayload.verdicts.find((v) => v.crawler.id === 'oaiSearchBot')?.allowed,
+    true
+  );
+  assert.equal(
+    robotsPayload.verdicts.find((v) => v.crawler.id === 'gptBot')?.allowed,
+    false
+  );
 
   // Unknown method returns JSON-RPC -32601
   const unknownRes = await handleJsonRpcMessage({
@@ -244,28 +295,60 @@ test('Streamable HTTP MCP endpoint handles GET/OPTIONS/DELETE, handshake, notifi
     result: { tools?: { name: string; annotations?: { readOnlyHint: boolean } }[] };
   }[];
   assert.equal(batchJson.length, 2);
-  assert.equal(batchJson[1].result.tools?.length, 4);
+  assert.equal(batchJson[1].result.tools?.length, 7);
   assert.equal(batchJson[1].result.tools?.[0].annotations?.readOnlyHint, true);
 
-  // Rate-limited tool call returns HTTP 429 + Retry-After
-  const limitedRes = await handleMcpPost(
+  // Rate-limited diagnostic tool calls return HTTP 429 with matching scopes
+  const seenScopes: string[] = [];
+  for (const [toolName, args, expectedScope] of [
+    ['indexnow_check_key', { host: 'example.com', key: 'abcdef1234567890' }, 'key_check'],
+    ['seo_check_redirects', { url: 'https://example.com' }, 'redirect_check'],
+    ['seo_check_robots', { target: 'https://example.com' }, 'robots_check'],
+  ] as const) {
+    const limitedRes = await handleMcpPost(
+      new Request('https://www.submitnow.dev/mcp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          jsonrpc: '2.0',
+          id: 9,
+          method: 'tools/call',
+          params: { name: toolName, arguments: args },
+        }),
+      }),
+      async (scope) => {
+        seenScopes.push(scope);
+        return { allowed: false, retryAfterSeconds: 42 };
+      }
+    );
+    assert.equal(limitedRes.status, 429);
+    assert.equal(limitedRes.headers.get('retry-after'), '42');
+    assert.equal(seenScopes[seenScopes.length - 1], expectedScope);
+  }
+
+  // Offline seo_check_robots does not consume hosted rate-limit budget
+  let offlineLimitCalled = false;
+  const offlineRes = await handleMcpPost(
     new Request('https://www.submitnow.dev/mcp', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         jsonrpc: '2.0',
-        id: 9,
+        id: 10,
         method: 'tools/call',
         params: {
-          name: 'indexnow_check_key',
-          arguments: { host: 'example.com', key: 'abcdef1234567890' },
+          name: 'seo_check_robots',
+          arguments: { robotsTxt: 'User-agent: *\nAllow: /' },
         },
       }),
     }),
-    async () => ({ allowed: false, retryAfterSeconds: 42 })
+    async () => {
+      offlineLimitCalled = true;
+      return { allowed: false, retryAfterSeconds: 60 };
+    }
   );
-  assert.equal(limitedRes.status, 429);
-  assert.equal(limitedRes.headers.get('retry-after'), '42');
+  assert.equal(offlineRes.status, 200);
+  assert.equal(offlineLimitCalled, false);
 
   // Invalid JSON returns 400 with JSON-RPC -32700
   const badRes = await handleMcpPost(
@@ -298,8 +381,14 @@ test('server.json and packages/mcp/package.json stay synchronized for Official M
     mcpName: string;
   };
 
+  const rootPkg = JSON.parse(
+    fs.readFileSync(path.join(root, 'package.json'), 'utf8')
+  ) as { version: string };
+
   assert.equal(serverJson.name, mcpPkg.mcpName);
   assert.equal(serverJson.version, mcpPkg.version);
+  assert.equal(serverJson.version, SERVER_INFO.version);
+  assert.equal(serverJson.version, rootPkg.version);
   assert.equal(serverJson.packages[0]?.identifier, mcpPkg.name);
   assert.equal(serverJson.packages[0]?.version, mcpPkg.version);
   assert.equal(serverJson.remotes[0]?.type, 'streamable-http');

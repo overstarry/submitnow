@@ -1048,7 +1048,7 @@
       "Claude Code SEO tool"
     ],
     "publishedAt": "2026-11-25",
-    "updatedAt": "2026-11-25",
+    "updatedAt": "2026-12-03",
     "sections": [
       {
         "title": "Zero-dependency local CLI",
@@ -1089,6 +1089,18 @@
           {
             "title": "indexnow_submit_urls",
             "description": "Validates host, protocol, and subdirectory keyLocation scope, then submits up to 10,000 URLs per batch to your chosen IndexNow endpoint."
+          },
+          {
+            "title": "seo_inspect_sitemap",
+            "description": "Inspects a remote XML / .xml.gz sitemap or nested sitemapindex and returns health diagnostics (mixed hosts, HTTPS coverage, lastmod quality, path buckets, warnings) plus a bounded URL sample."
+          },
+          {
+            "title": "seo_check_redirects",
+            "description": "Traces hop-by-hop HTTP redirects (up to 10 hops, SSRF-guarded), detects loops/302s/cross-host hops, and inspects HTML/HTTP canonical tags and X-Robots-Tag / meta robots noindex headers."
+          },
+          {
+            "title": "seo_check_robots",
+            "description": "Evaluates live or inline robots.txt rules against 9 Search & AI crawlers (Bingbot, OAI-SearchBot, Googlebot, PerplexityBot, YandexBot, GPTBot, ClaudeBot, Applebot-Extended, CCBot) using RFC 9309 rules, lists declared sitemaps, and audits /llms.txt."
           }
         ]
       }
@@ -1101,7 +1113,10 @@
     "relatedTools": [
       "codeGenerator",
       "keyChecker",
-      "sitemapDiff"
+      "sitemapDiff",
+      "sitemapViewer",
+      "redirectChecker",
+      "robotsTxtChecker"
     ]
   }
 ]
