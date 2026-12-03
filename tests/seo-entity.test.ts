@@ -54,6 +54,16 @@ test('llms.txt and llms-full.txt use canonical www.submitnow.dev URLs and list /
       content.includes('npx -y submitnow-mcp'),
       `${file} should advertise the local npx stdio MCP command`
     );
+    for (const toolPath of [
+      '/tools/sitemap-viewer',
+      '/tools/redirect-checker',
+      '/tools/robots-txt-checker',
+    ]) {
+      assert.ok(
+        content.includes(`https://www.submitnow.dev${toolPath}`),
+        `${file} should list ${toolPath} on canonical host`
+      );
+    }
     assert.doesNotMatch(
       content,
       /https:\/\/submitnow\.dev\b/,
@@ -174,6 +184,9 @@ test('localized i18n messages keep brand entity consistency and eliminate sitema
       'sitemapDiff',
       'codeGenerator',
       'urlNormalizer',
+      'sitemapViewer',
+      'redirectChecker',
+      'robotsTxtChecker',
     ]) {
       const toolObj = msg.Tools[toolKey] as {
         article: { relatedPosts: { slug: string }[] };

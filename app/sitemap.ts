@@ -37,7 +37,7 @@ const STATIC_ROUTES: StaticRoute[] = [
     path: '/tools',
     priority: 0.9,
     changeFrequency: 'weekly',
-    lastModified: new Date('2026-11-24'),
+    lastModified: new Date('2026-12-03'),
   },
   {
     path: '/tools/indexnow-key-generator',
@@ -74,6 +74,24 @@ const STATIC_ROUTES: StaticRoute[] = [
     priority: 0.9,
     changeFrequency: 'monthly',
     lastModified: new Date('2026-11-25'),
+  },
+  {
+    path: '/tools/sitemap-viewer',
+    priority: 0.9,
+    changeFrequency: 'monthly',
+    lastModified: new Date('2026-12-03'),
+  },
+  {
+    path: '/tools/redirect-checker',
+    priority: 0.9,
+    changeFrequency: 'monthly',
+    lastModified: new Date('2026-12-03'),
+  },
+  {
+    path: '/tools/robots-txt-checker',
+    priority: 0.9,
+    changeFrequency: 'monthly',
+    lastModified: new Date('2026-12-03'),
   },
   { path: '/about', priority: 0.5, changeFrequency: 'monthly', contentDir: 'about' },
   {

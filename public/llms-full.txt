@@ -22,6 +22,7 @@ submitnow (`https://www.submitnow.dev`) is built for independent developers, tec
 - **Hosted Fair-Use Limits (`www.submitnow.dev` Web & Streamable HTTP MCP `/mcp`)**:
   - Batch submissions: up to `10,000` same-host URLs per HTTP request (auto-chunked sequentially for larger lists); `30` batch requests / `10 min` per IP.
   - Public key file verification: `60` checks / `10 min` per IP (`8 s` timeout, SSRF-guarded).
+  - Redirect & canonical / `robots.txt` & AI crawler checks: `40` checks / `10 min` per IP (SSRF-guarded, zero database storage).
   - Remote sitemap fetch: `20` fetches / `10 min` per IP, up to `20` child sitemaps / `50,000` URLs, `10 MB` compressed / `25 MB` decompressed.
   - Browser-only utilities (Key Generator, URL Normalizer, Batch Builder, Code Generator, local Sitemap upload): unlimited; optional `localStorage` baseline holds up to `10,000` URLs.
 - **Local stdio MCP / CLI (`npx -y submitnow-mcp`) & Self-Hosted (`overstarry/submitnow`)**: Zero hosted per-IP limits; shares the identical validated runtime; MIT open-source.
@@ -92,6 +93,9 @@ submitnow forwards IndexNow batch submission requests server-side to `https://ap
 - `https://www.submitnow.dev/tools/indexnow-batch-builder`
 - `https://www.submitnow.dev/tools/sitemap-diff`
 - `https://www.submitnow.dev/tools/indexnow-code-generator`
+- `https://www.submitnow.dev/tools/sitemap-viewer`
+- `https://www.submitnow.dev/tools/redirect-checker`
+- `https://www.submitnow.dev/tools/robots-txt-checker`
 - `https://www.submitnow.dev/docs`
 - `https://www.submitnow.dev/docs/indexnow-bing-submission`
 - `https://www.submitnow.dev/docs/guides/ai-search-robots-txt`

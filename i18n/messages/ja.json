@@ -441,16 +441,21 @@
   "Tools": {
     "badge": "ブラウザ完結型の SEO ツール集",
     "title": "送信する前に URL を整える",
-    "description": "IndexNow 用の 6 ツール：キー生成と検証、URL の正規化と分割、sitemap 変更抽出、統合コード生成。",
-    "metaTitle": "無料の IndexNow・SEO インデックスツール",
-    "metaDescription": "キー、URL 正規化、バッチ、sitemap 抽出、リクエスト コードを扱う 6 つの無料 IndexNow ツール。アカウント不要、ローカル保存は選択式。",
+    "description": "IndexNow と SEO インデックス運用に特化した 9 つの無料ツール：XML サイトマップ閲覧・検証、リダイレクトと canonical 診断、robots.txt・AI クローラー検査、キー検証、URL 正規化・分割、コード生成。",
+    "metaTitle": "無料の IndexNow・サイトマップ・リダイレクト・AI クローラー SEO ツール",
+    "metaDescription": "submitnow の 9 つの無料 SEO ツール：XML サイトマップビューアー、リダイレクト＆canonical チェッカー、robots.txt＆AI クローラー検証、IndexNow キー検証、URL バッチ分割、コード生成。永久無料・登録不要。",
     "keywords": [
       "indexnow ツール",
       "indexnow キー生成",
       "indexnow キー検証",
       "サイトマップ 差分",
       "url バッチ 整理",
-      "seo ツール"
+      "seo ツール",
+      "サイトマップ ビューアー",
+      "リダイレクト チェッカー",
+      "canonical チェック",
+      "robots.txt AI クローラー 確認",
+      "llms.txt チェック"
     ],
     "openTool": "ツールを開く",
     "allTools": "すべてのツールを見る",
@@ -462,7 +467,7 @@
     "preview": {
       "eyebrow": "submitnow ツールキット",
       "title": "submitnow で IndexNow 送信前の検証と差分準備を完結",
-      "description": "キーを生成し、公開されていることを確認し、単一ホストのバッチを用意し、サイトマップの変更を抽出してから検索エンジンに通知します。"
+      "description": "サイトマップ診断、リダイレクトと canonical 検証、Bingbot・OAI-SearchBot の許可確認、IndexNow キー検証と単一ホストバッチ準備を検索エンジン通知前に完結できます。"
     },
     "principles": {
       "local": "入力はブラウザ内で処理され、submitnow が保存することはありません。",
@@ -504,6 +509,21 @@
         "title": "URL 正規化",
         "description": "IndexNow バッチ前に URL を正規化、重複排除し、任意で追跡情報を削除。",
         "shortDescription": "明示的で安全な設定で URL を整理。"
+      },
+      "sitemapViewer": {
+        "title": "サイトマップ ビューアー＆検証",
+        "description": "公開 URL やローカルの XML / .xml.gz サイトマップ（インデックス対応）を解析し、ホスト混在や lastmod を診断。セクション別に絞り込み、TXT/CSV 出力や IndexNow 送信へ直接連携します。",
+        "shortDescription": "XML サイトマップを閲覧・検証・絞り込み出力。"
+      },
+      "redirectChecker": {
+        "title": "リダイレクト＆Canonical チェッカー",
+        "description": "HTTP 301/302/307/308 の全ホップを追跡し、ループや別ホスト遷移を検出。HTML/HTTP の canonical と X-Robots-Tag noindex を確認し、正規 URL を IndexNow へ送れます。",
+        "shortDescription": "リダイレクト連鎖・ステータス・canonical を診断。"
+      },
+      "robotsTxtChecker": {
+        "title": "robots.txt＆AI クローラー診断",
+        "description": "公開中または貼り付けた robots.txt を Bingbot・OAI-SearchBot・Googlebot・PerplexityBot・YandexBot・GPTBot・ClaudeBot に対して判定し、/llms.txt とサイトマップも同時確認します。",
+        "shortDescription": "検索・AI クローラー許可と /llms.txt を一括検証。"
       }
     },
     "keyGenerator": {
@@ -1551,6 +1571,586 @@
       "cta": "submitnow 一括送信ワークベンチを開く",
       "compareLink": "IndexNow ツールを比較する",
       "pricingLink": "無料クォータ・MIT セルフホスト"
+    },
+    "sitemapViewer": {
+      "metaTitle": "無料オンライン XML サイトマップ ビューアー＆バリデーター",
+      "metaDescription": "submitnow で公開またはローカルの XML / .xml.gz サイトマップとネストされた sitemapindex を閲覧・検証・CSV 出力。ホスト混在や lastmod を診断し、IndexNow へ直接送信できます。",
+      "keywords": [
+        "sitemap viewer",
+        "xml サイトマップ 確認",
+        "サイトマップ バリデーター",
+        "サイトマップ URL 抽出",
+        "sitemap index 検査",
+        "submitnow sitemap viewer"
+      ],
+      "title": "XML サイトマップ ビューアー＆検証",
+      "description": "公開中のサイトマップ（sitemapindex や .xml.gz を含む）またはローカル XML を解析し、ホスト一貫性と lastmod 品質を診断。パス階層で絞り込んで IndexNow に直接渡せます。",
+      "privacyNote": "アップロードおよび貼り付け XML はブラウザ内で完結処理されます。公開 URL 取得は submitnow のステートレスかつ SSRF 保護されたサーバーで実行され、DB には保存されません。",
+      "tabs": {
+        "remote": "公開 URL を取得",
+        "upload": ".xml / .xml.gz をアップロード",
+        "paste": "XML を貼り付け"
+      },
+      "remoteLabel": "サイトマップ URL またはドメイン",
+      "remotePlaceholder": "https://www.example.com/sitemap.xml",
+      "remoteHelp": "直接のサイトマップ URL、sitemapindex、.xml.gz、またはドメイン名（robots.txt から自動検出）に対応しています。",
+      "fetchButton": "サイトマップを解析",
+      "fetching": "取得・解析中…",
+      "uploadPrompt": "ローカルの sitemap.xml または sitemap.xml.gz を選択",
+      "uploadHelp": "サーバーへ送信せず、ブラウザ内で安全に解凍・解析します。",
+      "pasteLabel": "XML サイトマップを貼り付け",
+      "pastePlaceholder": "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://www.example.com/</loc><lastmod>2026-12-01</lastmod></url>\n</urlset>",
+      "parseButton": "XML を解析",
+      "pastedSourceLabel": "貼り付け XML",
+      "errors": {
+        "invalidXml": "有効な <urlset> サイトマップ XML として解析できませんでした。",
+        "sitemapIndexUpload": "このファイルは <sitemapindex> です。「公開 URL を取得」で子サイトマップを自動展開するか、個別の <urlset> ファイルをアップロードしてください。"
+      },
+      "remoteErrors": {
+        "rate_limited": "レート制限（IP あたり 10 分間に 20 回）に達しました。しばらくしてから再試行してください。",
+        "invalid_url": "有効な公開ドメインまたは http(s) のサイトマップ URL を入力してください。",
+        "blocked_url": "セキュリティ保護のため、プライベート IP・ループバック・内部ネットワークはブロックされます。",
+        "http_error": "サイトマップ取得時にリモートサーバーが HTTP {status} を返しました。",
+        "invalid_xml": "取得したコンテンツは有効な XML サイトマップではありませんでした。",
+        "empty_sitemap": "解析できましたが、有効な http(s) URL が 0 件でした。",
+        "response_too_large": "安全上限（圧縮 10 MB / 展開 25 MB）を超えました。",
+        "timeout": "リモート取得がタイムアウトしました。子サイトマップ URL を直接指定してください。",
+        "fetch_failed": "リモートサーバーへ接続できませんでした。DNS・TLS・WAF 設定を確認してください。"
+      },
+      "stats": {
+        "totalUrls": "総 URL 数",
+        "fetchedFiles": "{count} 件のサイトマップを取得",
+        "hosts": "ホスト数",
+        "withLastMod": "有効な lastmod",
+        "httpsCoverage": "HTTPS 比率",
+        "httpFound": "{count} 件の HTTP URL を検出",
+        "allHttps": "100% HTTPS"
+      },
+      "healthWarningsTitle": "サイトマップ健全性・IndexNow 適合アラート",
+      "truncatedSitemapLimit": "ホスト版の上限である 20 個の子サイトマップで展開を停止しました。",
+      "truncatedUrlLimit": "ホスト版の上限である 50,000 件の重複排除 URL で抽出を停止しました。",
+      "issues": {
+        "mixed_hosts": "複数のホスト名が混在しています。IndexNow は複数ホスト送信で HTTP 422 を返すため、単一ホストに絞り込んでください。",
+        "non_https_urls": "平文の HTTP URL が含まれています。HTTPS への統一と正規化を確認してください。",
+        "missing_lastmod": "一部の URL に <lastmod> がありません。正確な更新日時は Bing・Google・差分 IndexNow 送信の優先度向上に役立ちます。",
+        "invalid_lastmod": "ISO-8601 日付として解釈できない <lastmod> が含まれています。",
+        "future_lastmod": "現在時刻より 24 時間以上未来の <lastmod> が含まれており、検索エンジンに無視される恐れがあります。",
+        "duplicate_urls": "重複した <loc> URL を除外しました。サイトマップ生成側の重複を確認してください。",
+        "invalid_locations": "空または不正な <loc> エントリをスキップしました。",
+        "exceeds_10k_batch": "10,000 件を超えています。submitnow 送信画面に渡すと 10,000 件ずつ自動で順次バッチ分割されます。"
+      },
+      "sectionsTitle": "主要パス階層（クリックで絞り込み）",
+      "clearSectionFilter": "階層フィルターを解除",
+      "searchPlaceholder": "URL やパスで絞り込み…",
+      "hostFilterLabel": "ホスト名で絞り込み",
+      "allHosts": "すべてのホスト",
+      "lastModFilterLabel": "lastmod 期間で絞り込み",
+      "lastModOptions": {
+        "all": "すべての期間",
+        "last24h": "直近 24 時間",
+        "last7d": "直近 7 日間",
+        "last30d": "直近 30 日間"
+      },
+      "sendToSubmitter": "{count} 件を IndexNow 送信画面へ送る",
+      "showingCount": "{total} 件中 {shown} 件を表示",
+      "noMatches": "条件に一致する URL がありません。",
+      "pagination": "{page} / {totalPages} ページ",
+      "prev": "前へ",
+      "next": "次へ",
+      "table": {
+        "url": "URL",
+        "lastMod": "lastmod"
+      },
+      "article": {
+        "whenToUse": {
+          "title": "submitnow サイトマップ ビューアーの活用シーン",
+          "intro": "Bing・ChatGPT Search・Google Search Console へ送信する前に公開 XML を直接点検することで、クロール予算を無駄にする生成ミスを事前に防げます。",
+          "items": [
+            {
+              "title": "ネストされた sitemapindex を一括確認",
+              "description": "WordPress・Next.js・Shopify・Astro などの子サイトマップ（最大 20 ファイル・50,000 URL）を検索可能な表に展開します。"
+            },
+            {
+              "title": "IndexNow 422（ホスト混在）の事前防止",
+              "description": "apex と www の混在やステージング URL の混入を即座に発見し、送信前に単一ホストへ整理できます。"
+            },
+            {
+              "title": "ディレクトリ階層ごとの URL 構成を把握",
+              "description": "/blog や /docs など第 1 階層ごとの件数を可視化し、テンプレート単位の収録漏れを確認できます。"
+            },
+            {
+              "title": "更新 URL の抽出と CSV 出力・即時送信",
+              "description": "24 時間 / 7 日 / 30 日の lastmod で絞り込み、TXT/CSV 出力や submitnow 本体での一括送信へシームレスに繋げられます。"
+            }
+          ]
+        },
+        "howTo": {
+          "title": "サイトマップの確認・検証手順",
+          "intro": "アカウント不要、3 ステップでサイトマップ全体を診断できます。",
+          "steps": [
+            {
+              "title": "公開 URL またはローカル XML を読み込む",
+              "description": "ドメインやサイトマップ URL（.xml / .xml.gz / sitemapindex 対応）を入力するか、ローカルファイルを読み込みます。"
+            },
+            {
+              "title": "健全性アラートと階層分布を確認する",
+              "description": "ホスト数・HTTPS 比率・lastmod 網羅率・パス分布をチェックして異常な URL を特定します。"
+            },
+            {
+              "title": "絞り込んで出力または IndexNow 送信する",
+              "description": "ホスト・階層・検索語・更新期間で絞り込み、TXT/CSV ダウンロードまたは submitnow への直接連携を行います。"
+            }
+          ]
+        },
+        "pitfalls": {
+          "title": "インデックスを阻害するサイトマップの典型的なミス",
+          "items": [
+            {
+              "title": "リダイレクト URL や非正規 URL の記載",
+              "description": "サイトマップには HTTP 200 かつ自己 canonical の URL のみを記載すべきです。submitnow のリダイレクト＆Canonical チェッカーで併せて確認できます。"
+            },
+            {
+              "title": "毎ビルド全ページに新しい <lastmod> を付与する",
+              "description": "実質的な変更がないページの lastmod を一括更新すると、検索エンジンが更新日時を信頼しなくなります。"
+            },
+            {
+              "title": "www とルートドメインの混在",
+              "description": "評価の分散を招くだけでなく、単一の IndexNow バッチ送信で HTTP 422 エラーになります。"
+            }
+          ]
+        },
+        "specTable": {
+          "title": "XML サイトマップ仕様と submitnow の処理上限",
+          "intro": "標準プロトコル上限と submitnow ホスト版のステートレス検査上限の対比です。",
+          "headers": [
+            "項目",
+            "サイトマップ標準仕様",
+            "submitnow の挙動"
+          ],
+          "rows": [
+            [
+              "1 ファイル上限",
+              "50,000 URL / 非圧縮 50 MB",
+              "最大 20 子ファイル・50,000 重複排除 URL まで展開"
+            ],
+            [
+              "圧縮形式",
+              "プレーン .xml または .xml.gz",
+              "サーバー・ブラウザ双方で .xml.gz を自動展開"
+            ],
+            [
+              "検出方法",
+              "直接 URL または robots.txt の Sitemap 指定",
+              "ドメイン入力時は robots.txt から自動検出"
+            ],
+            [
+              "IndexNow 連携",
+              "1 リクエスト最大 10,000 同ホスト URL",
+              "submitnow へワンクリック連携し 10,000 件超を自動分割"
+            ]
+          ]
+        },
+        "faq": {
+          "title": "よくある質問",
+          "items": [
+            {
+              "question": "確認したサイトマップは submitnow のサーバーに保存されますか？",
+              "answer": "保存されません。アップロードや貼り付けはブラウザ内完結で、公開 URL 取得もステートレス処理のためデータベースには一切記録されません。"
+            },
+            {
+              "question": ".xml.gz やネストされた sitemapindex にも対応していますか？",
+              "answer": "はい。公開 URL 取得では sitemapindex の子サイトマップ（最大 20 ファイル・50,000 URL）と gzip 圧縮を自動処理します。"
+            },
+            {
+              "question": "サイトマップ ビューアーと Sitemap Diff の違いは何ですか？",
+              "answer": "ビューアーは単一サイトマップの閲覧・健全性診断・階層フィルタ・CSV 出力に特化しており、Sitemap Diff は新旧 2 つのスナップショットを比較して追加・更新・削除 URL を抽出します。"
+            }
+          ]
+        },
+        "relatedPosts": [
+          {
+            "title": "IndexNow vs. Google Indexing API vs. XML サイトマップ（2026 実践ガイド）",
+            "description": "Google 向けの正確な XML サイトマップと Bing・AI 検索向けの IndexNow を両立させる設計。",
+            "slug": "/indexnow-vs-google-indexing-api"
+          },
+          {
+            "title": "Bing 向け IndexNow ガイド：キー設定・一括送信・デバッグ",
+            "description": "ホスト検証から正規 URL のバッチ送信までの手順を解説。",
+            "slug": "/indexnow-bing-submission"
+          }
+        ]
+      }
+    },
+    "redirectChecker": {
+      "metaTitle": "無料 HTTP リダイレクト＆Canonical タグチェッカー",
+      "metaDescription": "submitnow で HTTP 301/302/307/308 リダイレクトの全ホップを追跡し、ループ・別ホスト遷移・HTML/HTTP canonical・X-Robots-Tag noindex を診断できます。",
+      "keywords": [
+        "リダイレクト チェッカー",
+        "301 リダイレクト 確認",
+        "HTTP ステータス 追跡",
+        "canonical チェッカー",
+        "X-Robots-Tag 確認",
+        "submitnow リダイレクトチェッカー"
+      ],
+      "title": "HTTP リダイレクト＆Canonical チェッカー",
+      "description": "HTTP リダイレクトの全ホップ、ループ、一時リダイレクト、別ホスト遷移を可視化し、最終ページの canonical タグと noindex 指示を IndexNow 送信前に確認できます。",
+      "privacyNote": "検査は submitnow のステートレス SSRF 保護サーバーから都度実行（最大 10 ホップ・先頭 256 KB 制限）され、URL は一切保存されません。",
+      "formTitle": "URL のリダイレクト連鎖とインデックス信号を診断",
+      "formHelp": "公開 http(s) URL またはドメインを入力すると、各ホップのステータスコード・応答時間・Location・canonical・robots ヘッダーを確認できます。",
+      "urlLabel": "診断する URL",
+      "urlPlaceholder": "https://example.com/old-page",
+      "checkButton": "リダイレクトを追跡",
+      "checking": "ホップを追跡中…",
+      "errors": {
+        "rate_limited": "レート制限（IP あたり 10 分間に 40 回）に達しました。しばらくしてから再試行してください。",
+        "invalid_url": "有効な公開 URL またはドメイン名を入力してください。",
+        "blocked_url": "対象またはリダイレクト先がプライベート・ループバック・内部ネットワークのためブロックされました。",
+        "timeout": "追跡が 10 秒でタイムアウトしました。オリジンの応答を確認してください。",
+        "fetch_failed": "対象ホストへ接続できませんでした。DNS・TLS 証明書・WAF 設定を確認してください。"
+      },
+      "verdict": {
+        "clean": "正常な HTTP 200 正規ページ — IndexNow 送信可能",
+        "readyWithWarnings": "HTTP 200 に到達しましたが、リダイレクトまたは canonical に注意喚起があります",
+        "notReady": "インデックス非推奨 — ステータス・ループ・noindex を先に修正してください"
+      },
+      "summaryLine": "最終 HTTP {status} · リダイレクト {redirects} 回 · 合計 {ms} ms",
+      "copyFinalUrl": "最終 URL をコピー",
+      "submitCanonical": "正規 URL を IndexNow で送信",
+      "issues": {
+        "redirect_loop": "リダイレクトループを検出しました（訪問済み URL に戻っています）。",
+        "too_many_redirects": "最大 10 ホップを超えても最終レスポンスに到達しませんでした。",
+        "long_redirect_chain": "リダイレクトが 3 ホップ以上あります。クロール効率のため 1 ホップの 301/308 に統合してください。",
+        "temporary_redirect": "一時リダイレクト（302/303/307）が含まれます。恒久的な移転は 301/308 にしてください。",
+        "http_downgrade": "リダイレクト途中で HTTPS から HTTP へのダウングレードが発生しています。",
+        "cross_host_redirect": "別ホストへのリダイレクトが発生しています（apex → www 等）。IndexNow には最終ホストの URL を送信してください。",
+        "non_200_final": "最終ステータスが HTTP 200 OK ではないため、検索エンジンにインデックスされません。",
+        "missing_canonical": "最終ページに HTML <link rel=\"canonical\"> および HTTP Link canonical が見当たりません。",
+        "multiple_canonicals": "複数または矛盾する canonical 宣言が検出されました。",
+        "canonical_mismatch": "canonical URL が最終到達 URL と異なります。canonical URL 側を送信してください。",
+        "canonical_off_host": "canonical URL が最終ページと異なるホストを指しています。",
+        "noindex_detected": "meta robots または X-Robots-Tag に noindex が設定されているため検索結果から除外されます。"
+      },
+      "chainTitle": "HTTP リダイレクト連鎖（{count} ホップ）",
+      "signalsTitle": "最終ページの Canonical・インデックス信号",
+      "checkRobotsLink": "この URL の robots.txt と AI クローラー許可を確認",
+      "signals": {
+        "effectiveCanonical": "有効な Canonical URL",
+        "none": "未宣言",
+        "canonicalSelf": "最終 URL と一致（自己参照 canonical）。",
+        "canonicalDifferent": "最終 URL とは別の URL を指定しています。",
+        "indexability": "Robots / インデックス可否",
+        "noindexBlocked": "noindex により除外対象",
+        "indexable": "インデックス可能（noindex なし）",
+        "noRestrictions": "meta robots・X-Robots-Tag の制限なし",
+        "pageTitle": "HTML <title>",
+        "httpCanonical": "HTTP Link Canonical ヘッダー"
+      },
+      "article": {
+        "whenToUse": {
+          "title": "submitnow リダイレクト＆Canonical チェッカーの活用シーン",
+          "intro": "リダイレクト中や noindex の URL を IndexNow に送信すると、クォータを浪費し正規化の収束を遅らせます。",
+          "items": [
+            {
+              "title": "サイト移転・HTTPS 正規化の検証",
+              "description": "http:// やルートドメインが 1 ホップの 301/308 で正規 HTTPS ホストへ遷移しているか確認できます。"
+            },
+            {
+              "title": "IndexNow 403 / 422 原因の特定",
+              "description": "CDN や Shopify などの予期せぬ別ホストリダイレクトを検出し、キー検証失敗やホスト不一致を防ぎます。"
+            },
+            {
+              "title": "HTML と HTTP 両面の canonical 整合確認",
+              "description": "<link rel=\"canonical\"> と HTTP Link ヘッダーの両方を解析し、正規 URL の食い違いを検出します。"
+            },
+            {
+              "title": "見落としがちな X-Robots-Tag: noindex の検出",
+              "description": "HTML が正常でもエッジやリバースプロキシが付与した X-Robots-Tag ヘッダーでインデックスが止まる事例を即発見できます。"
+            }
+          ]
+        },
+        "howTo": {
+          "title": "送信前のリダイレクト＆canonical 検証ステップ",
+          "intro": "数秒で全ホップと最終ページのインデックス適性を確認できます。",
+          "steps": [
+            {
+              "title": "診断したい URL を入力する",
+              "description": "旧 URL・ルートドメイン・記事 URL を入力すると、submitnow が SSRF 保護下で最大 10 ホップ追跡します。"
+            },
+            {
+              "title": "各ホップのステータスとヘッダーを確認する",
+              "description": "301/308 の妥当性、ホップ数、応答時間、X-Robots-Tag などのヘッダーを確認します。"
+            },
+            {
+              "title": "検証済みの正規 URL を IndexNow 送信する",
+              "description": "HTTP 200 かつ noindex なしを確認できたら「正規 URL を IndexNow で送信」から submitnow へ渡せます。"
+            }
+          ]
+        },
+        "pitfalls": {
+          "title": "よくあるリダイレクトと canonical の落とし穴",
+          "items": [
+            {
+              "title": "2 段階リダイレクト（HTTP → apex HTTPS → www HTTPS）",
+              "description": "http://example.com から https://www.example.com へ 1 ホップの 301 で直接遷移させてください。"
+            },
+            {
+              "title": "恒久移転に 302 を残したままにする",
+              "description": "302 は Bing・Google の正規 URL 切り替えを遅らせます。恒久移転は 301 または 308 を使います。"
+            },
+            {
+              "title": "末尾スラッシュ設定の不整合によるループ",
+              "description": "CDN と Next.js / Nginx の trailingSlash 設定が競合すると 308 ループや canonical 不一致が発生します。"
+            }
+          ]
+        },
+        "specTable": {
+          "title": "HTTP ステータスとインデックスへの影響",
+          "intro": "代表的なステータスコード・ヘッダーに対する検索エンジンと submitnow の扱い。",
+          "headers": [
+            "ステータス / 信号",
+            "意味",
+            "推奨対応"
+          ],
+          "rows": [
+            [
+              "200 OK + 自己 canonical",
+              "インデックス可能な正規ページ",
+              "サイトマップ掲載および IndexNow 送信に適しています"
+            ],
+            [
+              "301 / 308 恒久リダイレクト",
+              "URL の恒久移転",
+              "1 ホップに収め、サイトマップも新 URL に更新する"
+            ],
+            [
+              "302 / 307 一時リダイレクト",
+              "一時的な転送",
+              "恒久移転であれば 301/308 に切り替える"
+            ],
+            [
+              "X-Robots-Tag: noindex",
+              "検索インデックスから除外",
+              "本番公開ページではヘッダーを削除してから送信する"
+            ]
+          ]
+        },
+        "faq": {
+          "title": "よくある質問",
+          "items": [
+            {
+              "question": "IndexNow にはリダイレクト元と正規 URL のどちらを送信すべきですか？",
+              "answer": "新規・更新ページは HTTP 200 を返す最終正規 URL を送信してください。リダイレクト元 URL は移転直後に 1 度通知して 301/308 を素早く伝える用途に限ります。"
+            },
+            {
+              "question": "HTML canonical と HTTP Link ヘッダーの両方を検査しますか？",
+              "answer": "はい。submitnow は双方を解析し、複数または不一致の canonical がある場合は警告します。"
+            },
+            {
+              "question": "localhost やプライベート IP がブロックされるのはなぜですか？",
+              "answer": "SSRF 対策として、リダイレクトの各ホップを含め接続時にプライベート・ループバック・クラウドメタデータ IP を厳格に遮断しています。"
+            }
+          ]
+        },
+        "relatedPosts": [
+          {
+            "title": "IndexNow 403 と 202 サイレント失敗の修正（Cloudflare WAF・Nginx・リダイレクト）",
+            "description": "別ホストリダイレクトやミドルウェア・WAF による検証エラーを根本解決。",
+            "slug": "/indexnow-403-waf-cloudflare-nginx-fix"
+          },
+          {
+            "title": "Bing 向け IndexNow ガイド：キー設定・一括送信・デバッグ",
+            "description": "検証済みホストと一致する正規 URL の送信ベストプラクティス。",
+            "slug": "/indexnow-bing-submission"
+          }
+        ]
+      }
+    },
+    "robotsTxtChecker": {
+      "metaTitle": "無料 robots.txt・AI クローラー・llms.txt チェッカー",
+      "metaDescription": "submitnow で公開または貼り付けた robots.txt を Bingbot・OAI-SearchBot・Googlebot・PerplexityBot・YandexBot・GPTBot・ClaudeBot に対して判定し、/llms.txt とサイトマップも診断できます。",
+      "keywords": [
+        "robots.txt チェッカー",
+        "AI クローラー チェック",
+        "llms.txt 検証",
+        "OAI-SearchBot robots.txt",
+        "Bingbot robots.txt テスト",
+        "submitnow robots.txt チェッカー"
+      ],
+      "title": "robots.txt＆AI クローラー診断",
+      "description": "RFC 9309 に基づき Bingbot・OAI-SearchBot（ChatGPT Search）・Googlebot・PerplexityBot・YandexBot・GPTBot・ClaudeBot のクロール可否を判定し、/llms.txt と宣言済みサイトマップも一括確認します。",
+      "privacyNote": "貼り付けモードはブラウザ内で 100% ローカル判定されます。公開ドメイン診断は submitnow のステートレス SSRF 保護サーバーから /robots.txt と /llms.txt を取得し、一切保存しません。",
+      "tabs": {
+        "live": "公開ドメインを診断",
+        "paste": "robots.txt を貼り付けテスト"
+      },
+      "targetLabel": "ドメインまたは URL",
+      "targetPlaceholder": "https://www.example.com",
+      "pathLabel": "テストするパス",
+      "checkButton": "クローラーを診断",
+      "checking": "robots.txt と llms.txt を取得中…",
+      "pasteLabel": "robots.txt の内容を貼り付け（ブラウザ内で即時評価）",
+      "loadSample": "AI 検索向けサンプルを読み込む",
+      "errors": {
+        "rate_limited": "レート制限（IP あたり 10 分間に 40 回）に達しました。しばらくしてから再試行してください。",
+        "invalid_url": "有効な公開ドメインまたは URL を入力してください。",
+        "blocked_url": "セキュリティ保護のため、プライベート・ループバック・内部ネットワークはブロックされます。",
+        "timeout": "/robots.txt の取得がタイムアウトしました。オリジンや CDN を確認してください。",
+        "fetch_failed": "対象ホストの /robots.txt に接続できませんでした。"
+      },
+      "notFound": "未検出",
+      "robotsMeta": "{groups} 個の User-agent グループ · {bytes} バイト",
+      "robotsDefaultAllow": "robots.txt が存在しないため、クローラーはデフォルト許可になります。",
+      "sitemapsDeclared": "宣言済みサイトマップ",
+      "sitemapsReady": "サイトマップ ビューアーでそのまま検証可能",
+      "sitemapsMissing": "robots.txt に Sitemap: 指定がありません",
+      "llmsFound": "公開中",
+      "llmsMeta": "{sections} セクション · {links} リンク",
+      "llmsMissingHint": "/llms.txt は未公開です（任意マニフェスト）",
+      "llmsBlockedWarning": "警告：Bingbot または OAI-SearchBot に対して /llms.txt がブロックされています。",
+      "matrixTitle": "検索＆AI クローラー許可マトリクス（RFC 9309）",
+      "matrixSubtitle": "RFC 9309 の最長一致優先ルールで判定します。右側のパスを変更すると再取得なしで即座に再計算されます。",
+      "testPathInline": "テストパス：",
+      "table": {
+        "crawler": "クローラー User-Agent",
+        "purpose": "用途",
+        "status": "判定",
+        "matchedRule": "一致ルール"
+      },
+      "categories": {
+        "search": "検索インデックス",
+        "ai_search": "AI 検索",
+        "ai_training": "AI 学習"
+      },
+      "allowed": "許可",
+      "blocked": "ブロック",
+      "defaultAllow": "デフォルト許可（一致する Disallow なし）",
+      "discoveredSitemapsTitle": "robots.txt で宣言されたサイトマップ",
+      "inspectSitemap": "サイトマップ ビューアーで開く",
+      "rawRobotsTitle": "取得した robots.txt",
+      "article": {
+        "whenToUse": {
+          "title": "submitnow robots.txt＆AI クローラー診断の活用シーン",
+          "intro": "IndexNow は更新を即座に通知しますが、実際のクロール時には robots.txt が優先されます。1 行の過度な Disallow が ChatGPT Search や Copilot からの露出を完全に止めてしまうことがあります。",
+          "items": [
+            {
+              "title": "AI 検索引用と AI 学習を明確に分離",
+              "description": "Bingbot と OAI-SearchBot を許可して検索流入を維持しつつ、必要に応じて GPTBot や CCBot の学習クロールだけを制御できているか確認できます。"
+            },
+            {
+              "title": "RFC 9309 のワイルドカード・最長一致を即時検証",
+              "description": "/blog/post や /api/ などのパスに対して * や $ アンカー、Allow/Disallow の優先順位をブラウザ内で即検証できます。"
+            },
+            {
+              "title": "/llms.txt の公開状態とブロック有無を確認",
+              "description": "/llms.txt がプレーンテキスト／Markdown として返り、robots.txt に誤って遮断されていないか診断します。"
+            },
+            {
+              "title": "宣言済みサイトマップの診断へワンクリック遷移",
+              "description": "robots.txt 内の全 Sitemap: 指定を抽出し、submitnow サイトマップ ビューアーでそのまま点検できます。"
+            }
+          ]
+        },
+        "howTo": {
+          "title": "検索・AI クローラー許可の確認手順",
+          "intro": "公開中の設定監査にも、デプロイ前のドラフト検証にも使えます。",
+          "steps": [
+            {
+              "title": "ドメインを入力またはドラフトを貼り付ける",
+              "description": "公開ドメインから /robots.txt と /llms.txt を同時取得するか、貼り付けモードで編集案をローカル評価します。"
+            },
+            {
+              "title": "重要パスで各クローラーの判定を確認する",
+              "description": "インラインのテストパスに /、/blog/、/docs/ などを入力し、Bingbot・OAI-SearchBot・Googlebot・PerplexityBot が許可されているか確認します。"
+            },
+            {
+              "title": "サイトマップ確認と IndexNow 送信へ繋げる",
+              "description": "正規サイトマップが宣言されていることを確認し、サイトマップ ビューアーまたは submitnow 本体から更新を通知します。"
+            }
+          ]
+        },
+        "pitfalls": {
+          "title": "AI 検索露出を損ねる robots.txt のよくあるミス",
+          "items": [
+            {
+              "title": "IndexNow を使いつつ Bingbot をブロックしている",
+              "description": "IndexNow はクロール通知に過ぎません。Bingbot が拒否されていると Bing・Copilot・ChatGPT Search への収録は進みません。"
+            },
+            {
+              "title": "OAI-SearchBot と GPTBot の混同",
+              "description": "GPTBot の拒否は学習オプトアウトですが、OAI-SearchBot まで拒否すると ChatGPT Search の引用対象から外れます。"
+            },
+            {
+              "title": "個別 User-agent ブロックが * を上書きする仕様の見落とし",
+              "description": "RFC 9309 では特定クローラー向けのブロックが存在する場合、ワイルドカード（*）の Allow/Disallow はそのクローラーに適用されません。"
+            }
+          ]
+        },
+        "specTable": {
+          "title": "submitnow が評価する主要検索・AI クローラー",
+          "intro": "検索インデックス系と学習系クローラーの役割の違いを整理しています。",
+          "headers": [
+            "User-Agent",
+            "運営元",
+            "検索・AI 露出への影響"
+          ],
+          "rows": [
+            [
+              "Bingbot",
+              "Microsoft Bing",
+              "Bing 検索・Microsoft Copilot・IndexNow 通知後の実クロールを担当"
+            ],
+            [
+              "OAI-SearchBot",
+              "OpenAI",
+              "ChatGPT Search のリアルタイム検索・引用を担当（学習とは分離）"
+            ],
+            [
+              "Googlebot",
+              "Google",
+              "Google 検索インデックスおよび AI Overviews を担当"
+            ],
+            [
+              "PerplexityBot",
+              "Perplexity",
+              "Perplexity 検索の取得・引用を担当"
+            ],
+            [
+              "GPTBot / ClaudeBot",
+              "OpenAI / Anthropic",
+              "AI モデル学習およびアシスタント向けデータ収集を担当"
+            ]
+          ]
+        },
+        "faq": {
+          "title": "よくある質問",
+          "items": [
+            {
+              "question": "GPTBot をブロックしても ChatGPT Search に掲載されますか？",
+              "answer": "はい。OpenAI は学習用の GPTBot と検索用の OAI-SearchBot を分離しているため、Bingbot と OAI-SearchBot を許可すれば検索引用を維持できます。"
+            },
+            {
+              "question": "RFC 9309 の最長一致ルールに準拠していますか？",
+              "answer": "はい。submitnow は特定 User-agent による * の上書き、最長一致パターンの優先、同一長時の Allow 優先を RFC 9309 に沿って実装しています。"
+            },
+            {
+              "question": "IndexNow を使うのに /llms.txt は必須ですか？",
+              "answer": "必須ではありませんが、簡潔な /llms.txt を公開しておくと AI アシスタントや開発エージェントが公式ドキュメントやツール一覧を正確に参照しやすくなります。"
+            }
+          ]
+        },
+        "relatedPosts": [
+          {
+            "title": "IndexNow で ChatGPT Search と Microsoft Copilot の発見を加速する GEO ガイド",
+            "description": "Bingbot・OAI-SearchBot の設定と差分 IndexNow 送信を組み合わせる実践手順。",
+            "slug": "/indexnow-chatgpt-search-copilot-geo"
+          },
+          {
+            "title": "IndexNow 403 と 202 サイレント失敗の修正（Cloudflare WAF・Nginx・リダイレクト）",
+            "description": "検索クローラーを誤遮断する WAF・ボット制御の見直し方。",
+            "slug": "/indexnow-403-waf-cloudflare-nginx-fix"
+          }
+        ]
+      }
     }
   },
   "Docs": {

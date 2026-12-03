@@ -441,16 +441,21 @@
   "Tools": {
     "badge": "浏览器优先的 SEO 工具集",
     "title": "提交之前，先把 URL 准备干净",
-    "description": "六个 IndexNow 专用工具：生成并验证 key、规范化并分批 URL、提取 sitemap 变化，以及生成接入代码。",
-    "metaTitle": "免费 IndexNow 与 SEO 收录工具",
-    "metaDescription": "六个免费的 IndexNow 工具，覆盖 key、URL 规范化、分批、sitemap 提取和请求代码。无需注册，本地保存需明确勾选。",
+    "description": "九个面向 IndexNow 与 SEO 收录链路的免费工具：在线查看与校验 XML Sitemap、追踪重定向链与 Canonical、检测 robots.txt 与 AI 爬虫权限、校验密钥、规范化分批 URL 并生成接入代码。",
+    "metaTitle": "免费 IndexNow、Sitemap、重定向与 AI 爬虫 SEO 工具",
+    "metaDescription": "submitnow 提供的九个免费 SEO 收录工具：XML Sitemap 查看器、HTTP 重定向与 Canonical 检测、robots.txt 与 AI 爬虫检测、IndexNow 密钥校验、URL 分批与代码生成。永久免费、无需登录。",
     "keywords": [
       "indexnow 工具",
       "indexnow 密钥生成",
       "indexnow 密钥校验",
       "sitemap 对比工具",
       "url 批次整理",
-      "seo 工具"
+      "seo 工具",
+      "sitemap 在线查看器",
+      "重定向检测工具",
+      "canonical 标签检查",
+      "robots.txt AI 爬虫检测",
+      "llms.txt 检测"
     ],
     "openTool": "打开工具",
     "allTools": "查看全部工具",
@@ -462,7 +467,7 @@
     "preview": {
       "eyebrow": "submitnow 工具套件",
       "title": "用 submitnow 完成提交前的密钥校验与增量准备",
-      "description": "生成密钥、确认它已生效、准备单主机批次、找出 sitemap 变化，然后再通知搜索引擎。"
+      "description": "在通知搜索引擎前，一站完成 Sitemap 体检、重定向链与 Canonical 排查、Bingbot/OAI-SearchBot 权限验证、密钥校验与单主机分批准备。"
     },
     "principles": {
       "local": "输入在你的浏览器内处理，submitnow 不会存储。",
@@ -504,6 +509,21 @@
         "title": "URL 规范化器",
         "description": "在构建 IndexNow 批次前规范化、去重并按需移除跟踪参数。",
         "shortDescription": "用明确且安全的选项清理 URL。"
+      },
+      "sitemapViewer": {
+        "title": "Sitemap 查看与校验器",
+        "description": "在线拉取或本地上传 XML / .xml.gz 站点地图及嵌套 Sitemap 索引，排查混合主机与 lastmod 健康度，按目录筛选、导出 TXT/CSV 并一键送入 IndexNow。",
+        "shortDescription": "在线查看、体检、筛选并导出 XML Sitemap。"
+      },
+      "redirectChecker": {
+        "title": "重定向链与 Canonical 检测",
+        "description": "逐跳追踪 HTTP 301/302/307/308 重定向链，识别循环跳转与跨主机跳转，检查 HTML/HTTP Canonical 标签与 X-Robots-Tag noindex，并一键提交规范 URL。",
+        "shortDescription": "逐跳追踪重定向、状态码与 Canonical 信号。"
+      },
+      "robotsTxtChecker": {
+        "title": "robots.txt 与 AI 爬虫检测",
+        "description": "测试线上或粘贴的 robots.txt 对 Bingbot、OAI-SearchBot、Googlebot、PerplexityBot、YandexBot、GPTBot、ClaudeBot 的放行结果，并核查 /llms.txt 与声明的 Sitemap。",
+        "shortDescription": "核查搜索与 AI 爬虫权限及 /llms.txt 状态。"
       }
     },
     "keyGenerator": {
@@ -1551,6 +1571,586 @@
       "cta": "打开 submitnow 批量提交工作台",
       "compareLink": "查看 IndexNow 工具对比",
       "pricingLink": "免费配额与 MIT 自托管"
+    },
+    "sitemapViewer": {
+      "metaTitle": "免费在线 XML Sitemap 查看器与校验工具",
+      "metaDescription": "使用 submitnow 在线查看、校验、筛选并导出远程或本地 XML / .xml.gz 站点地图及嵌套 Sitemap 索引，排查混合主机与 lastmod 问题，一键送入 IndexNow 批量提交。",
+      "keywords": [
+        "sitemap 查看器",
+        "xml sitemap 校验",
+        "sitemap 在线解析",
+        "sitemap url 提取",
+        "sitemap index 检查",
+        "submitnow sitemap viewer"
+      ],
+      "title": "XML Sitemap 查看与校验器",
+      "description": "在线抓取远程 Sitemap（支持嵌套 sitemapindex 与 .xml.gz）或本地解析 XML 文件，全面体检主机一致性与 lastmod 覆盖率，按目录筛选并一键送入 IndexNow 提交。",
+      "privacyNote": "本地上传与粘贴的 XML 完全在浏览器内解析；在线抓取通过 submitnow 无状态且带 SSRF 防护的服务端执行，不落盘、不存库。",
+      "tabs": {
+        "remote": "在线抓取 URL",
+        "upload": "上传 .xml / .xml.gz",
+        "paste": "粘贴 XML"
+      },
+      "remoteLabel": "Sitemap 地址或域名",
+      "remotePlaceholder": "https://www.example.com/sitemap.xml",
+      "remoteHelp": "支持直接 Sitemap URL、嵌套 sitemapindex、.xml.gz 压缩文件，或直接输入域名（自动从 robots.txt 发现）。",
+      "fetchButton": "解析 Sitemap",
+      "fetching": "正在抓取解析…",
+      "uploadPrompt": "选择本地 sitemap.xml 或 sitemap.xml.gz 文件",
+      "uploadHelp": "在浏览器本地解压与解析，不会上传到任何服务器。",
+      "pasteLabel": "粘贴 XML Sitemap 内容",
+      "pastePlaceholder": "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://www.example.com/</loc><lastmod>2026-12-01</lastmod></url>\n</urlset>",
+      "parseButton": "解析 XML",
+      "pastedSourceLabel": "粘贴的 XML",
+      "errors": {
+        "invalidXml": "无法将其解析为合法的 <urlset> Sitemap XML。",
+        "sitemapIndexUpload": "该文件是 <sitemapindex> 索引文件。请使用“在线抓取 URL”自动展开子站点地图，或上传单个子 <urlset> 文件。"
+      },
+      "remoteErrors": {
+        "rate_limited": "触发频率限制（每 IP 每 10 分钟 20 次），请稍后再试。",
+        "invalid_url": "请输入有效的公网域名或 http(s) Sitemap 地址。",
+        "blocked_url": "出于安全限制，禁止访问内网、回环或云元数据地址。",
+        "http_error": "目标服务器返回 HTTP {status}，无法读取该 Sitemap。",
+        "invalid_xml": "远程返回内容不是合法的 XML Sitemap。",
+        "empty_sitemap": "Sitemap 解析成功，但未包含任何有效的 http(s) URL。",
+        "response_too_large": "文件超过安全上限（压缩 10 MB / 解压 25 MB）。",
+        "timeout": "抓取远程 Sitemap 超时，建议直接输入某个子 Sitemap 地址重试。",
+        "fetch_failed": "无法连接目标服务器，请检查 DNS、TLS 或防火墙规则。"
+      },
+      "stats": {
+        "totalUrls": "URL 总数",
+        "fetchedFiles": "已拉取 {count} 个 Sitemap 文件",
+        "hosts": "主机数量",
+        "withLastMod": "有效 lastmod",
+        "httpsCoverage": "HTTPS 占比",
+        "httpFound": "发现 {count} 条明文 HTTP URL",
+        "allHttps": "100% HTTPS"
+      },
+      "healthWarningsTitle": "Sitemap 健康度与 IndexNow 适配提示",
+      "truncatedSitemapLimit": "托管版最多展开 20 个子 Sitemap 文件，已达到上限。",
+      "truncatedUrlLimit": "托管版最多提取 50,000 条去重 URL，已达到上限。",
+      "issues": {
+        "mixed_hosts": "检测到多个不同主机名。IndexNow 单次请求遇到混合主机将返回 HTTP 422，请先按单个主机筛选后再提交。",
+        "non_https_urls": "存在明文 HTTP URL，请确认站点是否已统一跳转 HTTPS 并更新 Sitemap 规范地址。",
+        "missing_lastmod": "部分条目缺少 <lastmod>。补全准确的更新时间有助于 Bing、Google 和增量 IndexNow 优先抓取新内容。",
+        "invalid_lastmod": "存在无法解析为标准 ISO-8601 日期的 <lastmod> 字段。",
+        "future_lastmod": "存在超过当前时间 24 小时的未来 <lastmod> 时间戳，搜索引擎可能会忽略此类标记。",
+        "duplicate_urls": "解析过程中发现并移除了重复的 <loc> URL，建议修复生成器去重逻辑。",
+        "invalid_locations": "部分 <loc> 为空或格式非法，已在解析时跳过。",
+        "exceeds_10k_batch": "当前 URL 超过 10,000 条。送入 submitnow 提交器后会自动按每批 10,000 条顺序拆分提交。"
+      },
+      "sectionsTitle": "一级目录分布（点击筛选）",
+      "clearSectionFilter": "清除目录筛选",
+      "searchPlaceholder": "按关键词或路径筛选 URL…",
+      "hostFilterLabel": "按主机筛选",
+      "allHosts": "全部主机",
+      "lastModFilterLabel": "按 lastmod 时间筛选",
+      "lastModOptions": {
+        "all": "全部时间",
+        "last24h": "最近 24 小时",
+        "last7d": "最近 7 天",
+        "last30d": "最近 30 天"
+      },
+      "sendToSubmitter": "将 {count} 条 URL 送入 IndexNow 提交",
+      "showingCount": "当前匹配 {shown} / 总计 {total} 条 URL",
+      "noMatches": "当前筛选条件下没有匹配的 URL。",
+      "pagination": "第 {page} / {totalPages} 页",
+      "prev": "上一页",
+      "next": "下一页",
+      "table": {
+        "url": "URL",
+        "lastMod": "lastmod"
+      },
+      "article": {
+        "whenToUse": {
+          "title": "什么时候使用 submitnow XML Sitemap 查看器",
+          "intro": "在向 Bing、ChatGPT Search 或 Google Search Console 提交之前，直接查看线上 XML 实际输出可以尽早暴露生成器错误，避免浪费抓取配额。",
+          "items": [
+            {
+              "title": "展开嵌套 Sitemap 索引",
+              "description": "一站式展开 WordPress、Next.js、Shopify 或 Astro 生成的多层 sitemapindex（最多 20 个子文件、50,000 条 URL）。"
+            },
+            {
+              "title": "提前规避 IndexNow 422 混合主机错误",
+              "description": "快速发现根域名与 www 混用、测试域名泄露等问题，在提交前按单一主机隔离 URL。"
+            },
+            {
+              "title": "按目录结构核查站内页面分布",
+              "description": "按一级路径（如 /blog、/docs、/tools）聚合统计，验证批量生成页是否全部进入站点地图。"
+            },
+            {
+              "title": "导出 CSV 或按更新时间精准推送",
+              "description": "按 24 小时 / 7 天 / 30 天 lastmod 筛选近期更新页面，一键导出 TXT/CSV 或直接送入 submitnow 批量提交。"
+            }
+          ]
+        },
+        "howTo": {
+          "title": "如何在线查看并校验 Sitemap",
+          "intro": "无需登录，三步完成站点地图全面体检。",
+          "steps": [
+            {
+              "title": "加载远程 Sitemap 或本地文件",
+              "description": "输入域名或 Sitemap URL（支持 .xml、.xml.gz 与 sitemapindex），或在本地上传/粘贴 XML。"
+            },
+            {
+              "title": "检查健康告警与目录分布",
+              "description": "核对主机数量、HTTPS 覆盖率、lastmod 完整度以及一级路径分布，定位异常链接。"
+            },
+            {
+              "title": "筛选后导出或送入提交器",
+              "description": "按主机、目录、关键词或更新时间过滤后，导出 TXT/CSV 或直接交由 submitnow 提交至 IndexNow。"
+            }
+          ]
+        },
+        "pitfalls": {
+          "title": "最容易拖累收录的 Sitemap 常见问题",
+          "items": [
+            {
+              "title": "把重定向页或非规范 URL 写进 Sitemap",
+              "description": "Sitemap 中应只保留返回 HTTP 200 且自规范化的 URL，可用 submitnow 重定向与 Canonical 工具逐条复核。"
+            },
+            {
+              "title": "每次构建都全量刷新 <lastmod>",
+              "description": "页面未实质修改却批量改动 lastmod，会导致搜索引擎降低对站点更新信号的信任度。"
+            },
+            {
+              "title": "混用 www 与裸域名",
+              "description": "混合主机既分散规范权重，又会在单次 IndexNow 批量提交中直接触发 HTTP 422。"
+            }
+          ]
+        },
+        "specTable": {
+          "title": "XML Sitemap 协议与 submitnow 解析规格",
+          "intro": "标准协议上限与 submitnow 托管版无状态解析能力对照。",
+          "headers": [
+            "项目",
+            "Sitemap 标准上限",
+            "submitnow 处理能力"
+          ],
+          "rows": [
+            [
+              "单文件 URL 数量",
+              "50,000 条 URL / 50 MB 未压缩",
+              "支持展开最多 20 个子文件、提取 50,000 条去重 URL"
+            ],
+            [
+              "压缩格式",
+              "纯文本 .xml 或 gzip (.xml.gz)",
+              "服务端与浏览器端均自动解压 .xml.gz"
+            ],
+            [
+              "自动发现",
+              "直接 URL 或 robots.txt Sitemap 指令",
+              "输入裸域名时自动读取 robots.txt 定位 Sitemap"
+            ],
+            [
+              "IndexNow 衔接",
+              "单次请求上限 10,000 条同主机 URL",
+              "一键送入 submitnow，超过 10,000 条自动顺序分批"
+            ]
+          ]
+        },
+        "faq": {
+          "title": "常见问题",
+          "items": [
+            {
+              "question": "submitnow 会保存我检查过的 Sitemap 或 URL 列表吗？",
+              "answer": "不会。本地上传与粘贴完全在浏览器运行，在线抓取也采用无状态处理，不会写入任何数据库。"
+            },
+            {
+              "question": "支持解析 .xml.gz 和多层嵌套的 sitemapindex 吗？",
+              "answer": "支持。在线抓取模式会自动递归展开 sitemapindex 下的子文件（最多 20 个子文件、50,000 条 URL）并自动解压 gzip。"
+            },
+            {
+              "question": "Sitemap 查看器和 Sitemap Diff 有什么区别？",
+              "answer": "Sitemap 查看器侧重于单个站点地图的结构浏览、主机/HTTPS/lastmod 健康校验与导出；Sitemap Diff 侧重于对比新旧两份快照，精准提取新增、变更和删除的 URL。"
+            }
+          ]
+        },
+        "relatedPosts": [
+          {
+            "title": "IndexNow vs. Google Indexing API vs. XML Sitemaps（2026 实战指南）",
+            "description": "用高质量 XML Sitemap 服务 Google，用 IndexNow 增量推送加速 Bing 与 AI 搜索收录。",
+            "slug": "/indexnow-vs-google-indexing-api"
+          },
+          {
+            "title": "Bing IndexNow 实战：密钥部署、批量提交与排查",
+            "description": "从验证主机到提交规范 URL，跑通端到端 IndexNow 收录流程。",
+            "slug": "/indexnow-bing-submission"
+          }
+        ]
+      }
+    },
+    "redirectChecker": {
+      "metaTitle": "免费 HTTP 重定向链与 Canonical 规范标签检测工具",
+      "metaDescription": "使用 submitnow 逐跳追踪 HTTP 301/302/307/308 重定向链，检测循环跳转、跨主机跳转、HTML/HTTP Canonical 标签及 X-Robots-Tag noindex 响应头。",
+      "keywords": [
+        "重定向检测",
+        "301 重定向链检查",
+        "http 状态码追踪",
+        "canonical 标签检测",
+        "x-robots-tag 检查",
+        "submitnow 重定向检测"
+      ],
+      "title": "HTTP 重定向链与 Canonical 检测",
+      "description": "逐跳追踪目标 URL 的全部 HTTP 重定向过程，识别循环跳转、临时重定向与跨主机跳转，并核查最终页面的 Canonical 标签与 noindex 指令，确认是否适合提交 IndexNow。",
+      "privacyNote": "检测请求由 submitnow 无状态 SSRF 防护服务端按需发起（最多追踪 10 跳、限读 256 KB 页面头部），不记录、不存储目标 URL。",
+      "formTitle": "追踪 URL 重定向链与索引信号",
+      "formHelp": "输入任意公网 http(s) URL 或域名，即可查看每一跳状态码、耗时、Location 响应头以及落地页的 Canonical 与 robots 索引信号。",
+      "urlLabel": "待检测 URL",
+      "urlPlaceholder": "https://example.com/old-page",
+      "checkButton": "开始追踪",
+      "checking": "正在逐跳追踪…",
+      "errors": {
+        "rate_limited": "触发频率限制（每 IP 每 10 分钟 40 次），请稍后再试。",
+        "invalid_url": "请输入有效的公网 URL 或域名。",
+        "blocked_url": "目标地址或重定向落点命中内网、回环或云元数据保护策略，已被拦截。",
+        "timeout": "追踪超时（10 秒），请检查源站响应速度。",
+        "fetch_failed": "无法连接目标主机，请检查 DNS、TLS 证书或防火墙拦截。"
+      },
+      "verdict": {
+        "clean": "干净的 HTTP 200 自规范页面 —— 可直接提交 IndexNow",
+        "readyWithWarnings": "最终返回 HTTP 200，但存在重定向或 Canonical 告警",
+        "notReady": "当前不适合收录 —— 请先修复状态码、循环跳转或 noindex 限制"
+      },
+      "summaryLine": "最终状态 HTTP {status} · 共 {redirects} 次重定向 · 总耗时 {ms} ms",
+      "copyFinalUrl": "复制最终 URL",
+      "submitCanonical": "通过 IndexNow 提交规范 URL",
+      "issues": {
+        "redirect_loop": "检测到重定向循环：跳转链路回到了之前已访问过的 URL。",
+        "too_many_redirects": "超过最大 10 跳重定向限制，仍未到达最终响应页面。",
+        "long_redirect_chain": "重定向链超过 2 跳。建议合并为单跳 301/308，减少抓取预算损耗。",
+        "temporary_redirect": "存在临时重定向（302/303/307）。若为永久迁移，请改为 301 或 308。",
+        "http_downgrade": "跳转过程中出现 HTTPS 降级为明文 HTTP 的情况。",
+        "cross_host_redirect": "重定向跨越了不同主机名（如裸域跳 www 或跨域）。向 IndexNow 提交时请使用最终主机 URL。",
+        "non_200_final": "最终响应不是 HTTP 200 OK，搜索引擎不会索引非 200 页面。",
+        "missing_canonical": "最终页面未声明 HTML <link rel=\"canonical\"> 或 HTTP Link canonical 响应头。",
+        "multiple_canonicals": "检测到多个不一致或重复的 Canonical 声明。",
+        "canonical_mismatch": "页面 Canonical 指向与最终落地 URL 不一致，建议优先提交 Canonical URL。",
+        "canonical_off_host": "Canonical URL 指向了与落地页不同的主机名。",
+        "noindex_detected": "在 meta robots 或 X-Robots-Tag 响应头中检测到 noindex，搜索引擎将排除该页面。"
+      },
+      "chainTitle": "HTTP 重定向链路（共 {count} 跳）",
+      "signalsTitle": "落地页 Canonical 与收录信号",
+      "checkRobotsLink": "继续检测该 URL 的 robots.txt 与 AI 爬虫权限",
+      "signals": {
+        "effectiveCanonical": "生效 Canonical URL",
+        "none": "未声明",
+        "canonicalSelf": "与最终落地 URL 一致（自规范）。",
+        "canonicalDifferent": "指向与最终落地页不同的 URL。",
+        "indexability": "Robots / 可索引性",
+        "noindexBlocked": "被 noindex 阻止收录",
+        "indexable": "允许索引（未发现 noindex）",
+        "noRestrictions": "未设置 meta robots 或 X-Robots-Tag 限制",
+        "pageTitle": "页面 <title>",
+        "httpCanonical": "HTTP Link Canonical 响应头"
+      },
+      "article": {
+        "whenToUse": {
+          "title": "什么时候使用 submitnow 重定向与 Canonical 检测",
+          "intro": "把发生重定向或带有 noindex 的链接批量送进 IndexNow 会浪费配额并拖慢搜索引擎的规范化收敛。",
+          "items": [
+            {
+              "title": "验证改版迁移与 HTTPS 规范跳转",
+              "description": "确认 http:// 与裸域是否通过单跳 301/308 直达目标 HTTPS 规范主机，避免多跳链条。"
+            },
+            {
+              "title": "排查 IndexNow 403 与 422 跨主机陷阱",
+              "description": "定位 CDN 或 Shopify 托管引发的意外跨主机跳转，防止密钥校验失败或主机不匹配。"
+            },
+            {
+              "title": "核对 Canonical 与最终 URL 一致性",
+              "description": "同时解析 HTML <link rel=\"canonical\"> 与 HTTP Link 响应头，确保提交的是真正规范地址。"
+            },
+            {
+              "title": "排查隐蔽的 X-Robots-Tag: noindex",
+              "description": "预览环境或反向代理常在 HTTP 响应头残留 noindex，即便 HTML 源码正常也会导致页面不被收录。"
+            }
+          ]
+        },
+        "howTo": {
+          "title": "如何在提交前排查重定向与 Canonical",
+          "intro": "几秒内追踪完整跳转链路并确认最终可提交地址。",
+          "steps": [
+            {
+              "title": "输入待检测 URL",
+              "description": "粘贴旧页面、裸域或目标文章链接，submitnow 会在严格 SSRF 防护下最多追踪 10 跳。"
+            },
+            {
+              "title": "逐跳核查状态码与响应头",
+              "description": "查看 301/308 持久性、跳转次数、每跳耗时以及 X-Robots-Tag、Cache-Control 等关键头信息。"
+            },
+            {
+              "title": "一键提交规范 URL",
+              "description": "若最终返回 HTTP 200 且无 noindex，可直接点击“通过 IndexNow 提交规范 URL”送入 submitnow。"
+            }
+          ]
+        },
+        "pitfalls": {
+          "title": "常见重定向与 Canonical 隐患",
+          "items": [
+            {
+              "title": "两跳链（HTTP → 裸域 HTTPS → www HTTPS）",
+              "description": "应直接从 http://example.com 单跳 301 至 https://www.example.com，避免多余中间跳转。"
+            },
+            {
+              "title": "永久迁移误用 302 临时跳转",
+              "description": "302 会延缓 Bing 与 Google 的权重与规范地址切换，永久迁移务必使用 301 或 308。"
+            },
+            {
+              "title": "尾部斜杠导致的跳转循环",
+              "description": "CDN 与 Next.js/Nginx 的 trailingSlash 配置冲突常引发 308 死循环或 Canonical 偏差。"
+            }
+          ]
+        },
+        "specTable": {
+          "title": "常见 HTTP 状态与收录影响速查",
+          "intro": "搜索引擎及 submitnow 对典型状态码与响应信号的判定标准。",
+          "headers": [
+            "状态 / 信号",
+            "含义",
+            "建议动作"
+          ],
+          "rows": [
+            [
+              "200 OK + 自规范 Canonical",
+              "最终可索引页面",
+              "可安全写入 Sitemap 并提交至 IndexNow"
+            ],
+            [
+              "301 / 308 永久重定向",
+              "URL 永久迁移",
+              "控制在 1 跳以内，并同步更新 Sitemap 为最终 URL"
+            ],
+            [
+              "302 / 307 临时重定向",
+              "临时跳转",
+              "若为永久迁移请尽快改为 301/308"
+            ],
+            [
+              "X-Robots-Tag: noindex",
+              "禁止搜索引擎收录",
+              "生产页面上线前移除该响应头"
+            ]
+          ]
+        },
+        "faq": {
+          "title": "常见问题",
+          "items": [
+            {
+              "question": "应该向 IndexNow 提交重定向前的旧 URL 还是最终 Canonical URL？",
+              "answer": "新发布或更新的内容应直接提交返回 HTTP 200 的最终 Canonical URL；旧 URL 仅在迁移完成后通知一次，帮助搜索引擎尽快发现 301/308。"
+            },
+            {
+              "question": "这个工具会同时检查 HTML Canonical 和 HTTP Link 头吗？",
+              "answer": "会的。submitnow 同时解析 HTML <link rel=\"canonical\"> 与 RFC 8288 HTTP Link canonical 响应头，并在出现冲突时给出告警。"
+            },
+            {
+              "question": "为什么内网地址和 localhost 会被拦截？",
+              "answer": "每一跳都会在建立 TCP 连接前做 DNS 与保留 IP 段校验，防止通过重定向链绕过 SSRF 防护。"
+            }
+          ]
+        },
+        "relatedPosts": [
+          {
+            "title": "彻底排查 IndexNow 403 与静默 202 丢弃（Cloudflare WAF、Nginx 与重定向）",
+            "description": "定位跨主机跳转、中间件拦截和 WAF 挑战导致的验证失败。",
+            "slug": "/indexnow-403-waf-cloudflare-nginx-fix"
+          },
+          {
+            "title": "Bing IndexNow 实战：密钥部署、批量提交与排查",
+            "description": "确保提交的规范 URL 与已验证主机严格一致。",
+            "slug": "/indexnow-bing-submission"
+          }
+        ]
+      }
+    },
+    "robotsTxtChecker": {
+      "metaTitle": "免费 robots.txt、AI 爬虫与 llms.txt 检测工具",
+      "metaDescription": "使用 submitnow 测试线上或自定义 robots.txt 对 Bingbot、OAI-SearchBot、Googlebot、PerplexityBot、YandexBot、GPTBot、ClaudeBot 的抓取权限，并核查 /llms.txt 与 Sitemap。",
+      "keywords": [
+        "robots.txt 检测",
+        "AI 爬虫检测",
+        "llms.txt 检查",
+        "OAI-SearchBot 检测",
+        "Bingbot robots.txt 测试",
+        "submitnow robots.txt 检测"
+      ],
+      "title": "robots.txt 与 AI 爬虫权限检测",
+      "description": "按 RFC 9309 规则核查 Bingbot、OAI-SearchBot（ChatGPT Search）、Googlebot、PerplexityBot、YandexBot、GPTBot 与 ClaudeBot 对任意路径的访问权限，并同步检查 /llms.txt 与声明的 Sitemap。",
+      "privacyNote": "粘贴测试模式 100% 在浏览器本地计算；线上域名检测通过 submitnow 无状态 SSRF 防护服务端读取 /robots.txt 与 /llms.txt，不做任何存储。",
+      "tabs": {
+        "live": "检测线上域名",
+        "paste": "本地粘贴测试"
+      },
+      "targetLabel": "目标域名或 URL",
+      "targetPlaceholder": "https://www.example.com",
+      "pathLabel": "测试路径",
+      "checkButton": "检测爬虫权限",
+      "checking": "正在拉取 robots.txt 与 llms.txt…",
+      "pasteLabel": "粘贴 robots.txt 内容（浏览器内实时计算）",
+      "loadSample": "加载 AI 搜索示例",
+      "errors": {
+        "rate_limited": "触发频率限制（每 IP 每 10 分钟 40 次），请稍后再试。",
+        "invalid_url": "请输入有效的公网域名或 URL。",
+        "blocked_url": "出于安全限制，禁止检测内网、回环或云元数据地址。",
+        "timeout": "获取 /robots.txt 超时，请检查源站或 CDN 可用性。",
+        "fetch_failed": "无法访问目标主机的 /robots.txt。"
+      },
+      "notFound": "未找到",
+      "robotsMeta": "{groups} 个 User-agent 规则组 · {bytes} 字节",
+      "robotsDefaultAllow": "未检测到 robots.txt，爬虫默认全部放行。",
+      "sitemapsDeclared": "声明的 Sitemap",
+      "sitemapsReady": "可一键转入 Sitemap 查看器体检",
+      "sitemapsMissing": "robots.txt 中未声明 Sitemap: 指令",
+      "llmsFound": "已发布",
+      "llmsMeta": "{sections} 个章节 · {links} 条链接",
+      "llmsMissingHint": "未在 /llms.txt 发现面向 AI 的站点目录（可选项）",
+      "llmsBlockedWarning": "警告：robots.txt 阻止了 Bingbot 或 OAI-SearchBot 访问 /llms.txt。",
+      "matrixTitle": "搜索与 AI 爬虫放行矩阵（RFC 9309）",
+      "matrixSubtitle": "严格按 RFC 9309 最长匹配优先规则判定。修改右侧路径即可在浏览器内即时重算，无需重复请求源站。",
+      "testPathInline": "实时测试路径：",
+      "table": {
+        "crawler": "爬虫 User-Agent",
+        "purpose": "用途分类",
+        "status": "访问判定",
+        "matchedRule": "命中规则"
+      },
+      "categories": {
+        "search": "传统搜索索引",
+        "ai_search": "AI 实时搜索",
+        "ai_training": "AI 模型训练"
+      },
+      "allowed": "允许抓取",
+      "blocked": "已拦截",
+      "defaultAllow": "默认放行（无匹配的 Disallow）",
+      "discoveredSitemapsTitle": "robots.txt 中声明的 Sitemap",
+      "inspectSitemap": "在 Sitemap 查看器中打开",
+      "rawRobotsTitle": "已拉取的 robots.txt 原文",
+      "article": {
+        "whenToUse": {
+          "title": "什么时候使用 submitnow robots.txt 与 AI 爬虫检测",
+          "intro": "IndexNow 负责把更新第一时间通知给 Bing 与合作引擎，但真正抓取页面前爬虫仍会遵守 robots.txt。一条过宽的 Disallow 规则就可能让站点在 ChatGPT Search 与 Copilot 中彻底隐身。",
+          "items": [
+            {
+              "title": "精准区分“AI 搜索引用”与“AI 模型训练”",
+              "description": "验证是否已放行 Bingbot 与 OAI-SearchBot 以获取搜索曝光，同时按需拦截 GPTBot 或 CCBot 训练抓取。"
+            },
+            {
+              "title": "按 RFC 9309 验证通配符与最长匹配优先级",
+              "description": "即时测试 /blog/post 或 /api/ 等具体路径在 Allow/Disallow、* 通配符与 $ 结尾锚点下的真实命中结果。"
+            },
+            {
+              "title": "核查 /llms.txt 可发现性",
+              "description": "确认 /llms.txt 返回纯文本/Markdown、包含有效链接，且未被 robots.txt 误拦。"
+            },
+            {
+              "title": "直连 Sitemap 体检工作流",
+              "description": "自动提取 robots.txt 中声明的全部 Sitemap 地址，一键跳转至 submitnow Sitemap 查看器。"
+            }
+          ]
+        },
+        "howTo": {
+          "title": "如何排查站点的搜索与 AI 爬虫权限",
+          "intro": "在线核查线上配置，或在上线前本地粘贴草稿进行回归测试。",
+          "steps": [
+            {
+              "title": "输入域名或粘贴规则草稿",
+              "description": "在线拉取目标站点的 /robots.txt 与 /llms.txt，或切换到“本地粘贴测试”离线验证新规则。"
+            },
+            {
+              "title": "测试核心业务路径",
+              "description": "在实时路径框中输入 /、/blog/、/docs/ 等页面路径，确认 Bingbot、OAI-SearchBot、Googlebot、PerplexityBot 均处于放行状态。"
+            },
+            {
+              "title": "核验 Sitemap 声明并衔接 IndexNow",
+              "description": "确保规范 Sitemap 已写入 robots.txt，随后点击打开 Sitemap 查看器或通过 submitnow 推送更新。"
+            }
+          ]
+        },
+        "pitfalls": {
+          "title": "最常见且容易忽视的 robots.txt 配置坑",
+          "items": [
+            {
+              "title": "接了 IndexNow 却拦截了 Bingbot",
+              "description": "IndexNow 只是即时抓取提示。若 robots.txt 拦截 Bingbot，Bing、Copilot 与 ChatGPT Search 仍无法抓取内容。"
+            },
+            {
+              "title": "混淆 OAI-SearchBot 与 GPTBot",
+              "description": "拦截 GPTBot 仅退出模型训练；若误拦 OAI-SearchBot，会直接导致页面无法出现在 ChatGPT Search 引用中。"
+            },
+            {
+              "title": "忽略特定 User-agent 分组会完全覆盖 * 规则",
+              "description": "按 RFC 9309，一旦文件里为某个爬虫单独写了 User-agent 分组，该爬虫将不再继承 User-agent: * 中的 Allow/Disallow 规则。"
+            }
+          ]
+        },
+        "specTable": {
+          "title": "submitnow 检测的核心搜索与 AI 爬虫说明",
+          "intro": "理清不同 User-agent 对应的搜索收录与模型训练职责边界。",
+          "headers": [
+            "User-Agent",
+            "所属方",
+            "对搜索与 AI 发现的影响"
+          ],
+          "rows": [
+            [
+              "Bingbot",
+              "Microsoft Bing",
+              "驱动 Bing 搜索、Microsoft Copilot 以及 IndexNow 推送后的实际抓取"
+            ],
+            [
+              "OAI-SearchBot",
+              "OpenAI",
+              "负责 ChatGPT Search 实时网页检索与引用（独立于训练爬虫）"
+            ],
+            [
+              "Googlebot",
+              "Google",
+              "负责 Google 搜索索引与 AI Overviews"
+            ],
+            [
+              "PerplexityBot",
+              "Perplexity",
+              "负责 Perplexity 答案引擎检索与来源引用"
+            ],
+            [
+              "GPTBot / ClaudeBot",
+              "OpenAI / Anthropic",
+              "用于大模型训练与通用语料采集"
+            ]
+          ]
+        },
+        "faq": {
+          "title": "常见问题",
+          "items": [
+            {
+              "question": "拦截 GPTBot 后，ChatGPT Search 还能引用我的网站吗？",
+              "answer": "可以。OpenAI 将训练爬虫 GPTBot 与搜索爬虫 OAI-SearchBot 分离。只要放行 Bingbot 与 OAI-SearchBot，即可在退出训练的同时保留 ChatGPT Search 曝光。"
+            },
+            {
+              "question": "submitnow 是否严格遵循 RFC 9309 最长匹配规则？",
+              "answer": "是的。工具严格按 RFC 9309 执行专属 User-agent 覆盖通配符 *、最长匹配路径优先以及等长时 Allow 优先于 Disallow 的判定逻辑。"
+            },
+            {
+              "question": "使用 IndexNow 必须配置 /llms.txt 吗？",
+              "answer": "不是必须项，但发布结构清晰的 /llms.txt 能帮助 AI 助手与编码代理更快定位你的权威文档与核心工具页。"
+            }
+          ]
+        },
+        "relatedPosts": [
+          {
+            "title": "如何用 IndexNow 加速 ChatGPT Search 与 Microsoft Copilot 收录（GEO 指南）",
+            "description": "结合 Bingbot / OAI-SearchBot 规则与增量推送，打通 AI 搜索发现链路。",
+            "slug": "/indexnow-chatgpt-search-copilot-geo"
+          },
+          {
+            "title": "彻底排查 IndexNow 403 与静默 202 丢弃（Cloudflare WAF、Nginx 与重定向）",
+            "description": "排查误拦搜索引擎爬虫的 WAF 与防火墙策略。",
+            "slug": "/indexnow-403-waf-cloudflare-nginx-fix"
+          }
+        ]
+      }
     }
   },
   "Docs": {

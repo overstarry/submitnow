@@ -8,7 +8,7 @@ export type ToolEvent =
   | {
       name: "tool_handoff";
       toolId: string;
-      action: "open_submitter";
+      action: "open_submitter" | "open_tool";
       value: number;
     }
   | {

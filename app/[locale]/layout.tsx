@@ -9,6 +9,7 @@ import { TailwindIndicator } from "@/components/TailwindIndicator";
 import { siteConfig } from "@/config/site";
 import { DEFAULT_LOCALE, Locale, routing } from "@/i18n/routing";
 import { constructMetadata } from "@/lib/metadata";
+import { TOOLS } from "@/lib/tools";
 import { cn } from "@/lib/utils";
 import "@/styles/globals.css";
 import "@/styles/loading.css";
@@ -50,14 +51,8 @@ function pickClientMessages(messages: Record<string, unknown>) {
   const trimmedTools: Record<string, unknown> = {};
   if (tools) {
     if (tools.common) trimmedTools.common = tools.common;
-    for (const toolKey of [
-      "keyGenerator",
-      "keyChecker",
-      "urlNormalizer",
-      "batchBuilder",
-      "sitemapDiff",
-      "codeGenerator",
-    ]) {
+    for (const tool of TOOLS) {
+      const toolKey = tool.id;
       const toolNs = tools[toolKey] as Record<string, unknown> | undefined;
       if (toolNs) {
         // Strip server-only long-form article prose and SEO metadata from

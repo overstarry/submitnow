@@ -43,6 +43,34 @@ export type SafeFetchResult = {
   truncated: boolean;
 };
 
+export type SafeFetchHop = {
+  hop: number;
+  url: string;
+  status: number;
+  location: string | null;
+  resolvedNextUrl: string | null;
+  durationMs: number;
+  contentType: string | null;
+  server: string | null;
+  cacheControl: string | null;
+  xRobotsTag: string | null;
+  linkHeader: string | null;
+};
+
+export type SafeFetchTraceResult = {
+  initialUrl: string;
+  finalUrl: string;
+  hops: SafeFetchHop[];
+  redirectCount: number;
+  loopDetected: boolean;
+  maxRedirectsExceeded: boolean;
+  finalStatus: number;
+  ok: boolean;
+  headers: Headers;
+  bytes: Uint8Array;
+  truncated: boolean;
+};
+
 const BLOCKED_HOSTNAMES = new Set([
   'localhost',
   'localhost.localdomain',
@@ -314,7 +342,7 @@ function toWebHeaders(rawHeaders: http.IncomingHttpHeaders): Headers {
 }
 
 type HopResult =
-  | { kind: 'redirect'; location: string }
+  | { kind: 'redirect'; status: number; headers: Headers; location: string }
   | {
       kind: 'response';
       status: number;
@@ -374,7 +402,7 @@ function fetchSingleHop(
 
         if (status >= 300 && status < 400 && location) {
           res.resume();
-          finishResolve({ kind: 'redirect', location });
+          finishResolve({ kind: 'redirect', status, headers, location });
           return;
         }
 
@@ -489,6 +517,136 @@ export async function safeFetch(
         ok: outcome.status >= 200 && outcome.status < 300,
         headers: outcome.headers,
         finalUrl: currentUrl.toString(),
+        bytes: outcome.bytes,
+        truncated: outcome.truncated,
+      };
+    }
+
+    throw new SafeFetchError('too_many_redirects');
+  } catch (error) {
+    if (error instanceof SafeFetchError) throw error;
+    if (error instanceof Error && error.name === 'AbortError') {
+      throw new SafeFetchError('timeout');
+    }
+    throw new SafeFetchError('fetch_failed');
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * Traces every HTTP redirect hop for a public URL under the same connect-time
+ * DNS validation and bounded response controls as `safeFetch`.
+ */
+export async function traceSafeFetch(
+  initialUrl: URL,
+  options: SafeFetchOptions
+): Promise<SafeFetchTraceResult> {
+  const maxRedirects = options.maxRedirects ?? 10;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), options.timeoutMs);
+
+  let currentUrl = new URL(initialUrl.toString());
+  const hops: SafeFetchHop[] = [];
+  const visited = new Set<string>([currentUrl.toString()]);
+
+  try {
+    for (let hop = 0; hop <= maxRedirects; hop += 1) {
+      const startedAt = Date.now();
+      const outcome = await fetchSingleHop(currentUrl, options, controller.signal);
+      const durationMs = Math.max(0, Date.now() - startedAt);
+
+      if (outcome.kind === 'redirect') {
+        let nextUrl: URL;
+        try {
+          nextUrl = new URL(outcome.location, currentUrl);
+        } catch {
+          throw new SafeFetchError('blocked_url');
+        }
+
+        if (!validatePublicHttpUrlSyntax(nextUrl)) {
+          throw new SafeFetchError(
+            'blocked_url',
+            'Redirect target is not a permitted public HTTP(S) address.'
+          );
+        }
+
+        const nextUrlString = nextUrl.toString();
+        hops.push({
+          hop: hop + 1,
+          url: currentUrl.toString(),
+          status: outcome.status,
+          location: outcome.location,
+          resolvedNextUrl: nextUrlString,
+          durationMs,
+          contentType: outcome.headers.get('content-type'),
+          server: outcome.headers.get('server'),
+          cacheControl: outcome.headers.get('cache-control'),
+          xRobotsTag: outcome.headers.get('x-robots-tag'),
+          linkHeader: outcome.headers.get('link'),
+        });
+
+        if (visited.has(nextUrlString)) {
+          return {
+            initialUrl: initialUrl.toString(),
+            finalUrl: nextUrlString,
+            hops,
+            redirectCount: hops.length,
+            loopDetected: true,
+            maxRedirectsExceeded: false,
+            finalStatus: outcome.status,
+            ok: false,
+            headers: outcome.headers,
+            bytes: new Uint8Array(),
+            truncated: false,
+          };
+        }
+
+        if (hop === maxRedirects) {
+          return {
+            initialUrl: initialUrl.toString(),
+            finalUrl: nextUrlString,
+            hops,
+            redirectCount: hops.length,
+            loopDetected: false,
+            maxRedirectsExceeded: true,
+            finalStatus: outcome.status,
+            ok: false,
+            headers: outcome.headers,
+            bytes: new Uint8Array(),
+            truncated: false,
+          };
+        }
+
+        visited.add(nextUrlString);
+        currentUrl = nextUrl;
+        continue;
+      }
+
+      hops.push({
+        hop: hop + 1,
+        url: currentUrl.toString(),
+        status: outcome.status,
+        location: null,
+        resolvedNextUrl: null,
+        durationMs,
+        contentType: outcome.headers.get('content-type'),
+        server: outcome.headers.get('server'),
+        cacheControl: outcome.headers.get('cache-control'),
+        xRobotsTag: outcome.headers.get('x-robots-tag'),
+        linkHeader: outcome.headers.get('link'),
+      });
+
+      return {
+        initialUrl: initialUrl.toString(),
+        finalUrl: currentUrl.toString(),
+        hops,
+        redirectCount: Math.max(0, hops.length - 1),
+        loopDetected: false,
+        maxRedirectsExceeded: false,
+        finalStatus: outcome.status,
+        ok: outcome.status >= 200 && outcome.status < 300,
+        headers: outcome.headers,
         bytes: outcome.bytes,
         truncated: outcome.truncated,
       };

@@ -6,7 +6,9 @@ export type RateLimitScope =
   | 'newsletter'
   | 'indexnow_submit'
   | 'key_check'
-  | 'sitemap_fetch';
+  | 'sitemap_fetch'
+  | 'redirect_check'
+  | 'robots_check';
 
 type ScopeConfig = {
   prefix: string;
@@ -50,6 +52,24 @@ const SCOPE_CONFIGS: Record<RateLimitScope, ScopeConfig> = {
     limit: Math.max(
       5,
       parseInt(process.env.SITEMAP_FETCH_RATE_LIMIT || '20', 10) || 20
+    ),
+    window: '10m',
+    windowMs: 10 * 60 * 1000,
+  },
+  redirect_check: {
+    prefix: 'submitnow:ratelimit:redirect-check',
+    limit: Math.max(
+      10,
+      parseInt(process.env.REDIRECT_CHECK_RATE_LIMIT || '40', 10) || 40
+    ),
+    window: '10m',
+    windowMs: 10 * 60 * 1000,
+  },
+  robots_check: {
+    prefix: 'submitnow:ratelimit:robots-check',
+    limit: Math.max(
+      10,
+      parseInt(process.env.ROBOTS_CHECK_RATE_LIMIT || '40', 10) || 40
     ),
     window: '10m',
     windowMs: 10 * 60 * 1000,

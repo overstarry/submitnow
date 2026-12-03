@@ -9,7 +9,7 @@ submitnow (`https://www.submitnow.dev`) lets developers, SEO engineers, and site
 - [submitnow IndexNow Batch Submitter](https://www.submitnow.dev): Submit URLs via IndexNow with multi-endpoint selection, live sitemap / sitemap-index import, `lastmod` filtering, automatic host inference, pre-flight key check, auto-batching over 10,000 URLs, local multi-site profiles, and CSV/JSON history export.
 - [Compare IndexNow Tools, GUIs & MCP Servers (2026)](https://www.submitnow.dev/compare): Side-by-side matrix comparing submitnow ($0 MIT open-source) against Instant IndexNow ($9–$59/mo), IndexNow.com official tool, Bing Webmaster Tools, Cloudflare Crawler Hints, and paid indexing SaaS.
 - [Pricing, Free Quotas & MIT Self-Hosting](https://www.submitnow.dev/pricing): Exact hosted web & HTTP MCP fair-use rate limits (30 batch submissions / 60 key checks / 20 sitemap fetches per 10 min per IP) vs. unlimited local CLI/MCP (`npx -y submitnow-mcp`) and self-hosted deployments.
-- [All submitnow IndexNow Tools](https://www.submitnow.dev/tools): Hub for six free browser-first IndexNow and SEO indexing utilities.
+- [All submitnow IndexNow Tools](https://www.submitnow.dev/tools): Hub for nine free browser-first IndexNow, sitemap, redirect, and AI crawler SEO indexing utilities.
 
 ## Browser Utilities
 
@@ -19,6 +19,9 @@ submitnow (`https://www.submitnow.dev`) lets developers, SEO engineers, and site
 - [IndexNow URL Batch Builder](https://www.submitnow.dev/tools/indexnow-batch-builder): Clean pasted URL lists, flag invalid rows, split by exact hostname, and chunk batches up to 10,000 URLs with direct submission handoff.
 - [Sitemap Diff & Live XML Extractor for IndexNow](https://www.submitnow.dev/tools/sitemap-diff): Fetch remote sitemaps (including nested sitemap indexes up to 20 child files / 50,000 URLs and `.xml.gz`) or upload local XML/gzip snapshots, filter by `lastmod`, and export added, changed, or removed URLs.
 - [IndexNow Code Generator](https://www.submitnow.dev/tools/indexnow-code-generator): Generate validated `curl`, JavaScript `fetch`, Python, Go, GitHub Actions YAML, and JSON snippets locally across all participating IndexNow endpoints.
+- [XML Sitemap Viewer & Validator](https://www.submitnow.dev/tools/sitemap-viewer): Inspect live or uploaded XML / `.xml.gz` sitemaps and nested sitemap indexes, audit mixed hosts and `lastmod` coverage, filter by section, export TXT/CSV, and send directly to IndexNow.
+- [HTTP Redirect & Canonical Checker](https://www.submitnow.dev/tools/redirect-checker): Trace SSRF-guarded hop-by-hop HTTP redirect chains (301/302/307/308), detect loops and cross-host hops, inspect HTML/HTTP canonical tags and `X-Robots-Tag`/`noindex` directives, and hand off canonical URLs to IndexNow.
+- [robots.txt & AI Crawler Readiness Checker](https://www.submitnow.dev/tools/robots-txt-checker): Test live or pasted `robots.txt` rules against Bingbot, `OAI-SearchBot`, Googlebot, PerplexityBot, YandexBot, `GPTBot`, and `ClaudeBot`, inspect `/llms.txt`, and open declared sitemaps directly.
 
 ## Documentation
 

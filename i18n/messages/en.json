@@ -441,16 +441,21 @@
   "Tools": {
     "badge": "Browser-first SEO toolkit",
     "title": "Prepare publish-ready URLs before you submit",
-    "description": "Six focused utilities for the IndexNow workflow: create and verify a key, normalize and batch URLs, extract sitemap changes, and generate integration code.",
-    "metaTitle": "Free IndexNow & SEO Indexing Tools",
-    "metaDescription": "Six free IndexNow tools for keys, URL normalization, batching, sitemap extraction, and request code. No account; local storage is opt-in.",
+    "description": "Nine focused SEO indexing and IndexNow utilities: inspect XML sitemaps, trace redirect chains and canonicals, audit robots.txt and AI crawlers, verify keys, normalize and batch URLs, and generate integration code.",
+    "metaTitle": "Free IndexNow, Sitemap, Redirect & AI Crawler SEO Tools",
+    "metaDescription": "Nine free browser-first SEO indexing tools from submitnow: XML sitemap viewer, redirect & canonical checker, robots.txt & AI crawler tester, IndexNow key tools, URL batching, and code generator. $0 forever, no account.",
     "keywords": [
       "indexnow tools",
       "indexnow key generator",
       "indexnow key checker",
       "sitemap diff tool",
       "url batch builder",
-      "seo tools"
+      "seo tools",
+      "sitemap viewer online",
+      "redirect checker",
+      "canonical tag checker",
+      "robots.txt ai crawler checker",
+      "llms.txt checker"
     ],
     "openTool": "Open tool",
     "allTools": "Explore all tools",
@@ -462,7 +467,7 @@
     "preview": {
       "eyebrow": "submitnow Toolkit",
       "title": "Prepare and validate IndexNow batches with submitnow",
-      "description": "Generate a key, prove it is live, prepare a single-host batch, and isolate sitemap changes before you notify search engines."
+      "description": "Inspect sitemaps, trace redirect chains and canonicals, audit Bingbot and OAI-SearchBot access, verify IndexNow keys, and prepare clean single-host batches before notifying search engines."
     },
     "principles": {
       "local": "Inputs are processed in your browser and are never stored by submitnow.",
@@ -504,6 +509,21 @@
         "title": "URL Normalizer",
         "description": "Normalize, deduplicate, and optionally remove tracking data before building an IndexNow batch.",
         "shortDescription": "Clean URL lists with explicit, safe options."
+      },
+      "sitemapViewer": {
+        "title": "Sitemap Viewer & Validator",
+        "description": "Inspect live or uploaded XML / .xml.gz sitemaps and nested sitemap indexes, audit hosts and lastmod health, filter by section, export TXT/CSV, and send directly to IndexNow.",
+        "shortDescription": "Inspect, validate, filter, and export XML sitemaps."
+      },
+      "redirectChecker": {
+        "title": "Redirect & Canonical Checker",
+        "description": "Trace hop-by-hop HTTP redirects (301, 302, 307, 308), detect loops and cross-host hops, inspect canonical tags and X-Robots-Tag noindex directives, and submit the final canonical URL.",
+        "shortDescription": "Trace redirect chains, status codes, and canonical tags."
+      },
+      "robotsTxtChecker": {
+        "title": "robots.txt & AI Crawler Checker",
+        "description": "Test live or pasted robots.txt rules against Bingbot, OAI-SearchBot, Googlebot, PerplexityBot, YandexBot, GPTBot, and ClaudeBot, audit /llms.txt, and inspect declared sitemaps.",
+        "shortDescription": "Test robots.txt rules for search & AI crawlers plus llms.txt."
       }
     },
     "keyGenerator": {
@@ -1551,6 +1571,586 @@
       "cta": "Open submitnow Batch Submitter",
       "compareLink": "Compare IndexNow tools",
       "pricingLink": "Free quotas & MIT self-hosting"
+    },
+    "sitemapViewer": {
+      "metaTitle": "Free Online XML Sitemap Viewer & Validator",
+      "metaDescription": "View, validate, search, and export live or local XML / .xml.gz sitemaps and nested sitemap indexes with submitnow. Audit mixed hosts, lastmod coverage, and send filtered URLs directly to IndexNow.",
+      "keywords": [
+        "sitemap viewer",
+        "sitemap viewer online",
+        "xml sitemap validator",
+        "sitemap url extractor",
+        "sitemap index inspector",
+        "submitnow sitemap viewer"
+      ],
+      "title": "XML Sitemap Viewer & Validator",
+      "description": "Inspect live remote sitemaps (including nested sitemap indexes and .xml.gz) or local XML files, audit host and lastmod hygiene, filter by URL section, and hand off clean batches directly to IndexNow.",
+      "privacyNote": "Uploaded and pasted XML files are parsed locally in your browser. Live sitemap fetches run through submitnow’s stateless SSRF-guarded server with zero database storage.",
+      "tabs": {
+        "remote": "Fetch Live URL",
+        "upload": "Upload .xml / .xml.gz",
+        "paste": "Paste XML"
+      },
+      "remoteLabel": "Sitemap URL or domain",
+      "remotePlaceholder": "https://www.example.com/sitemap.xml",
+      "remoteHelp": "Accepts a direct sitemap URL, a nested sitemap index, a .xml.gz file, or a bare domain (auto-discovers via robots.txt).",
+      "fetchButton": "Inspect Sitemap",
+      "fetching": "Fetching sitemap…",
+      "uploadPrompt": "Choose a local sitemap.xml or sitemap.xml.gz file",
+      "uploadHelp": "Parsed locally in your browser without uploading to any server.",
+      "pasteLabel": "Paste XML sitemap markup",
+      "pastePlaceholder": "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://www.example.com/</loc><lastmod>2026-12-01</lastmod></url>\n</urlset>",
+      "parseButton": "Parse XML",
+      "pastedSourceLabel": "Pasted XML",
+      "errors": {
+        "invalidXml": "The provided XML could not be parsed as a valid <urlset> sitemap.",
+        "sitemapIndexUpload": "This file is a <sitemapindex>. Use \"Fetch Live URL\" to expand nested child sitemaps automatically, or upload an individual child <urlset> file."
+      },
+      "remoteErrors": {
+        "rate_limited": "Rate limit reached (20 fetches per 10 minutes per IP). Please try again shortly.",
+        "invalid_url": "Please enter a valid public domain or http(s) sitemap URL.",
+        "blocked_url": "Private, loopback, and internal network addresses are blocked for security.",
+        "http_error": "The remote server returned HTTP {status} when fetching the sitemap.",
+        "invalid_xml": "The remote document was not valid XML sitemap markup.",
+        "empty_sitemap": "The sitemap parsed cleanly but contained zero valid http(s) URLs.",
+        "response_too_large": "The sitemap exceeded the 10 MB compressed / 25 MB uncompressed safety limit.",
+        "timeout": "Fetching the remote sitemap timed out. Try a child sitemap URL directly.",
+        "fetch_failed": "Could not reach the remote sitemap. Check DNS, TLS, and firewall rules."
+      },
+      "stats": {
+        "totalUrls": "Total URLs",
+        "fetchedFiles": "{count} sitemap file(s) fetched",
+        "hosts": "Unique Hosts",
+        "withLastMod": "Valid lastmod",
+        "httpsCoverage": "HTTPS URLs",
+        "httpFound": "{count} plain HTTP URL(s) found",
+        "allHttps": "100% HTTPS"
+      },
+      "healthWarningsTitle": "Sitemap & IndexNow Readiness Findings",
+      "truncatedSitemapLimit": "Child sitemap expansion stopped at the hosted limit of 20 child sitemaps.",
+      "truncatedUrlLimit": "URL extraction stopped at the hosted limit of 50,000 unique URLs.",
+      "issues": {
+        "mixed_hosts": "Multiple hostnames detected. IndexNow rejects mixed-host payloads with HTTP 422—filter by a single host before submitting.",
+        "non_https_urls": "Plain HTTP URLs found. Verify whether your site redirects HTTP to HTTPS and canonicalize your sitemap.",
+        "missing_lastmod": "Some entries omit <lastmod>. Adding accurate lastmod timestamps helps Bing, Google, and delta-based IndexNow workflows prioritize fresh pages.",
+        "invalid_lastmod": "One or more <lastmod> values could not be parsed as valid ISO-8601 dates.",
+        "future_lastmod": "One or more <lastmod> timestamps are set in the future (>24h ahead), which search engines may ignore.",
+        "duplicate_urls": "Duplicate <loc> URLs were removed during parsing. Deduplicate your sitemap generator output.",
+        "invalid_locations": "One or more <loc> entries were empty or malformed and skipped.",
+        "exceeds_10k_batch": "This sitemap exceeds 10,000 URLs. submitnow’s batch submitter automatically chunks lists over 10,000 URLs sequentially."
+      },
+      "sectionsTitle": "Top URL Sections (click to filter)",
+      "clearSectionFilter": "Clear section filter",
+      "searchPlaceholder": "Filter URLs by keyword or path…",
+      "hostFilterLabel": "Filter by hostname",
+      "allHosts": "All hosts",
+      "lastModFilterLabel": "Filter by lastmod window",
+      "lastModOptions": {
+        "all": "Any lastmod",
+        "last24h": "Updated in 24h",
+        "last7d": "Updated in 7d",
+        "last30d": "Updated in 30d"
+      },
+      "sendToSubmitter": "Submit {count} URLs via IndexNow",
+      "showingCount": "Showing {shown} of {total} URLs",
+      "noMatches": "No URLs match the current filters.",
+      "pagination": "Page {page} of {totalPages}",
+      "prev": "Previous",
+      "next": "Next",
+      "table": {
+        "url": "URL",
+        "lastMod": "lastmod"
+      },
+      "article": {
+        "whenToUse": {
+          "title": "When to use the submitnow XML Sitemap Viewer",
+          "intro": "Before submitting URLs to Bing, ChatGPT Search, or Google Search Console, inspecting the live XML output catches generator bugs that silently waste crawl budget.",
+          "items": [
+            {
+              "title": "Audit nested sitemap indexes",
+              "description": "Expand WordPress, Next.js, Shopify, or Astro sitemap indexes (up to 20 child files and 50,000 URLs) in one searchable table."
+            },
+            {
+              "title": "Catch IndexNow 422 mixed-host traps",
+              "description": "Instantly spot apex vs. www mismatches or staging domains mixed into a single sitemap before IndexNow rejects the batch."
+            },
+            {
+              "title": "Inspect URL architecture by section",
+              "description": "Group URLs by top-level path prefix (/blog, /docs, /products) to verify programmatic templates and isolate specific folders."
+            },
+            {
+              "title": "Export CSV or push freshly updated pages",
+              "description": "Filter by 24h/7d/30d lastmod windows, export clean TXT/CSV lists, or hand off directly into submitnow’s IndexNow batch submitter."
+            }
+          ]
+        },
+        "howTo": {
+          "title": "How to inspect and validate a sitemap",
+          "intro": "Run a full sitemap health audit in three steps without creating an account.",
+          "steps": [
+            {
+              "title": "Load a live URL or local XML file",
+              "description": "Enter your domain or sitemap URL (supports .xml, .xml.gz, and <sitemapindex>), or upload/paste XML locally."
+            },
+            {
+              "title": "Review health warnings and section counts",
+              "description": "Check unique hosts, HTTPS coverage, lastmod completeness, and top path buckets to confirm clean crawl structure."
+            },
+            {
+              "title": "Filter and export or submit",
+              "description": "Narrow by host, folder prefix, search query, or lastmod window, then download CSV/TXT or open directly in submitnow."
+            }
+          ]
+        },
+        "pitfalls": {
+          "title": "Common sitemap mistakes that hurt indexing",
+          "items": [
+            {
+              "title": "Listing redirecting or non-canonical URLs",
+              "description": "Every URL in a sitemap should return HTTP 200 and self-canonicalize. Verify suspect URLs with submitnow’s Redirect & Canonical Checker."
+            },
+            {
+              "title": "Stamping build time on every <lastmod>",
+              "description": "Bulk-updating <lastmod> on unchanged pages trains search engines to ignore your freshness signals."
+            },
+            {
+              "title": "Mixing www and apex hostnames",
+              "description": "Mixed hosts split canonical equity and cause IndexNow HTTP 422 errors if submitted in a single payload."
+            }
+          ]
+        },
+        "specTable": {
+          "title": "XML Sitemap & submitnow Viewer Specifications",
+          "intro": "Protocol ceilings alongside submitnow’s hosted stateless inspection limits.",
+          "headers": [
+            "Property",
+            "Sitemap Protocol / Limit",
+            "submitnow Behavior"
+          ],
+          "rows": [
+            [
+              "Max URLs per sitemap file",
+              "50,000 URLs / 50 MB uncompressed",
+              "Extracts up to 50,000 URLs across up to 20 child sitemaps"
+            ],
+            [
+              "Compression",
+              "Plain .xml or gzip (.xml.gz)",
+              "Decompresses .xml.gz automatically both on server and in browser"
+            ],
+            [
+              "Discovery",
+              "Direct URL or robots.txt Sitemap directive",
+              "Auto-discovers sitemaps from robots.txt when given a bare domain"
+            ],
+            [
+              "IndexNow handoff",
+              "10,000 same-host URLs per request",
+              "One-click handoff to submitnow with automatic >10k sequential batching"
+            ]
+          ]
+        },
+        "faq": {
+          "title": "Frequently asked questions",
+          "items": [
+            {
+              "question": "Does submitnow store the sitemaps I inspect?",
+              "answer": "No. Uploaded and pasted files stay 100% inside your browser, and remote sitemap fetches run statelessly without writing URLs or XML to any database."
+            },
+            {
+              "question": "Can this viewer open gzipped (.xml.gz) and nested sitemap index files?",
+              "answer": "Yes. Live fetch automatically follows <sitemapindex> child files (up to 20 files and 50,000 URLs) and decompresses .xml.gz responses."
+            },
+            {
+              "question": "How is Sitemap Viewer different from Sitemap Diff?",
+              "answer": "Sitemap Viewer focuses on inspecting a single live or local sitemap—auditing hosts, path sections, HTTPS, and lastmod health—while Sitemap Diff compares a baseline snapshot against a current sitemap to isolate added, changed, and removed URLs."
+            }
+          ]
+        },
+        "relatedPosts": [
+          {
+            "title": "IndexNow vs. Google Indexing API vs. XML Sitemaps (2026 Practical Guide)",
+            "description": "Combine clean XML sitemaps for Google with IndexNow pushes for Bing and AI Search.",
+            "slug": "/indexnow-vs-google-indexing-api"
+          },
+          {
+            "title": "IndexNow for Bing: Key File Setup, Batch Submission & Debugging",
+            "description": "Walk through verifying your host and submitting clean canonical URLs to Bing.",
+            "slug": "/indexnow-bing-submission"
+          }
+        ]
+      }
+    },
+    "redirectChecker": {
+      "metaTitle": "Free HTTP Redirect Chain & Canonical Tag Checker",
+      "metaDescription": "Trace hop-by-hop HTTP 301/302/307/308 redirect chains, detect loops and off-host hops, and verify HTML/HTTP canonical tags and X-Robots-Tag noindex headers with submitnow.",
+      "keywords": [
+        "redirect checker",
+        "http redirect chain checker",
+        "301 redirect checker",
+        "canonical tag checker",
+        "x-robots-tag checker",
+        "submitnow redirect checker"
+      ],
+      "title": "HTTP Redirect & Canonical Checker",
+      "description": "Trace every HTTP redirect hop, detect loops, temporary redirects, and cross-host hops, and inspect HTML/HTTP canonical tags and noindex headers before submitting URLs to IndexNow.",
+      "privacyNote": "Checked URLs are traced on demand from submitnow’s stateless SSRF-guarded server (max 10 hops, 256 KB head budget) and never saved to a database.",
+      "formTitle": "Trace a URL’s redirect chain & indexing signals",
+      "formHelp": "Enter any public http(s) URL or domain to inspect every redirect hop, final HTTP status, canonical link, and meta/header robots directives.",
+      "urlLabel": "URL to inspect",
+      "urlPlaceholder": "https://example.com/old-page",
+      "checkButton": "Trace Redirects",
+      "checking": "Tracing hops…",
+      "errors": {
+        "rate_limited": "Rate limit reached (40 checks per 10 minutes per IP). Please try again shortly.",
+        "invalid_url": "Please enter a valid public URL or domain name.",
+        "blocked_url": "Private, loopback, and internal network targets (including redirect hops) are blocked.",
+        "timeout": "The request timed out after 10 seconds while tracing redirects.",
+        "fetch_failed": "Could not connect to the target host. Check DNS, TLS certificates, or WAF blocks."
+      },
+      "verdict": {
+        "clean": "Clean HTTP 200 canonical page — ready for IndexNow",
+        "readyWithWarnings": "Reachable HTTP 200 page with redirect or canonical warnings",
+        "notReady": "Not ready for indexing — fix status, redirect loop, or noindex first"
+      },
+      "summaryLine": "Final HTTP {status} · {redirects} redirect hop(s) · {ms} ms total",
+      "copyFinalUrl": "Copy final URL",
+      "submitCanonical": "Submit canonical via IndexNow",
+      "issues": {
+        "redirect_loop": "Redirect loop detected—the chain circled back to a previously visited URL.",
+        "too_many_redirects": "Exceeded the maximum of 10 redirect hops without reaching a final response.",
+        "long_redirect_chain": "More than 2 redirect hops detected. Collapse chains into a single 301/308 hop to preserve crawl budget.",
+        "temporary_redirect": "Temporary redirect (302/303/307) detected. Use 301 or 308 for permanent URL moves.",
+        "http_downgrade": "HTTPS downgraded to plain HTTP during the redirect chain.",
+        "cross_host_redirect": "Redirect crosses hostnames (e.g., apex to www or another domain). Always submit the final host’s URL to IndexNow.",
+        "non_200_final": "Final response is not HTTP 200 OK. Search engines will not index non-200 URLs.",
+        "missing_canonical": "No HTML <link rel=\"canonical\"> or HTTP Link canonical header found on the final page.",
+        "multiple_canonicals": "Conflicting or duplicate canonical declarations detected.",
+        "canonical_mismatch": "Canonical URL differs from the final destination URL. Submit the canonical URL instead.",
+        "canonical_off_host": "Canonical URL points to a different hostname than the final URL.",
+        "noindex_detected": "noindex directive detected in meta robots or X-Robots-Tag header—search engines will exclude this page."
+      },
+      "chainTitle": "HTTP Redirect Chain ({count} hop(s))",
+      "signalsTitle": "Final Page Canonical & Indexing Signals",
+      "checkRobotsLink": "Check robots.txt & AI crawlers for this URL",
+      "signals": {
+        "effectiveCanonical": "Effective Canonical URL",
+        "none": "Not declared",
+        "canonicalSelf": "Matches the final URL (self-referencing canonical).",
+        "canonicalDifferent": "Points to a different URL than the final destination.",
+        "indexability": "Robots / Indexability",
+        "noindexBlocked": "Blocked by noindex",
+        "indexable": "Indexable (no noindex found)",
+        "noRestrictions": "No meta robots or X-Robots-Tag restrictions",
+        "pageTitle": "HTML <title>",
+        "httpCanonical": "HTTP Link Canonical Header"
+      },
+      "article": {
+        "whenToUse": {
+          "title": "When to use the submitnow Redirect & Canonical Checker",
+          "intro": "Submitting redirecting URLs or noindex pages wastes IndexNow rate limits and delays search engine canonical consolidation.",
+          "items": [
+            {
+              "title": "Verify site migrations & HTTPS rules",
+              "description": "Confirm http:// and apex domains collapse in a single 301/308 hop to your canonical HTTPS host without multi-hop chains."
+            },
+            {
+              "title": "Debug IndexNow 403 & 422 mismatches",
+              "description": "Spot unexpected cross-host redirects (such as CDN or Shopify redirects) that break key verification or host matching."
+            },
+            {
+              "title": "Audit canonical vs. final URL alignment",
+              "description": "Inspect both HTML <link rel=\"canonical\"> tags and HTTP Link headers to ensure you submit the exact canonical URL."
+            },
+            {
+              "title": "Catch accidental X-Robots-Tag noindex headers",
+              "description": "Staging headers and preview deployments often leak X-Robots-Tag: noindex even when HTML meta tags look clean."
+            }
+          ]
+        },
+        "howTo": {
+          "title": "How to audit redirects and canonicals before indexing",
+          "intro": "Trace any live URL in seconds and verify whether it is safe to submit.",
+          "steps": [
+            {
+              "title": "Enter the URL to trace",
+              "description": "Paste an old URL, apex domain, or live article URL—submitnow follows up to 10 hops under strict SSRF guards."
+            },
+            {
+              "title": "Inspect every status code and header",
+              "description": "Verify permanent 301/308 status codes, total hop count, response latency, and X-Robots-Tag headers on each hop."
+            },
+            {
+              "title": "Submit the verified canonical URL",
+              "description": "If the final page returns HTTP 200 without noindex, click \"Submit canonical via IndexNow\" to queue it in submitnow."
+            }
+          ]
+        },
+        "pitfalls": {
+          "title": "Common redirect and canonical pitfalls",
+          "items": [
+            {
+              "title": "Double hops (HTTP → apex HTTPS → www HTTPS)",
+              "description": "Redirect directly from http://example.com to https://www.example.com in one hop rather than chaining two 301s."
+            },
+            {
+              "title": "Using 302 for permanent migrations",
+              "description": "Temporary redirects slow down canonical transfer in Bing and Google. Switch permanent moves to 301 or 308."
+            },
+            {
+              "title": "Trailing-slash redirect loops",
+              "description": "Misaligned CDN and Next.js/Nginx trailing-slash settings often produce infinite 308 loops or mismatched canonicals."
+            }
+          ]
+        },
+        "specTable": {
+          "title": "HTTP Status Codes & Indexing Impact",
+          "intro": "How search engines and submitnow interpret common redirect and canonical statuses.",
+          "headers": [
+            "Status / Signal",
+            "Meaning",
+            "Recommended Action"
+          ],
+          "rows": [
+            [
+              "200 OK + self-canonical",
+              "Final indexable URL",
+              "Safe to include in sitemaps and submit via IndexNow"
+            ],
+            [
+              "301 / 308 Permanent",
+              "Permanent URL move",
+              "Keep chains to 1 hop; update sitemaps to the final URL"
+            ],
+            [
+              "302 / 307 Temporary",
+              "Temporary redirect",
+              "Change to 301/308 if the move is permanent"
+            ],
+            [
+              "X-Robots-Tag: noindex",
+              "Excluded from search index",
+              "Remove header on production pages before submitting"
+            ]
+          ]
+        },
+        "faq": {
+          "title": "Frequently asked questions",
+          "items": [
+            {
+              "question": "Should I submit redirecting URLs or final canonical URLs to IndexNow?",
+              "answer": "Submit the final HTTP 200 canonical URL for new or updated pages. Only submit an old redirecting URL once after migrating so search engines discover the 301/308 quickly."
+            },
+            {
+              "question": "Does this tool check both HTML canonical tags and HTTP Link headers?",
+              "answer": "Yes. submitnow parses both HTML <link rel=\"canonical\"> elements and RFC 8288 HTTP Link canonical headers, flagging conflicts if multiple canonicals exist."
+            },
+            {
+              "question": "Why does submitnow block localhost or private IPs?",
+              "answer": "Every hop is validated at connect time against private, loopback, and cloud metadata IP ranges to prevent SSRF abuse."
+            }
+          ]
+        },
+        "relatedPosts": [
+          {
+            "title": "Fixing IndexNow 403 & Silent 202 Drops (Cloudflare WAF, Nginx & Redirects)",
+            "description": "Diagnose off-host redirects, middleware traps, and WAF responses that break indexing.",
+            "slug": "/indexnow-403-waf-cloudflare-nginx-fix"
+          },
+          {
+            "title": "IndexNow for Bing: Key File Setup, Batch Submission & Debugging",
+            "description": "Ensure canonical URLs match your verified IndexNow host before submitting.",
+            "slug": "/indexnow-bing-submission"
+          }
+        ]
+      }
+    },
+    "robotsTxtChecker": {
+      "metaTitle": "Free robots.txt, AI Crawler & llms.txt Checker",
+      "metaDescription": "Test live or pasted robots.txt rules against Bingbot, OAI-SearchBot, Googlebot, PerplexityBot, YandexBot, GPTBot, and ClaudeBot, audit /llms.txt, and inspect declared sitemaps with submitnow.",
+      "keywords": [
+        "robots.txt checker",
+        "ai crawler checker",
+        "llms.txt checker",
+        "oai-searchbot robots.txt",
+        "bingbot robots.txt tester",
+        "submitnow robots.txt checker"
+      ],
+      "title": "robots.txt & AI Crawler Readiness Checker",
+      "description": "Verify whether Bingbot, OAI-SearchBot (ChatGPT Search), Googlebot, PerplexityBot, YandexBot, GPTBot, and ClaudeBot can crawl any URL path—and audit /llms.txt and declared sitemaps in one check.",
+      "privacyNote": "Offline paste mode evaluates rules 100% locally in your browser. Live domain checks fetch /robots.txt and /llms.txt statelessly via submitnow’s SSRF-guarded server with zero storage.",
+      "tabs": {
+        "live": "Check Live Domain",
+        "paste": "Test Pasted robots.txt"
+      },
+      "targetLabel": "Domain or URL",
+      "targetPlaceholder": "https://www.example.com",
+      "pathLabel": "Path to test",
+      "checkButton": "Audit Crawlers",
+      "checking": "Checking robots.txt & llms.txt…",
+      "pasteLabel": "Paste robots.txt content (evaluated live in browser)",
+      "loadSample": "Load AI-search sample",
+      "errors": {
+        "rate_limited": "Rate limit reached (40 checks per 10 minutes per IP). Please try again shortly.",
+        "invalid_url": "Please enter a valid public domain or URL.",
+        "blocked_url": "Private, loopback, and internal network addresses are blocked for security.",
+        "timeout": "Fetching /robots.txt timed out. Verify your origin or CDN availability.",
+        "fetch_failed": "Could not reach /robots.txt on the target host."
+      },
+      "notFound": "Not found",
+      "robotsMeta": "{groups} user-agent group(s) · {bytes} bytes",
+      "robotsDefaultAllow": "No robots.txt file found—crawlers default to Allow.",
+      "sitemapsDeclared": "Declared Sitemaps",
+      "sitemapsReady": "Ready to inspect in Sitemap Viewer",
+      "sitemapsMissing": "No Sitemap: directive declared in robots.txt",
+      "llmsFound": "Found",
+      "llmsMeta": "{sections} section(s) · {links} link(s)",
+      "llmsMissingHint": "Optional AI discovery manifest not published at /llms.txt",
+      "llmsBlockedWarning": "Warning: /llms.txt is blocked by robots.txt for Bingbot or OAI-SearchBot.",
+      "matrixTitle": "Search & AI Crawler Access Matrix (RFC 9309)",
+      "matrixSubtitle": "Evaluated with RFC 9309 longest-match specificity. Change the path on the right to re-test instantly in your browser.",
+      "testPathInline": "Test path:",
+      "table": {
+        "crawler": "Crawler User-Agent",
+        "purpose": "Role",
+        "status": "Access",
+        "matchedRule": "Winning Rule"
+      },
+      "categories": {
+        "search": "Search Index",
+        "ai_search": "AI Search",
+        "ai_training": "AI Training"
+      },
+      "allowed": "Allowed",
+      "blocked": "Blocked",
+      "defaultAllow": "Default allow (no matching Disallow)",
+      "discoveredSitemapsTitle": "Sitemaps Declared in robots.txt",
+      "inspectSitemap": "Open in Sitemap Viewer",
+      "rawRobotsTitle": "Fetched robots.txt",
+      "article": {
+        "whenToUse": {
+          "title": "When to use the submitnow robots.txt & AI Crawler Checker",
+          "intro": "IndexNow notifies Bing and partner engines immediately, but crawlers still honor robots.txt before fetching your pages. One overbroad rule can silently hide your site from ChatGPT Search and Copilot.",
+          "items": [
+            {
+              "title": "Separate AI Search from AI Training",
+              "description": "Verify you can allow Bingbot and OAI-SearchBot for live search citations while optionally blocking GPTBot or CCBot for training."
+            },
+            {
+              "title": "Validate RFC 9309 wildcard & longest-match rules",
+              "description": "Test specific paths like /blog/post or /api/v1 instantly against Allow/Disallow precedence, * wildcards, and $ anchors."
+            },
+            {
+              "title": "Audit /llms.txt discoverability",
+              "description": "Confirm your /llms.txt returns plain text/markdown with valid links and is not accidentally disallowed by robots.txt."
+            },
+            {
+              "title": "Jump straight into Sitemap inspection",
+              "description": "Extract every Sitemap: directive in robots.txt and open it with one click in submitnow’s XML Sitemap Viewer."
+            }
+          ]
+        },
+        "howTo": {
+          "title": "How to audit your site for search and AI crawlers",
+          "intro": "Verify live crawl permissions or test draft robots.txt rules before deploying.",
+          "steps": [
+            {
+              "title": "Enter a domain or paste draft rules",
+              "description": "Run a live fetch on your domain to inspect both /robots.txt and /llms.txt, or switch to paste mode to test edits offline."
+            },
+            {
+              "title": "Test critical URL paths",
+              "description": "Check /, /blog/, /docs/, or product paths in the inline path tester to confirm Bingbot, OAI-SearchBot, Googlebot, and PerplexityBot are allowed."
+            },
+            {
+              "title": "Verify declared sitemaps & IndexNow readiness",
+              "description": "Ensure your canonical sitemap URL is listed in robots.txt, then open it in Sitemap Viewer or submit updates with submitnow."
+            }
+          ]
+        },
+        "pitfalls": {
+          "title": "Common robots.txt mistakes that break AI search visibility",
+          "items": [
+            {
+              "title": "Blocking Bingbot while relying on IndexNow",
+              "description": "IndexNow only sends a crawl hint. If Bingbot is disallowed in robots.txt, neither Bing, Copilot, nor ChatGPT Search can fetch your content."
+            },
+            {
+              "title": "Confusing OAI-SearchBot with GPTBot",
+              "description": "Blocking GPTBot opts out of OpenAI model training, whereas blocking OAI-SearchBot removes your pages from ChatGPT Search retrieval."
+            },
+            {
+              "title": "Forgetting that specific User-agent blocks override *",
+              "description": "Under RFC 9309, once a specific User-agent block exists for a crawler, wildcard (*) Allow/Disallow rules no longer apply to that crawler."
+            }
+          ]
+        },
+        "specTable": {
+          "title": "Key Search & AI Crawlers Evaluated by submitnow",
+          "intro": "Understanding which user-agent controls search indexing versus model training.",
+          "headers": [
+            "User-Agent",
+            "Operator",
+            "Impact on Search & AI Discovery"
+          ],
+          "rows": [
+            [
+              "Bingbot",
+              "Microsoft Bing",
+              "Powers Bing Search, Microsoft Copilot, and IndexNow crawl execution"
+            ],
+            [
+              "OAI-SearchBot",
+              "OpenAI",
+              "Retrieves live pages for ChatGPT Search citations (distinct from training)"
+            ],
+            [
+              "Googlebot",
+              "Google",
+              "Powers Google Search indexing and AI Overviews"
+            ],
+            [
+              "PerplexityBot",
+              "Perplexity",
+              "Powers Perplexity answer-engine retrieval and citations"
+            ],
+            [
+              "GPTBot / ClaudeBot",
+              "OpenAI / Anthropic",
+              "Used for AI model training and assistant datasets"
+            ]
+          ]
+        },
+        "faq": {
+          "title": "Frequently asked questions",
+          "items": [
+            {
+              "question": "If I block GPTBot, can ChatGPT Search still cite my site?",
+              "answer": "Yes. OpenAI separates GPTBot (training) from OAI-SearchBot (ChatGPT Search). Allowing Bingbot and OAI-SearchBot while disallowing GPTBot preserves search discovery."
+            },
+            {
+              "question": "Does submitnow follow RFC 9309 longest-match precedence?",
+              "answer": "Yes. submitnow implements RFC 9309 group matching (specific user-agent overrides *) and longest-match pattern precedence, with Allow winning ties of equal pattern length."
+            },
+            {
+              "question": "Is /llms.txt required for IndexNow?",
+              "answer": "No, /llms.txt is optional for IndexNow, but publishing a concise /llms.txt gives AI assistants and coding agents a clean directory of your canonical documentation and tools."
+            }
+          ]
+        },
+        "relatedPosts": [
+          {
+            "title": "How IndexNow Accelerates ChatGPT Search & Microsoft Copilot Discovery",
+            "description": "Combine Bingbot and OAI-SearchBot robots.txt rules with delta-only IndexNow pushes.",
+            "slug": "/indexnow-chatgpt-search-copilot-geo"
+          },
+          {
+            "title": "Fixing IndexNow 403 & Silent 202 Drops (Cloudflare WAF, Nginx & Redirects)",
+            "description": "Check firewall and bot rules that accidentally block search engine verification.",
+            "slug": "/indexnow-403-waf-cloudflare-nginx-fix"
+          }
+        ]
+      }
     }
   },
   "Docs": {

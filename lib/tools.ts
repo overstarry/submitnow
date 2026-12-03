@@ -1,8 +1,11 @@
 import {
+  Bot,
   Code2,
   FileKey2,
+  FileSearch2,
   GitCompareArrows,
   ListChecks,
+  Route,
   ShieldCheck,
   WandSparkles,
 } from 'lucide-react'
@@ -15,6 +18,9 @@ export type ToolId =
   | 'batchBuilder'
   | 'sitemapDiff'
   | 'codeGenerator'
+  | 'sitemapViewer'
+  | 'redirectChecker'
+  | 'robotsTxtChecker'
 
 export type ToolDefinition = {
   id: ToolId
@@ -68,6 +74,27 @@ export const TOOLS: ToolDefinition[] = [
     icon: Code2,
     order: 6,
     relatedDocSlugs: ['integrations/cli-and-mcp', 'integrations/github-actions', 'integrations/cloudflare-workers', 'integrations/nextjs'],
+  },
+  {
+    id: 'sitemapViewer',
+    href: '/tools/sitemap-viewer',
+    icon: FileSearch2,
+    order: 7,
+    relatedDocSlugs: ['indexnow-bing-submission', 'status-codes/422', 'status-codes/429', 'integrations/cli-and-mcp'],
+  },
+  {
+    id: 'redirectChecker',
+    href: '/tools/redirect-checker',
+    icon: Route,
+    order: 8,
+    relatedDocSlugs: ['status-codes/403', 'status-codes/422', 'integrations/shopify', 'integrations/astro-hugo'],
+  },
+  {
+    id: 'robotsTxtChecker',
+    href: '/tools/robots-txt-checker',
+    icon: Bot,
+    order: 9,
+    relatedDocSlugs: ['guides/ai-search-robots-txt', 'indexnow-bing-submission', 'integrations/cloudflare-workers', 'integrations/cli-and-mcp'],
   },
 ]
 
