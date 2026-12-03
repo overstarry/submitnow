@@ -751,12 +751,12 @@
       "Bingbot"
     ],
     "publishedAt": "2026-11-25",
-    "updatedAt": "2026-11-25",
+    "updatedAt": "2026-12-03",
     "sections": [
       {
         "title": "IndexNow 与 AI 搜索的关系",
         "paragraphs": [
-          "IndexNow 会在页面新增、更新或删除的第一时间通知 Bing、Yandex、Seznam.cz、Naver 和 Yep。由于 Microsoft Copilot 直接依托 Bing 索引，ChatGPT Search 的实时网页检索同样深度参考 Bing 发现信号并配合自有搜索爬虫抓取，及时推送 IndexNow 能明显缩短更新内容进入 AI 回答引用的等待周期。",
+          "IndexNow 可以把新增、更新或删除的 URL 通知 Bing 等搜索引擎。及时通知有助于搜索引擎发现变化，但无法保证页面被收录或被 AI 回答引用。",
           "需要注意的是，IndexNow 仅负责加速发现，不会绕过 robots.txt 限制、noindex 指令、HTTP 错误或质量评估。"
         ]
       },
@@ -773,16 +773,73 @@
           },
           {
             "title": "GPTBot",
-            "description": "OpenAI 的模型训练爬虫。若希望被 AI 搜索引用但不参与训练，可单独屏蔽 GPTBot，同时放行 Bingbot 与 OAI-SearchBot。"
+            "description": "OpenAI 的模型训练爬虫。单独屏蔽 GPTBot 不影响 OAI-SearchBot 抓取，也不会设置微软的训练偏好。"
           }
         ]
       },
       {
         "title": "推荐的 robots.txt 基准配置",
         "paragraphs": [
-          "切勿在 robots.txt 中编写已废弃的 Noindex: 指令。robots.txt 只控制抓取，控制收录请使用 <meta name=\"robots\" content=\"noindex\"> 或 X-Robots-Tag 响应头。"
+          "切勿在 robots.txt 中编写已废弃的 Noindex: 指令。Allow 和 Disallow 通常用于控制抓取，控制收录请使用 <meta name=\"robots\" content=\"noindex\"> 或 X-Robots-Tag 响应头。"
         ],
         "code": "User-agent: *\nAllow: /\n\nUser-agent: Bingbot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\n# 可选：屏蔽模型训练爬虫，同时保留搜索与 AI 搜索发现\nUser-agent: GPTBot\nDisallow: /\n\nSitemap: https://www.example.com/sitemap.xml"
+      },
+      {
+        "title": "Bing AI Training：禁止全站内容用于训练",
+        "paragraphs": [
+          "如果希望 Bing 和 Copilot 仍能参考网页生成回答，同时禁止微软用内容训练生成式模型，请保留 Bingbot 的抓取权限，并在 robots.txt 中追加以下规则。将 / 改为 /articles/ 可将限制缩小到该目录。页面级 ai-training:allow 或 ai-training:disallow 优先于 robots.txt 中的训练设置。"
+        ],
+        "code": "User-Agent: __usage_ai-training\nDisallow: /"
+      },
+      {
+        "title": "Bing AI Grounding：允许 AI 回答参考页面",
+        "paragraphs": [
+          "在页面的 HTML head 中加入以下标签，明确允许 AI 回答参考该页，但不保证获得引用。也可以通过 X-Robots-Tag 响应头设置。Grounding 只能按页配置，不支持在 robots.txt 中全站设置。",
+          "若只允许微软自营产品使用，将值改为 ai-grounding:disallowextended。若要完全禁止用于生成回答，使用 ai-grounding:disallow。两项偏好均默认允许，互相独立，不改变常规 Bing 搜索结果的收录资格。"
+        ],
+        "code": "<meta name=\"Bingbot\" content=\"ai-grounding:allow\">"
+      },
+      {
+        "title": "NoArchive / NoCache 迁移时间表",
+        "paragraphs": [
+          "微软在站点上发现任一新偏好后，会忽略该站旧标签对这两种用途的限制。上线前请同时核对训练和回答生成两项设置。"
+        ],
+        "items": [
+          {
+            "title": "2026 年 12 月 15 日",
+            "description": "Bing Webmaster Tools 开放临时 Grounding 设置，仅限当天已使用 NoArchive 或 NoCache 的站点。"
+          },
+          {
+            "title": "2027 年 2 月 1 日",
+            "description": "微软开始在抓取时应用新偏好。各页面生效时间取决于抓取进度。"
+          },
+          {
+            "title": "2027 年 3 月 1 日前",
+            "description": "要继续限制训练，请在此之前发布训练偏好，训练没有临时设置。要继续限制 Grounding，须在页面发布偏好，并在 Bing Webmaster Tools 登记临时偏好。"
+          },
+          {
+            "title": "2027 年 9 月 30 日",
+            "description": "临时偏好最迟于当天失效。若微软更早重新抓取页面并读取到新 Grounding 设置，该页的临时偏好随即失效。"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://blogs.bing.com/search/2026/10/your-content-your-choice-clearer-preferences-for-training-and-grounding/",
+            "label": "查看微软官方公告"
+          }
+        ]
+      },
+      {
+        "title": "迁移后如何通知 Bing",
+        "paragraphs": [
+          "用 Sitemap Diff 对比发布前后的站点地图，筛选新增或 lastmod 变化的 URL。工具无法检测 HTML 标签或响应头的变化，请对照发布清单补齐受影响的页面，再通过 IndexNow 提交通知。IndexNow 不保证重新抓取的时间。"
+        ],
+        "links": [
+          {
+            "href": "/tools/sitemap-diff",
+            "label": "打开 Sitemap 对比工具"
+          }
+        ]
       },
       {
         "title": "AI 搜索收录自查清单",

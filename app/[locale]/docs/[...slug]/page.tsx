@@ -159,6 +159,19 @@ export default async function DocPage({ params }: { params: Params }) {
                       <code>{section.code}</code>
                     </pre>
                   )}
+                  {section.links && (
+                    <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+                      {section.links.map(({ href, label }) => (
+                        <li key={href} className="underline underline-offset-4">
+                          {href.startsWith("https://") ? (
+                            <a href={href}>{label}</a>
+                          ) : (
+                            <Link href={href}>{label}</Link>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </section>
               ))}
             </div>

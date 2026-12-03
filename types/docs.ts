@@ -6,6 +6,7 @@ export type DocSection = {
   paragraphs?: string[];
   items?: { title: string; description: string }[];
   code?: string;
+  links?: { href: string; label: string }[];
 };
 
 export type DocDefinition = {

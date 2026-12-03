@@ -751,12 +751,12 @@
       "Bingbot"
     ],
     "publishedAt": "2026-11-25",
-    "updatedAt": "2026-11-25",
+    "updatedAt": "2026-12-03",
     "sections": [
       {
         "title": "How IndexNow connects to AI search",
         "paragraphs": [
-          "IndexNow notifies participating engines — Bing, Yandex, Seznam.cz, Naver, and Yep — the moment a URL is created, updated, or deleted. Because Microsoft Copilot relies directly on Bing’s index and ChatGPT Search draws heavily on Bing web discovery alongside its own search crawler, pushing fresh URLs via IndexNow shortens the delay before updated pages appear in AI-assisted answers.",
+          "IndexNow alerts Bing and other participating search engines when you add, update, or remove a URL. A notification can speed up discovery, but it cannot guarantee indexing or a citation in an AI answer.",
           "IndexNow is a discovery signal only: it never bypasses robots.txt rules, noindex tags, HTTP errors, or quality evaluation."
         ]
       },
@@ -773,7 +773,7 @@
           },
           {
             "title": "GPTBot",
-            "description": "OpenAI’s training crawler. You can disallow GPTBot while keeping OAI-SearchBot and Bingbot allowed if you want search citations without training use."
+            "description": "OpenAI’s training crawler. Blocking GPTBot leaves OAI-SearchBot access unchanged and does not set Microsoft’s training preference."
           }
         ]
       },
@@ -783,6 +783,63 @@
           "Do not use a Noindex: directive inside robots.txt — it is deprecated and ignored by modern crawlers. Control crawling in robots.txt and control indexing with <meta name=\"robots\" content=\"noindex\"> or an X-Robots-Tag HTTP header."
         ],
         "code": "User-agent: *\nAllow: /\n\nUser-agent: Bingbot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\n# Optional: opt out of AI model training while keeping search discovery\nUser-agent: GPTBot\nDisallow: /\n\nSitemap: https://www.example.com/sitemap.xml"
+      },
+      {
+        "title": "Bing AI Training: opt out of training across your site",
+        "paragraphs": [
+          "To keep pages eligible for Bing and Copilot answers while opting out of generative AI training, keep Bingbot access open and append this group to robots.txt. Replace / with /articles/ to limit the rule to that directory. A page-level ai-training:allow or ai-training:disallow overrides the training rule in robots.txt."
+        ],
+        "code": "User-Agent: __usage_ai-training\nDisallow: /"
+      },
+      {
+        "title": "Bing AI Grounding: let AI answers draw on a page",
+        "paragraphs": [
+          "Add this tag to the HTML head to allow Microsoft to use the page when generating answers. A citation is never guaranteed. You can also use an X-Robots-Tag response header. Grounding is a page-level setting only, with no robots.txt equivalent.",
+          "Use ai-grounding:disallowextended to limit use to Microsoft-operated products or ai-grounding:disallow to opt out entirely. Training and grounding each default to Allow. Neither changes eligibility for traditional Bing search results."
+        ],
+        "code": "<meta name=\"Bingbot\" content=\"ai-grounding:allow\">"
+      },
+      {
+        "title": "Migration timeline for NoArchive and NoCache",
+        "paragraphs": [
+          "Once Microsoft detects either new preference on a site, it ignores the old tags for both uses across that site. Review both preferences before publishing either one."
+        ],
+        "items": [
+          {
+            "title": "December 15, 2026",
+            "description": "Temporary grounding preferences open in Bing Webmaster Tools only for sites using NoArchive or NoCache on that date."
+          },
+          {
+            "title": "February 1, 2027",
+            "description": "Microsoft starts applying the new preferences as it crawls. The timing varies by page."
+          },
+          {
+            "title": "Before March 1, 2027",
+            "description": "To keep restricting training, publish your training preference. There is no temporary training setting. To maintain grounding restrictions, publish page-level preferences and record a temporary preference in Bing Webmaster Tools."
+          },
+          {
+            "title": "September 30, 2027",
+            "description": "Temporary grounding preferences expire. For each page, the temporary setting ends sooner if Microsoft recrawls it and finds the new grounding preference."
+          }
+        ],
+        "links": [
+          {
+            "href": "https://blogs.bing.com/search/2026/10/your-content-your-choice-clearer-preferences-for-training-and-grounding/",
+            "label": "Read Microsoft’s announcement"
+          }
+        ]
+      },
+      {
+        "title": "Notify Bing after migration",
+        "paragraphs": [
+          "Compare sitemaps before and after deployment with Sitemap Diff to find new URLs and changes to lastmod. The tool cannot detect changes to HTML tags or response headers. Check the deployment list for any missing pages before submitting affected URLs through IndexNow. IndexNow cannot guarantee a recrawl date."
+        ],
+        "links": [
+          {
+            "href": "/tools/sitemap-diff",
+            "label": "Open Sitemap Diff"
+          }
+        ]
       },
       {
         "title": "Pre-flight AI search audit checklist",

@@ -751,12 +751,12 @@
       "Bingbot"
     ],
     "publishedAt": "2026-11-25",
-    "updatedAt": "2026-11-25",
+    "updatedAt": "2026-12-03",
     "sections": [
       {
         "title": "IndexNow と AI 検索のつながり",
         "paragraphs": [
-          "IndexNow はページの追加・更新・削除を Bing・Yandex・Seznam.cz・Naver・Yep へ即座に通知します。Microsoft Copilot は Bing のインデックスを直接利用しており、ChatGPT Search も Web 検索の発見シグナルとして Bing のインデックスを広く活用するため、タイムリーな通知は AI 回答に最新情報が反映されるまでの待ち時間を短縮します。",
+          "IndexNow は URL の追加、更新、削除を Bing などの対応検索エンジンに通知します。変更の早期発見に役立ちますが、インデックス登録や AI 回答での引用は保証されません。",
           "なお IndexNow は発見通知専用であり、robots.txt の拒否設定や noindex、HTTP エラー、品質評価をバイパスするものではありません。"
         ]
       },
@@ -773,7 +773,7 @@
           },
           {
             "title": "GPTBot",
-            "description": "OpenAI のモデル学習用クローラーです。検索引用のみ許可して学習をオプトアウトしたい場合は、GPTBot だけ Disallow できます。"
+            "description": "OpenAI のモデル学習用クローラーです。GPTBot だけをブロックしても、OAI-SearchBot のアクセス権や Microsoft の学習設定は変わりません。"
           }
         ]
       },
@@ -783,6 +783,63 @@
           "robots.txt 内の Noindex: 記述は非推奨であり無視されます。クロール制御は robots.txt、インデックス除外は <meta name=\"robots\" content=\"noindex\"> または X-Robots-Tag ヘッダーで行ってください。"
         ],
         "code": "User-agent: *\nAllow: /\n\nUser-agent: Bingbot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\n# 任意: 検索発見は維持しつつ学習クローラーのみ拒否\nUser-agent: GPTBot\nDisallow: /\n\nSitemap: https://www.example.com/sitemap.xml"
+      },
+      {
+        "title": "Bing AI Training でサイト全体を学習対象から除外する",
+        "paragraphs": [
+          "Bing や Copilot の回答への利用を許可しつつ、生成 AI の学習への利用を拒否するには、Bingbot のクロールを許可したまま、次の設定を robots.txt に追記します。対象を特定のディレクトリに絞る場合は、/ を /articles/ などに変更します。ページ単位の ai-training:allow または ai-training:disallow が robots.txt の学習設定に優先します。"
+        ],
+        "code": "User-Agent: __usage_ai-training\nDisallow: /"
+      },
+      {
+        "title": "Bing AI Grounding で回答生成への利用を許可する",
+        "paragraphs": [
+          "次のタグを HTML の head 内に追加すると、回答の生成時にページの内容を参照できるようになります。引用は保証されません。X-Robots-Tag レスポンスヘッダーでも指定できます。Grounding はページ単位の設定で、robots.txt では指定できません。",
+          "Microsoft 自社製品に限って許可する場合は ai-grounding:disallowextended、全面的に拒否する場合は ai-grounding:disallow を指定します。学習と回答生成は個別に設定でき、初期値はどちらも Allow です。通常の Bing 検索への掲載資格には影響しません。"
+        ],
+        "code": "<meta name=\"Bingbot\" content=\"ai-grounding:allow\">"
+      },
+      {
+        "title": "NoArchive / NoCache の移行スケジュール",
+        "paragraphs": [
+          "Microsoft がサイト内でどちらか一方の新設定を検出すると、そのサイトでは両方の用途について旧タグが無効になります。公開前に両方の設定を確認してください。"
+        ],
+        "items": [
+          {
+            "title": "2026年12月15日",
+            "description": "この時点で NoArchive または NoCache を使用しているサイトに限り、Bing Webmaster Tools で Grounding の暫定設定が可能になります。"
+          },
+          {
+            "title": "2027年2月1日",
+            "description": "Microsoft がクロール時に新設定の適用を開始します。反映時期はページごとに異なります。"
+          },
+          {
+            "title": "2027年3月1日より前",
+            "description": "学習の制限を続けるには、学習設定を公開してください。学習用の暫定設定はありません。回答生成の制限を続けるには、各ページに設定を公開し、Bing Webmaster Tools で暫定設定も登録してください。"
+          },
+          {
+            "title": "2027年9月30日",
+            "description": "暫定設定の有効期限です。それ以前に再クロールで新しい Grounding 設定が検出されたページでは、その時点で暫定設定が終了します。"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://blogs.bing.com/search/2026/10/your-content-your-choice-clearer-preferences-for-training-and-grounding/",
+            "label": "Microsoft の公式発表を読む"
+          }
+        ]
+      },
+      {
+        "title": "移行後に Bing に変更を通知する",
+        "paragraphs": [
+          "Sitemap Diff で公開前後のサイトマップを比較し、新規 URL と lastmod が変わった URL を確認します。HTML タグやレスポンスヘッダーの変更は検出できないため、リリース時の変更一覧と照合してから対象 URL を IndexNow で送信してください。再クロールの時期は保証されません。"
+        ],
+        "links": [
+          {
+            "href": "/tools/sitemap-diff",
+            "label": "サイトマップ差分比較ツールを開く"
+          }
+        ]
       },
       {
         "title": "AI 検索向けチェックリスト",
