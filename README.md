@@ -44,6 +44,15 @@ npx -y -p submitnow-mcp submitnow check-key --host www.example.com --key "$INDEX
 node cli/submitnow.ts submit --sitemap https://www.example.com/sitemap.xml --lastmod-days 7 --key "$INDEXNOW_KEY" --dry-run
 ```
 
+### Try submitnow MCP on Glama
+
+You can inspect `submitnow` on Glama before installing it locally:
+
+- [submitnow MCP Server on Glama](https://glama.ai/mcp/servers/overstarry/submitnow) (local stdio package `submitnow-mcp`)
+- [submitnow Remote MCP Connector on Glama](https://glama.ai/mcp/connectors/io.github.overstarry/submitnow) (hosted Streamable HTTP endpoint `https://www.submitnow.dev/mcp`)
+
+From the Glama listing you can browse all available MCP tools, review the server's quality score, and test the server online using [MCP Inspector](https://glama.ai/mcp/inspector).
+
 ## Testing & Verification
 
 ```bash
