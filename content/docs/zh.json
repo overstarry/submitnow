@@ -1048,7 +1048,7 @@
       "AI Agent SEO 工具"
     ],
     "publishedAt": "2026-11-25",
-    "updatedAt": "2026-12-03",
+    "updatedAt": "2026-12-04",
     "sections": [
       {
         "title": "零依赖本地 CLI",
@@ -1101,6 +1101,26 @@
           {
             "title": "seo_check_robots",
             "description": "按 RFC 9309 规则测试线上或内联 robots.txt 对 9 个搜索与 AI 爬虫（Bingbot、OAI-SearchBot、Googlebot、PerplexityBot、YandexBot、GPTBot、ClaudeBot 等）的放行结果，提取声明的 Sitemap 并核查 /llms.txt。"
+          }
+        ]
+      },
+      {
+        "title": "在 Glama 与 npm 上查看和测试 submitnow MCP",
+        "paragraphs": [
+          "在接入客户端之前，你可以先在 Glama 上浏览全部 MCP 工具定义、查看端点健康度与质量评分，或在线试用托管 Streamable HTTP 端点。"
+        ],
+        "links": [
+          {
+            "href": "https://glama.ai/mcp/connectors/io.github.overstarry/submitnow",
+            "label": "Glama Remote MCP Connector (submitnow)"
+          },
+          {
+            "href": "https://glama.ai/mcp/servers/overstarry/submitnow",
+            "label": "Glama MCP Server 页面 (overstarry/submitnow)"
+          },
+          {
+            "href": "https://www.npmjs.com/package/submitnow-mcp",
+            "label": "npm 包页面 (submitnow-mcp)"
           }
         ]
       }

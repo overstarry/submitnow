@@ -1048,7 +1048,7 @@
       "Claude Code SEO"
     ],
     "publishedAt": "2026-11-25",
-    "updatedAt": "2026-12-03",
+    "updatedAt": "2026-12-04",
     "sections": [
       {
         "title": "依存関係ゼロのローカル CLI",
@@ -1101,6 +1101,26 @@
           {
             "title": "seo_check_robots",
             "description": "公開中またはインラインの robots.txt を RFC 9309 に従い 9 種類の検索・AI クローラー（Bingbot・OAI-SearchBot・Googlebot・PerplexityBot・YandexBot・GPTBot・ClaudeBot 等）に対して判定し、宣言済みサイトマップと /llms.txt も確認します。"
+          }
+        ]
+      },
+      {
+        "title": "Glama・npm で submitnow MCP を確認する",
+        "paragraphs": [
+          "クライアントに接続する前に、Glama 上で公開されている全 MCP ツール定義、エンドポイントの稼働状態・品質スコアの確認や、ホスト型 Streamable HTTP コネクタのオンライン検証ができます。"
+        ],
+        "links": [
+          {
+            "href": "https://glama.ai/mcp/connectors/io.github.overstarry/submitnow",
+            "label": "Glama Remote MCP Connector (submitnow)"
+          },
+          {
+            "href": "https://glama.ai/mcp/servers/overstarry/submitnow",
+            "label": "Glama MCP Server ページ (overstarry/submitnow)"
+          },
+          {
+            "href": "https://www.npmjs.com/package/submitnow-mcp",
+            "label": "npm パッケージ (submitnow-mcp)"
           }
         ]
       }
