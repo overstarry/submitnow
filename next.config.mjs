@@ -36,7 +36,6 @@ const nextConfig = {
     // Empty wildcard captures leave a trailing slash on Vercel's RSC rewrites.
     // Match index pages exactly and require a nonempty path for detail pages.
     const defaultLocaleRoutes = [
-      "/",
       "/about",
       "/blog",
       "/blog/:path+",
@@ -54,7 +53,7 @@ const nextConfig = {
     return {
       afterFiles: defaultLocaleRoutes.map((source) => ({
         source,
-        destination: source === "/" ? "/en" : `/en${source}`,
+        destination: `/en${source}`,
       })),
     };
   },
