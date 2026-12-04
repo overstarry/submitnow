@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import { localeSwitchHref } from '../lib/locale-switch.ts';
 import { classifyMdxHref } from '../lib/mdx-links.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -13,6 +14,12 @@ function readText(relPath: string): string {
 function readJson<T = Record<string, unknown>>(relPath: string): T {
   return JSON.parse(readText(relPath)) as T;
 }
+
+test('language switches retain deep links without replaying an unsubscribe token', () => {
+  const search = '?url=https%3A%2F%2Fexample.org%2Fa%3Fx%3D1%26y%3D2&tag=a&tag=b';
+  assert.equal(localeSwitchHref('/tools/sitemap-viewer', search), `/tools/sitemap-viewer${search}`);
+  assert.equal(localeSwitchHref('/unsubscribe', '?token=test'), '/unsubscribe');
+});
 
 test('classifyMdxHref routes internal paths through locale-aware Link without double-prefixing', () => {
   assert.equal(classifyMdxHref('/'), 'localized-internal');

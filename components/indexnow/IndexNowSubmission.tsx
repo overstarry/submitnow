@@ -69,7 +69,10 @@ const LASTMOD_OPTIONS = [
   { value: "30", key: "last30d" },
 ] as const;
 
-export default function IndexNowSubmission() {
+export default function IndexNowSubmission({ statusDocs, docsLabel }: {
+  statusDocs: Record<number, string | undefined>;
+  docsLabel: string;
+}) {
   const t = useTranslations("IndexNow");
   const tChecker = useTranslations("Tools.keyChecker");
   const supportedEngines = [
@@ -99,6 +102,7 @@ export default function IndexNowSubmission() {
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [errorDetailText, setErrorDetailText] = useState<string>("");
   const [errorStatusCode, setErrorStatusCode] = useState<number | null>(null);
+  const statusDoc = errorStatusCode === null ? undefined : statusDocs[errorStatusCode];
   const [submittedCount, setSubmittedCount] = useState<number | null>(null);
   const [submittedBatches, setSubmittedBatches] = useState<number>(1);
   const [submittedHost, setSubmittedHost] = useState<string | null>(null);
@@ -1069,12 +1073,10 @@ export default function IndexNowSubmission() {
                           <>
                             {" "}
                             <Link
-                              href={`/docs/status-codes/${errorStatusCode}`}
+                              href={statusDoc ?? "/docs"}
                               className="font-semibold underline underline-offset-2"
                             >
-                              {t("errors.explainCode", {
-                                status: errorStatusCode,
-                              })}
+                              {statusDoc ? t("errors.explainCode", { status: errorStatusCode }) : docsLabel}
                             </Link>
                           </>
                         )}

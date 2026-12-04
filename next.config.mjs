@@ -33,23 +33,28 @@ const nextConfig = {
     ];
   },
   async rewrites() {
+    // Empty wildcard captures leave a trailing slash on Vercel's RSC rewrites.
+    // Match index pages exactly and require a nonempty path for detail pages.
     const defaultLocaleRoutes = [
-      "",
-      "about",
-      "blog",
-      "compare",
-      "docs",
-      "pricing",
-      "privacy-policy",
-      "terms-of-service",
-      "tools",
-      "unsubscribe",
+      "/",
+      "/about",
+      "/blog",
+      "/blog/:path+",
+      "/compare",
+      "/docs",
+      "/docs/:path+",
+      "/pricing",
+      "/privacy-policy",
+      "/terms-of-service",
+      "/tools",
+      "/tools/:path+",
+      "/unsubscribe",
     ];
 
     return {
-      afterFiles: defaultLocaleRoutes.map((route) => ({
-        source: route ? `/${route}/:path*` : "/",
-        destination: route ? `/en/${route}/:path*` : "/en",
+      afterFiles: defaultLocaleRoutes.map((source) => ({
+        source,
+        destination: source === "/" ? "/en" : `/en${source}`,
       })),
     };
   },
