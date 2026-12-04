@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Dependencies persist in the snapshot. No services or credentials need restoring.
