@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+# Orb login shells include ~/.local/bin; use the base tools when they match.
+export PATH="$HOME/.local/bin:$PATH"
+node_range=$(node -p "require('./package.json').engines.node")
+pnpm_spec=$(node -p "require('./package.json').packageManager")
+if [[ $(node -p 'process.versions.node.split(".")[0]') != "${node_range%.x}" ]]; then
+  echo "Installing Node $node_range"
+  time npm install --global --prefix "$HOME/.local" "node@$node_range"
+  hash -r
+fi
+if [[ $(pnpm --version 2>/dev/null || true) != "${pnpm_spec#pnpm@}" ]]; then
+  echo "Installing $pnpm_spec"
+  time npm install --global --prefix "$HOME/.local" "$pnpm_spec"
+  hash -r
+fi
+
+echo "Installing locked dependencies with Node $(node --version) and pnpm $(pnpm --version)"
+time CI=1 NODE_ENV=development pnpm install --frozen-lockfile --prefer-offline
+
+if [[ ! -e .env ]]; then
+  cp -- .env.example .env
+fi

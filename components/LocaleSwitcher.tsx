@@ -14,16 +14,15 @@ import {
   usePathname,
   useRouter,
 } from "@/i18n/routing";
+import { localeSwitchHref } from "@/lib/locale-switch";
 import { useLocaleStore } from "@/stores/localeStore";
 import { Globe } from "lucide-react";
 import { useLocale } from "next-intl";
-import { useParams } from "next/navigation";
 import { useTransition } from "react";
 
 export default function LocaleSwitcher() {
   const router = useRouter();
   const pathname = usePathname();
-  const params = useParams();
   const locale = useLocale();
   const { dismissLanguageAlert } = useLocaleStore();
   const [, startTransition] = useTransition();
@@ -32,14 +31,7 @@ export default function LocaleSwitcher() {
     dismissLanguageAlert();
 
     startTransition(() => {
-      router.replace(
-        // @ts-expect-error -- TypeScript will validate that only known `params`
-        // are used in combination with a given `pathname`. Since the two will
-        // always match for the current route, we can skip runtime checks.
-        // { pathname: "/", params: params || {} }, // if your want to redirect to the home page
-        { pathname, params: params || {} }, // if your want to redirect to the current page
-        { locale: nextLocale }
-      );
+      router.replace(localeSwitchHref(pathname, window.location.search), { locale: nextLocale });
     });
   }
 

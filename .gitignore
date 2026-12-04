@@ -134,3 +134,6 @@ dist
 # sitemap
 */sitemap*.xml
 */robots.txt
+
+# Amp's per-orb portal registrations
+/.amp/portals/

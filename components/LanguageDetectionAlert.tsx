@@ -8,6 +8,7 @@ import {
   usePathname,
 } from "@/i18n/routing";
 import { LANGUAGE_DETECTION_MESSAGES } from "@/lib/language-detection-messages";
+import { localeSwitchHref } from "@/lib/locale-switch";
 import { cn } from "@/lib/utils";
 import { useLocaleStore } from "@/stores/localeStore";
 import { ArrowRight, Globe, X } from "lucide-react";
@@ -141,7 +142,7 @@ export function LanguageDetectionAlert() {
           <div className="flex items-center justify-between">
             <Button asChild onClick={handleSwitchLanguage}>
               <I18nLink
-                href={pathname || "/"}
+                href={localeSwitchHref(pathname, window.location.search)}
                 title={`${alertMessages.switchTo} ${LOCALE_NAMES[detectedLocale]}`}
                 locale={detectedLocale as any}
                 className={cn(

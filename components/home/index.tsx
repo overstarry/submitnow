@@ -4,8 +4,16 @@ import HowItWorks from "@/components/home/HowItWorks";
 import ResponseCodes from "@/components/home/ResponseCodes";
 import IndexNowSubmission from "@/components/indexnow/IndexNowSubmission";
 import ToolsPreview from "@/components/tools/ToolsPreview";
+import { getDocs } from "@/lib/docs";
+import { useLocale, useTranslations } from "next-intl";
 
 export default function HomeComponent() {
+  const t = useTranslations("Home");
+  const statusDocs = Object.fromEntries(
+    getDocs(useLocale()).filter((doc) => doc.statusCode !== undefined)
+      .map((doc) => [doc.statusCode, `/docs/${doc.slug}`])
+  );
+
   return (
     <section className="relative w-full overflow-hidden">
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-50 via-white to-blue-50 dark:from-slate-950 dark:via-slate-950 dark:to-slate-900" />
@@ -16,7 +24,7 @@ export default function HomeComponent() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:items-start">
           <Hero />
           <div className="w-full">
-            <IndexNowSubmission />
+            <IndexNowSubmission statusDocs={statusDocs} docsLabel={t("ctaDocs")} />
           </div>
         </div>
         <ToolsPreview />
