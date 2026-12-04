@@ -128,8 +128,8 @@
     {
       "heading": "submitnow の CLI・MCP サーバーは他の自動化手段とどう違うか？",
       "paragraphs": [
-        "Claude Code・Cursor・Antigravity に submitnow MCP サーバーを接続すると、indexnow_generate_key・indexnow_check_key・indexnow_fetch_sitemap・indexnow_submit_urls・seo_inspect_sitemap・seo_check_redirects・seo_check_robots の 7 ツールを IDE から直接呼び出せます。",
-        "Claude Code・Cursor・Antigravity に submitnow MCP サーバーを接続すると、indexnow_generate_key・indexnow_check_key・indexnow_fetch_sitemap・indexnow_submit_urls の 4 ツールを IDE から直接呼び出せます。"
+        "多くの Web 専用ツールは手動フォーム止まりで、CI 化するときに検証や分割ロジックを書き直す必要があります。submitnow は Web ワークベンチ・ホスト型 Streamable HTTP MCP（/mcp）・npx submitnow-mcp stdio・cli/submitnow.ts が同一のテスト済みランタイムを共有します。",
+        "Claude Code・Cursor・Antigravity に submitnow MCP サーバーを接続すると、indexnow_generate_key・indexnow_check_key・indexnow_fetch_sitemap・indexnow_submit_urls・seo_inspect_sitemap・seo_check_redirects・seo_check_robots の 7 ツールを IDE から直接呼び出せます。"
       ]
     }
   ],

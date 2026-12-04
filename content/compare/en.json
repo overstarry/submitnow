@@ -128,8 +128,8 @@
     {
       "heading": "How do submitnow CLI & MCP compare with other IndexNow automation options?",
       "paragraphs": [
-        "Inside AI coding agents (Claude Code, Cursor, Antigravity), the submitnow MCP server exposes seven focused tools — indexnow_generate_key, indexnow_check_key, indexnow_fetch_sitemap, indexnow_submit_urls, seo_inspect_sitemap, seo_check_redirects, and seo_check_robots — with identical SSRF protections and subdirectory keyLocation scope validation.",
-        "Inside AI coding agents (Claude Code, Cursor, Antigravity), the submitnow MCP server exposes four focused tools — indexnow_generate_key, indexnow_check_key, indexnow_fetch_sitemap, and indexnow_submit_urls — with identical SSRF protections and subdirectory keyLocation scope validation."
+        "Most web-only IndexNow GUIs stop at a browser form, forcing engineers to rewrite validation and chunking logic separately in CI scripts. submitnow shares one tested runtime across the web workbench, hosted Streamable HTTP MCP (/mcp), npx submitnow-mcp stdio server, and cli/submitnow.ts.",
+        "Inside AI coding agents (Claude Code, Cursor, Antigravity), the submitnow MCP server exposes seven focused tools — indexnow_generate_key, indexnow_check_key, indexnow_fetch_sitemap, indexnow_submit_urls, seo_inspect_sitemap, seo_check_redirects, and seo_check_robots — with identical SSRF protections and subdirectory keyLocation scope validation."
       ]
     }
   ],

@@ -128,8 +128,8 @@
     {
       "heading": "submitnow 的 CLI 与 MCP Server 与传统网页工具有什么不同？",
       "paragraphs": [
-        "在 Claude Code、Cursor 或 Antigravity 中接入 submitnow MCP Server 后，AI 助手可直接调用 indexnow_generate_key、indexnow_check_key、indexnow_fetch_sitemap、indexnow_submit_urls、seo_inspect_sitemap、seo_check_redirects 与 seo_check_robots 七个工具，发版前后一站完成体检、公网验签与增量推送。",
-        "在 Claude Code、Cursor 或 Antigravity 中接入 submitnow MCP Server 后，AI 助手可直接调用 indexnow_generate_key、indexnow_check_key、indexnow_fetch_sitemap 与 indexnow_submit_urls 四个工具，发版后一句话完成公网验签与增量推送。"
+        "绝大多数 IndexNow 在线工具只提供手工表单，团队落地自动化时仍要自己重写去重、主机校验、子目录 keyLocation 边界检查与分批逻辑。submitnow 在 Web 工作台、托管 Streamable HTTP MCP（/mcp）、npx submitnow-mcp 本地 stdio 服务与 cli/submitnow.ts 之间共用同一套经测试的运行时内核。",
+        "在 Claude Code、Cursor 或 Antigravity 中接入 submitnow MCP Server 后，AI 助手可直接调用 indexnow_generate_key、indexnow_check_key、indexnow_fetch_sitemap、indexnow_submit_urls、seo_inspect_sitemap、seo_check_redirects 与 seo_check_robots 七个工具，发版前后一站完成体检、公网验签与增量推送。"
       ]
     }
   ],
