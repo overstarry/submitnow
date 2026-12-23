@@ -11,12 +11,13 @@ A free, multilingual web workbench, browser-first SEO toolkit, and zero-dependen
 - **Six browser-first utilities**: Key Generator, SSRF-guarded Key File Checker, URL Normalizer, Batch Builder (10,000-URL chunking), Sitemap Diff (added / changed / removed), and Code Generator (`curl`, JavaScript, Python, Go, GitHub Actions, JSON)
 - **Local multi-site profiles & exportable history**: Opt-in browser `localStorage` profiles, per-host sitemap baselines, one-click reload/retry, and CSV/JSON history exports
 - **Zero-dependency CLI & MCP server**: Run `pnpm cli` or connect `pnpm mcp` to Claude Code, Cursor, or Antigravity
+- **[MCP Apps](#mcp-apps)**: Inspect sitemaps, test crawler access, trace redirects, and review IndexNow batches in your conversation
 - **Privacy & security hardened**: No server database persistence, SSRF protection on outbound fetches, HMAC-signed newsletter unsubscribe tokens, and per-IP rate limiting (Upstash Redis + production in-memory fallback)
 - **Multilingual UI & documentation**: English, Simplified Chinese, and Japanese
 
 ## Prerequisites
 
-- Node.js 22+
+- Node.js 26.x for repository development, or 20+ for the standalone `submitnow-mcp` npm package
 - pnpm (recommended)
 
 ## Quick start
@@ -37,12 +38,22 @@ Open `http://localhost:3000`.
 claude mcp add --transport http submitnow https://www.submitnow.dev/mcp
 
 # Local stdio MCP via npm (zero hosted IP rate limits)
-npx -y submitnow-mcp
+npx -y submitnow-mcp@2.4.0
 
 # CLI usage (via npm or local repo)
 npx -y -p submitnow-mcp submitnow check-key --host www.example.com --key "$INDEXNOW_KEY"
 node cli/submitnow.ts submit --sitemap https://www.example.com/sitemap.xml --lastmod-days 7 --key "$INDEXNOW_KEY" --dry-run
 ```
+
+### MCP Apps
+
+With `submitnow-mcp` v2.4.0, clients that support [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview) can display five interactive views over hosted Streamable HTTP or local stdio. Other clients still receive JSON text from all seven tools. Try this read-only prompt:
+
+> Use `seo_inspect_sitemap` to inspect `https://www.submitnow.dev/sitemap.xml`. Show me the directory breakdown. Do not submit any URLs.
+
+Filter sitemap entries by path or `lastmod`, test `robots.txt` rules against nine search and AI crawlers, or follow redirects to check the final page’s canonical URL and `noindex` directives.
+
+For a site you control, select URLs, choose an endpoint, enter your key, then preview and confirm the batches in the app. **Direct calls to `indexnow_submit_urls` send immediately unless you set `dryRun: true`.** See the [MCP Apps setup and submission guide](https://www.submitnow.dev/docs/integrations/cli-and-mcp).
 
 ### Try submitnow MCP on Glama
 

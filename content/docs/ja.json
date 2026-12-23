@@ -1038,24 +1038,32 @@
     "slug": "integrations/cli-and-mcp",
     "category": "integration",
     "platform": "CLI & MCP",
-    "title": "submitnow CLI・MCP サーバーによる自動化",
-    "description": "インストール不要のホスト型 Streamable HTTP MCP（/mcp）へ直接接続するか、npx submitnow-mcp と依存関係ゼロの Node CLI でターミナルや Claude Code・Cursor・Antigravity から IndexNow を操作します。",
-    "summary": "キー診断、サイトマップ取得、自動分割送信をターミナルと AI コーディングエージェントへ組み込みます。",
+    "title": "MCP Apps と CLI で IndexNow に URL を送信する",
+    "description": "submitnow の MCP サーバーに接続して、会話の中でサイトマップ、クローラーのアクセス可否、リダイレクトを調べ、IndexNow への送信内容を確認できます。CLI で送信を自動化する方法も紹介します。",
+    "summary": "ホスト型の HTTP またはローカルの stdio で接続し、MCP Apps で URL を絞り込んで送信前に確認します。CLI での自動化にも対応しています。",
     "keywords": [
+      "MCP Apps",
       "IndexNow CLI",
       "IndexNow MCP サーバー",
       "Model Context Protocol IndexNow",
       "Claude Code SEO"
     ],
     "publishedAt": "2026-11-25",
-    "updatedAt": "2026-12-04",
+    "updatedAt": "2026-12-23",
     "sections": [
       {
-        "title": "依存関係ゼロのローカル CLI",
+        "title": "MCP Apps でサイトマップを調べる",
         "paragraphs": [
-          "リポジトリ同梱の cli/submitnow.ts は Web UI と同一の SSRF 対策・キー範囲検証・サイトマップインデックス展開・自動分割ロジックを共有し、Node 22+ でそのまま実行できます。"
+          "submitnow-mcp v2.4.0 から、MCP Apps 対応クライアントでは 5 つの対話型ビューを日本語、英語、中国語で表示できます。JSON テキストしか表示されない場合は、クライアントが MCP Apps に対応しているか確認してください。未対応でも全 7 ツールを利用できます。",
+          "以下のどちらかの方法で接続してから、次のように依頼してみてください。キーは不要で、URL も送信されません。",
+          "「seo_inspect_sitemap で https://www.submitnow.dev/sitemap.xml を調べ、ディレクトリごとの URL 件数を表示してください。URL は送信しないでください。」"
         ],
-        "code": "# 48 文字の 16 進キーを生成して <key>.txt を書き出す\nnode cli/submitnow.ts generate-key --write\n\n# 公開キーファイルを診断する\nnode cli/submitnow.ts check-key --host www.example.com --key \"$INDEXNOW_KEY\"\n\n# 公開サイトマップから過去 7 日の更新 URL を取得する\nnode cli/submitnow.ts fetch-sitemap --url https://www.example.com/sitemap.xml --lastmod-days 7\n\n# URL を送信する（10,000 件超は自動分割）\nnode cli/submitnow.ts submit --key \"$INDEXNOW_KEY\" --urls https://www.example.com/post-1 https://www.example.com/post-2"
+        "links": [
+          {
+            "href": "https://modelcontextprotocol.io/extensions/apps/overview",
+            "label": "MCP Apps 公式ガイド（英語）"
+          }
+        ]
       },
       {
         "title": "ホスト型 Streamable HTTP MCP へインストール不要で接続",
@@ -1065,11 +1073,55 @@
         "code": "# Claude Code\nclaude mcp add --transport http submitnow https://www.submitnow.dev/mcp\n\n# JSON クライアント設定\n{\n  \"mcpServers\": {\n    \"submitnow\": {\n      \"type\": \"http\",\n      \"url\": \"https://www.submitnow.dev/mcp\"\n    }\n  }\n}"
       },
       {
-        "title": "ローカル stdio MCP を npx で実行（ホスト側制限なし）",
+        "title": "npx でローカルの stdio サーバーを起動する",
         "paragraphs": [
-          "npx -y submitnow-mcp（またはリポジトリ内の mcp/server.ts）をローカル起動すれば、ホスト側 IP レート制限なしでキー検証・サイトマップ取得・自動分割送信を実行できます。"
+          "Node.js 20 以上を用意し、クライアントに次の設定を追加します。npx で MCP サーバーをローカルに起動するため、submitnow のホスト型サービスの IP ごとのレート制限は適用されません。"
         ],
-        "code": "{\n  \"mcpServers\": {\n    \"submitnow\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"submitnow-mcp\"]\n    }\n  }\n}"
+        "code": "{\n  \"mcpServers\": {\n    \"submitnow\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"submitnow-mcp@2.4.0\"]\n    }\n  }\n}"
+      },
+      {
+        "title": "会話の中で URL を絞り込み、クロールの問題を調べる",
+        "items": [
+          {
+            "title": "サイトマップから URL を選ぶ",
+            "description": "ディレクトリ、キーワード、lastmod で絞り込み、複数ページにまたがって URL を選べます。seo_inspect_sitemap は一致した全件を集計しますが、選べるのは返されたサンプルだけです（maxUrls の既定値は 200）。indexnow_fetch_sitemap では取得した URL をすべて表示できます。"
+          },
+          {
+            "title": "クローラーのアクセス可否を試す",
+            "description": "seo_check_robots でパスや robots.txt の内容を変え、9 種類の検索・AI クローラーにどのルールが適用されるかを確認します。編集内容は公開サイトに反映されません。プレビューが途中で切れている場合は、クライアント経由で対象のパスを再チェックしてください。"
+          },
+          {
+            "title": "リダイレクトをたどる",
+            "description": "seo_check_redirects で各転送の HTTP ステータスと所要時間を確認します。最終ページの canonical URL が意図したものか、noindex が指定されていないかも確認できます。"
+          }
+        ]
+      },
+      {
+        "title": "IndexNow への送信内容を確認して送信する",
+        "paragraphs": [
+          "ビューから再チェックや送信を行うには、クライアントがビューからのツール呼び出しを許可している必要があります。indexnow_submit_urls を直接呼び出してプレビューする場合は dryRun: true を指定してください。dryRun を省略するか false にすると、画面での確認を待たずに送信されます。"
+        ],
+        "items": [
+          {
+            "title": "1. 管理するサイトの URL を選ぶ",
+            "description": "同じホストの URL を選び、送信先と IndexNow キーを指定します。キーファイルが既定の場所にない場合は keyLocation を入力します。公開キーファイルの検証には別途 indexnow_check_key を使います。"
+          },
+          {
+            "title": "2. プレビューで内容を確認する",
+            "description": "クライアントは URL とキーを MCP サーバーに送り、ホスト、プロトコル、キーの適用範囲を検証します。プレビューでは検索エンジンへの送信も公開キーファイルの検証も行いません。ドメイン、送信先、正規化後の URL、各バッチの件数を確認し、確認欄にチェックを入れて送信します。"
+          },
+          {
+            "title": "3. 結果を確認し、必要な分だけ再送する",
+            "description": "一部のバッチが失敗した場合は、失敗したバッチと未送信のバッチだけを再度プレビューし、確認してから再送します。自動再送はありません。タイムアウトなどで届いたかどうかが不明なときは、先に送信先で受信状況を確認してください。"
+          }
+        ]
+      },
+      {
+        "title": "ローカルの CLI で送信内容をプレビューする",
+        "paragraphs": [
+          "リポジトリのルートで Node.js 26.x を使って実行します。ドメインを置き換え、INDEXNOW_KEY に自分のキーを設定してください。最後のコマンドは 1 バッチ最大 10,000 件の送信内容をプレビューします。実際に送信するときだけ --dry-run を外します。"
+        ],
+        "code": "# 48 文字の 16 進キーを生成して <key>.txt を書き出す\nnode cli/submitnow.ts generate-key --write\n\n# 公開キーファイルを診断する\nnode cli/submitnow.ts check-key --host www.example.com --key \"$INDEXNOW_KEY\"\n\n# 公開サイトマップから過去 7 日の更新 URL を取得する\nnode cli/submitnow.ts fetch-sitemap --url https://www.example.com/sitemap.xml --lastmod-days 7\n\n# URL を送信せずにバッチをプレビューする\nnode cli/submitnow.ts submit --dry-run --key \"$INDEXNOW_KEY\" --urls https://www.example.com/post-1 https://www.example.com/post-2"
       },
       {
         "title": "提供される MCP ツール",

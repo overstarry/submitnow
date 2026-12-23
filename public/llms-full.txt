@@ -77,6 +77,7 @@ submitnow forwards IndexNow batch submission requests server-side to `https://ap
 - **GitHub Actions** (`https://www.submitnow.dev/docs/integrations/github-actions`): Post-deploy key verification and delta-only submission with `INDEXNOW_KEY` secrets.
 - **Astro, Hugo & Static Sites** (`https://www.submitnow.dev/docs/integrations/astro-hugo`): Static key file placement and canonical trailing-slash alignment.
 - **CLI & MCP Server** (`https://www.submitnow.dev/docs/integrations/cli-and-mcp`): Connect Claude Code, Cursor, or Antigravity directly to the zero-install hosted Streamable HTTP MCP (`https://www.submitnow.dev/mcp`), run the local stdio MCP server via `npx -y submitnow-mcp` (zero hosted IP limits), or run the CLI (`npx -y -p submitnow-mcp submitnow` / `node cli/submitnow.ts`) in terminals/CI (`indexnow_generate_key`, `indexnow_check_key`, `indexnow_fetch_sitemap`, `indexnow_submit_urls`, `seo_inspect_sitemap`, `seo_check_redirects`, `seo_check_robots`).
+- **MCP Apps** (v2.4.0): Compatible clients can display interactive sitemap inspection and selection, crawler simulations, redirect traces, and IndexNow batch previews. Other clients receive JSON text. Start with `seo_inspect_sitemap` on `https://www.submitnow.dev/sitemap.xml` for a read-only example. Direct calls to `indexnow_submit_urls` send immediately unless `dryRun: true` is set. Preview does not verify the public key file; use `indexnow_check_key` separately.
 
 ---
 

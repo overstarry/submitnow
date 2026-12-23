@@ -1038,24 +1038,32 @@
     "slug": "integrations/cli-and-mcp",
     "category": "integration",
     "platform": "CLI & MCP",
-    "title": "Automate IndexNow with CLI & MCP Server",
-    "description": "Run IndexNow key checks, sitemap-index extraction, and batched submissions from your terminal or directly inside AI coding agents via MCP.",
-    "summary": "Connect directly to submitnow’s hosted Streamable HTTP MCP endpoint (/mcp) or run the zero-dependency Node CLI and local stdio MCP server with Claude Code, Cursor, or Antigravity.",
+    "title": "Submit URLs to IndexNow with MCP Apps and the CLI",
+    "description": "Connect the submitnow MCP server to inspect sitemaps, test crawler access, trace redirects, and review IndexNow batches in chat. Use the CLI for automation.",
+    "summary": "Connect over hosted HTTP or local stdio, filter URLs and preview batches in MCP Apps, or automate IndexNow submissions with the CLI.",
     "keywords": [
+      "MCP Apps",
       "IndexNow CLI",
       "IndexNow MCP server",
       "Model Context Protocol IndexNow",
       "Claude Code SEO tool"
     ],
     "publishedAt": "2026-11-25",
-    "updatedAt": "2026-12-04",
+    "updatedAt": "2026-12-23",
     "sections": [
       {
-        "title": "Zero-dependency local CLI",
+        "title": "Try a read-only sitemap check in MCP Apps",
         "paragraphs": [
-          "The submitnow repository ships a standalone Node 22+ CLI at cli/submitnow.ts sharing the exact same SSRF guards, key-scope validation, sitemap-index parser, and auto-batching logic as the web UI."
+          "Starting with submitnow-mcp v2.4.0, clients that support MCP Apps can show five interactive views in English, Chinese, or Japanese. If you only see JSON text, check whether your client supports MCP Apps. All seven tools work without the views.",
+          "Choose either connection below, then try this prompt. The check needs no key and submits no URLs.",
+          "“Use seo_inspect_sitemap to inspect https://www.submitnow.dev/sitemap.xml and show the URL count for each directory. Do not submit any URLs.”"
         ],
-        "code": "# Generate a 48-char hex key and write <key>.txt\nnode cli/submitnow.ts generate-key --write\n\n# Verify a live key file publicly\nnode cli/submitnow.ts check-key --host www.example.com --key \"$INDEXNOW_KEY\"\n\n# Extract URLs modified in the last 7 days from a live sitemap index\nnode cli/submitnow.ts fetch-sitemap --url https://www.example.com/sitemap.xml --lastmod-days 7\n\n# Submit URLs (auto-chunks lists > 10,000)\nnode cli/submitnow.ts submit --key \"$INDEXNOW_KEY\" --urls https://www.example.com/post-1 https://www.example.com/post-2"
+        "links": [
+          {
+            "href": "https://modelcontextprotocol.io/extensions/apps/overview",
+            "label": "Official MCP Apps overview"
+          }
+        ]
       },
       {
         "title": "Connect via Hosted Streamable HTTP MCP (No Install)",
@@ -1065,11 +1073,55 @@
         "code": "# Claude Code\nclaude mcp add --transport http submitnow https://www.submitnow.dev/mcp\n\n# Or JSON client config\n{\n  \"mcpServers\": {\n    \"submitnow\": {\n      \"type\": \"http\",\n      \"url\": \"https://www.submitnow.dev/mcp\"\n    }\n  }\n}"
       },
       {
-        "title": "Connect via Local stdio MCP (npx submitnow-mcp — No Hosted Limits)",
+        "title": "Run the local stdio server with npx",
         "paragraphs": [
-          "Run submitnow-mcp locally over stdio JSON-RPC 2.0 via npx (or directly from mcp/server.ts) so agents in Claude Code, Cursor, or Antigravity can run unlimited key checks, sitemap fetches, and batched submissions locally."
+          "With Node.js 20 or later installed, add this configuration to your client. It starts the MCP server locally with npx, so submitnow’s hosted IP rate limits do not apply."
         ],
-        "code": "{\n  \"mcpServers\": {\n    \"submitnow\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"submitnow-mcp\"]\n    }\n  }\n}"
+        "code": "{\n  \"mcpServers\": {\n    \"submitnow\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"submitnow-mcp@2.4.0\"]\n    }\n  }\n}"
+      },
+      {
+        "title": "Filter URLs and diagnose crawling issues in chat",
+        "items": [
+          {
+            "title": "Select sitemap entries",
+            "description": "Filter by directory, keyword, or lastmod and select URLs across pages. seo_inspect_sitemap counts all matches, but only the returned sample is selectable (maxUrls defaults to 200). Use indexnow_fetch_sitemap to work with the entire list it returns."
+          },
+          {
+            "title": "Simulate crawler access",
+            "description": "In seo_check_robots, change the path or edit robots.txt locally to see which rules match nine search and AI crawlers. Your live site stays unchanged. If the live preview is truncated, recheck the path through your client."
+          },
+          {
+            "title": "Trace redirects",
+            "description": "Use seo_check_redirects to see the HTTP status and timing of each hop. Check whether the final page points to the expected canonical URL and whether it declares noindex."
+          }
+        ]
+      },
+      {
+        "title": "Preview and confirm an IndexNow submission",
+        "paragraphs": [
+          "Your client must allow the view to call tools for rechecks and submissions. If you call indexnow_submit_urls directly, set dryRun: true for a preview. Omitting dryRun or setting it to false sends immediately without waiting for in-app confirmation."
+        ],
+        "items": [
+          {
+            "title": "1. Choose URLs from a site you control",
+            "description": "Select URLs on one host, choose an endpoint, and enter your IndexNow key. Set keyLocation if the file is outside the default location. Use indexnow_check_key separately to verify the public key file."
+          },
+          {
+            "title": "2. Review the preview and confirm",
+            "description": "Your client sends the URLs and key to the MCP server to validate the host, protocol, and key scope. Preview does not contact a search engine or verify the public key file. Check the domain, endpoint, normalized URLs, and batch sizes. Tick the checkbox and confirm to submit."
+          },
+          {
+            "title": "3. Check the result before retrying",
+            "description": "After a partial failure, preview only the failed and unsent batches and confirm again. The app never retries automatically. If a timeout leaves delivery uncertain, check with the endpoint before retrying."
+          }
+        ]
+      },
+      {
+        "title": "Preview a submission with the local CLI",
+        "paragraphs": [
+          "Run these examples from the repository root with Node.js 26.x. Substitute your domain and set INDEXNOW_KEY to your key. The last command previews batches of up to 10,000 URLs. Remove --dry-run only when you are ready to send."
+        ],
+        "code": "# Generate a 48-char hex key and write <key>.txt\nnode cli/submitnow.ts generate-key --write\n\n# Verify a live key file publicly\nnode cli/submitnow.ts check-key --host www.example.com --key \"$INDEXNOW_KEY\"\n\n# Extract URLs modified in the last 7 days from a live sitemap index\nnode cli/submitnow.ts fetch-sitemap --url https://www.example.com/sitemap.xml --lastmod-days 7\n\n# Preview batches without submitting URLs\nnode cli/submitnow.ts submit --dry-run --key \"$INDEXNOW_KEY\" --urls https://www.example.com/post-1 https://www.example.com/post-2"
       },
       {
         "title": "Exposed MCP tools",
