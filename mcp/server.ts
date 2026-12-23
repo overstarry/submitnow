@@ -14,6 +14,21 @@ import {
   submitIndexNowBatches,
   verifyRemoteKeyFile,
 } from '../lib/indexnow-runtime.ts';
+import { appHtml } from './dist/apps.ts';
+
+const UI_EXTENSION = 'io.modelcontextprotocol/ui';
+const UI_MIME = 'text/html;profile=mcp-app';
+const views = {
+  seo_inspect_sitemap: 'sitemap',
+  indexnow_fetch_sitemap: 'urls',
+  seo_check_robots: 'robots',
+  seo_check_redirects: 'redirects',
+  indexnow_submit_urls: 'submission',
+};
+
+function ui(tool: keyof typeof views) {
+  return { ui: { resourceUri: `ui://submitnow/${views[tool]}.html` } };
+}
 
 export const SUPPORTED_PROTOCOL_VERSIONS = [
   '2025-06-18',
@@ -95,6 +110,7 @@ export const MCP_TOOLS = [
   },
   {
     name: 'indexnow_fetch_sitemap',
+    _meta: ui('indexnow_fetch_sitemap'),
     description:
       'Fetch a public XML sitemap, .xml.gz file, or nested sitemapindex with optional lastmod day filtering (SSRF-guarded).',
     inputSchema: {
@@ -122,8 +138,9 @@ export const MCP_TOOLS = [
   },
   {
     name: 'indexnow_submit_urls',
+    _meta: ui('indexnow_submit_urls'),
     description:
-      'Validate host, protocol, and subdirectory keyLocation scope, then submit same-host URLs (auto-chunked in 10,000-URL batches) to api.indexnow.org or a chosen search engine endpoint.',
+      'Validate host, protocol, and subdirectory keyLocation scope. Use dryRun: true for an interactive preview before submission. Omitting dryRun or setting it to false immediately sends same-host URLs in batches to the chosen IndexNow endpoint.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -167,6 +184,7 @@ export const MCP_TOOLS = [
   },
   {
     name: 'seo_inspect_sitemap',
+    _meta: ui('seo_inspect_sitemap'),
     description:
       'Inspect a public XML sitemap, .xml.gz file, or nested sitemapindex and return health diagnostics (mixed hosts, HTTPS coverage, lastmod completeness, top path sections, and IndexNow readiness warnings) plus a bounded list of entries (SSRF-guarded).',
     inputSchema: {
@@ -200,6 +218,7 @@ export const MCP_TOOLS = [
   },
   {
     name: 'seo_check_redirects',
+    _meta: ui('seo_check_redirects'),
     description:
       'Trace hop-by-hop HTTP redirects (up to 10 hops) under SSRF guards, detect redirect loops, temporary redirects, HTTP downgrades, and cross-host hops, and inspect HTML/HTTP canonical tags and X-Robots-Tag / meta robots noindex directives.',
     inputSchema: {
@@ -223,6 +242,7 @@ export const MCP_TOOLS = [
   },
   {
     name: 'seo_check_robots',
+    _meta: ui('seo_check_robots'),
     description:
       'Audit /robots.txt (live fetch or inline text) against 9 Search & AI crawlers (Bingbot, OAI-SearchBot, Googlebot, PerplexityBot, YandexBot, GPTBot, ClaudeBot, Applebot-Extended, CCBot) using RFC 9309 rules, inspect declared Sitemap directives, and check /llms.txt.',
     inputSchema: {
@@ -255,6 +275,21 @@ export const MCP_TOOLS = [
   },
 ] as const;
 
+const resources = MCP_TOOLS.flatMap(tool => '_meta' in tool ? [{
+  uri: tool._meta.ui.resourceUri,
+  name: tool.annotations.title,
+  mimeType: UI_MIME,
+  tool: tool.name,
+}] : []);
+
+function appResult(result: { ok: boolean } & Record<string, unknown>) {
+  return {
+    content: [{ type: 'text' as const, text: JSON.stringify(result, null, 2) }],
+    structuredContent: result,
+    isError: !result.ok,
+  };
+}
+
 function negotiateProtocolVersion(requested: unknown): string {
   if (
     typeof requested === 'string' &&
@@ -268,7 +303,11 @@ function negotiateProtocolVersion(requested: unknown): string {
 async function callTool(
   name: string,
   args: Record<string, unknown>
-): Promise<{ content: { type: 'text'; text: string }[]; isError?: boolean }> {
+): Promise<{
+  content: { type: 'text'; text: string }[];
+  structuredContent?: Record<string, unknown>;
+  isError?: boolean;
+}> {
   if (name === 'indexnow_generate_key') {
     const key = generateSecureKey();
     return {
@@ -304,10 +343,7 @@ async function callTool(
       maxAgeDays:
         typeof args.maxAgeDays === 'number' ? args.maxAgeDays : undefined,
     });
-    return {
-      content: [{ type: 'text', text: JSON.stringify(result, null, 2) }],
-      isError: !result.ok,
-    };
+    return appResult(result);
   }
 
   if (name === 'indexnow_submit_urls') {
@@ -324,10 +360,7 @@ async function callTool(
         typeof args.endpointId === 'string' ? args.endpointId : undefined,
       dryRun: Boolean(args.dryRun),
     });
-    return {
-      content: [{ type: 'text', text: JSON.stringify(result, null, 2) }],
-      isError: !result.ok,
-    };
+    return appResult(result);
   }
 
   if (name === 'seo_inspect_sitemap') {
@@ -337,20 +370,14 @@ async function callTool(
         typeof args.maxAgeDays === 'number' ? args.maxAgeDays : undefined,
       maxUrls: typeof args.maxUrls === 'number' ? args.maxUrls : undefined,
     });
-    return {
-      content: [{ type: 'text', text: JSON.stringify(result, null, 2) }],
-      isError: !result.ok,
-    };
+    return appResult(result);
   }
 
   if (name === 'seo_check_redirects') {
     const result = await inspectRedirectAndCanonical({
       url: String(args.url ?? ''),
     });
-    return {
-      content: [{ type: 'text', text: JSON.stringify(result, null, 2) }],
-      isError: !result.ok,
-    };
+    return appResult(result);
   }
 
   if (name === 'seo_check_robots') {
@@ -360,10 +387,7 @@ async function callTool(
       robotsTxt:
         typeof args.robotsTxt === 'string' ? args.robotsTxt : undefined,
     });
-    return {
-      content: [{ type: 'text', text: JSON.stringify(result, null, 2) }],
-      isError: !result.ok,
-    };
+    return appResult(result);
   }
 
   return {
@@ -395,12 +419,21 @@ export async function handleJsonRpcMessage(
     const protocolVersion = negotiateProtocolVersion(
       message.params?.protocolVersion
     );
+    const capabilities = message.params?.capabilities as {
+      extensions?: Record<string, { mimeTypes?: unknown }>;
+    } | undefined;
+    const types = capabilities?.extensions?.[UI_EXTENSION]?.mimeTypes;
+    const supportsUi = Array.isArray(types) && types.includes(UI_MIME);
     return {
       jsonrpc: '2.0',
       id,
       result: {
         protocolVersion,
-        capabilities: { tools: {} },
+        capabilities: {
+          tools: {},
+          resources: {},
+          ...(supportsUi && { extensions: { [UI_EXTENSION]: {} } }),
+        },
         serverInfo: SERVER_INFO,
       },
     };
@@ -410,6 +443,34 @@ export async function handleJsonRpcMessage(
     return { jsonrpc: '2.0', id, result: {} };
   }
 
+  if (message.method === 'resources/list') {
+    return { jsonrpc: '2.0', id, result: {
+      resources: resources.map(({ uri, name, mimeType }) => ({ uri, name, mimeType })),
+    } };
+  }
+
+  if (message.method === 'resources/templates/list') {
+    return { jsonrpc: '2.0', id, result: { resourceTemplates: [] } };
+  }
+
+  if (message.method === 'resources/read') {
+    const uri = message.params?.uri;
+    if (typeof uri !== 'string') {
+      return { jsonrpc: '2.0', id, error: { code: -32602, message: 'Expected a resource URI' } };
+    }
+    const resource = resources.find(item => item.uri === uri);
+    if (!resource) {
+      return { jsonrpc: '2.0', id, error: { code: -32002, message: 'Resource not found' } };
+    }
+    const text = appHtml.replace('data-tool=""', `data-tool="${resource.tool}"`);
+    return {
+      jsonrpc: '2.0',
+      id,
+      result: { contents: [{ uri, mimeType: UI_MIME, text }] },
+    };
+  }
+
+  // HTTP is stateless. Keep discovery stable across clients and always return text.
   if (message.method === 'tools/list') {
     return {
       jsonrpc: '2.0',

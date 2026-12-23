@@ -1,4 +1,33 @@
 {
+  "McpApps": {
+    "robots": "爬虫访问权限",
+    "redirects": "重定向与索引诊断",
+    "offline": "规则模拟",
+    "incomplete": "仅收到部分 robots.txt，无法在本地重新测试。",
+    "truncated": "robots.txt 内容不完整，请直接重新检查线上路径。",
+    "apply": "测试规则",
+    "reset": "重置",
+    "selected": "已选 {count} 条",
+    "selectAll": "全选筛选结果",
+    "clear": "清空选择",
+    "prepare": "准备提交",
+    "preview": "预检并预览",
+    "checking": "正在预检…",
+    "privacy": "预检会通过客户端将密钥和 URL 发送给 SubmitNow，不会提交至搜索引擎。",
+    "review": "当前仅为预览，确认后才会发送以下 URL。",
+    "readOnly": "仅预检，未提交。此客户端未提供提交所需的权限或输入。",
+    "verified": "我已核对目标域名、提交端点和 URL 列表",
+    "confirm": "确认提交",
+    "edit": "返回修改",
+    "batches": "{count} 条 URL · {batches} 个批次",
+    "dryRun": "预检通过",
+    "progress": "已受理 {accepted} 条 URL · 待核对 {remaining} 条 URL",
+    "accepted": "请求已受理，不代表页面已被收录。",
+    "uncertain": "无法确认是否已送达，请先核实接收端状态再重试。",
+    "remaining": "检查剩余 URL",
+    "failed": "在第 {batch} / {total} 批停止。",
+    "unavailable": "客户端未能完成此次请求。"
+  },
   "LanguageDetection": {
     "title": "语言建议",
     "description": "我们发现你的浏览器语言与当前站点语言不同，可以随时切换语言。",
@@ -1584,6 +1613,18 @@
         "submitnow sitemap viewer"
       ],
       "title": "XML Sitemap 查看与校验器",
+      "app": {
+        "title": "站点地图报告",
+        "refresh": "刷新",
+        "findings": "发现 {count} 类问题",
+        "partial": "检查结果不完整，部分站点地图或 URL 未能检查。",
+        "sample": "共匹配 {total} 条 URL，仅在前 {shown} 条中筛选。",
+        "summaryOnly": "当前只显示统计结果。将 maxUrls 设为正数即可查看 URL 明细。",
+        "empty": "指定时间范围内没有匹配的 URL。",
+        "missing": "缺少 lastmod",
+        "cancelled": "检查已取消。",
+        "error": "无法加载报告，请重新运行检查。"
+      },
       "description": "在线抓取远程 Sitemap（支持嵌套 sitemapindex 与 .xml.gz）或本地解析 XML 文件，全面体检主机一致性与 lastmod 覆盖率，按目录筛选并一键送入 IndexNow 提交。",
       "privacyNote": "本地上传与粘贴的 XML 完全在浏览器内解析；在线抓取通过 submitnow 无状态且带 SSRF 防护的服务端执行，不落盘、不存库。",
       "tabs": {

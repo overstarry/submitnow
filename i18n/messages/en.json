@@ -1,4 +1,33 @@
 {
+  "McpApps": {
+    "robots": "Crawler access",
+    "redirects": "Redirects & indexing",
+    "offline": "Rule simulation",
+    "incomplete": "Only part of robots.txt is available. Local testing is disabled.",
+    "truncated": "Partial robots.txt. Recheck the live path instead of editing this preview.",
+    "apply": "Test rules",
+    "reset": "Reset",
+    "selected": "Selected: {count}",
+    "selectAll": "Select filtered URLs",
+    "clear": "Clear selection",
+    "prepare": "Prepare submission",
+    "preview": "Check & preview",
+    "checking": "Checking…",
+    "privacy": "Preview sends your key and URLs through the host to SubmitNow, not to a search engine.",
+    "review": "Preview only. Confirm to send these URLs.",
+    "readOnly": "Preview only. The host did not provide the permission or inputs needed to submit.",
+    "verified": "I checked the domain, endpoint and URL list",
+    "confirm": "Confirm submission",
+    "edit": "Edit",
+    "batches": "URLs: {count} · Batches: {batches}",
+    "dryRun": "Dry run",
+    "progress": "URLs accepted: {accepted} · URLs to review: {remaining}",
+    "accepted": "Request accepted. This does not guarantee indexing.",
+    "uncertain": "Delivery unknown. Check the endpoint before retrying.",
+    "remaining": "Review remaining URLs",
+    "failed": "Stopped at batch {batch} of {total}.",
+    "unavailable": "The host could not complete this request."
+  },
   "LanguageDetection": {
     "title": "Language Suggestion",
     "description": "We noticed your browser language differs from the current site language. You can switch languages anytime.",
@@ -1584,6 +1613,18 @@
         "submitnow sitemap viewer"
       ],
       "title": "XML Sitemap Viewer & Validator",
+      "app": {
+        "title": "Sitemap report",
+        "refresh": "Refresh",
+        "findings": "Findings: {count}",
+        "partial": "Incomplete scan. Some sitemaps or URLs could not be checked.",
+        "sample": "Filters apply to the first {shown} of {total} matching URLs.",
+        "summaryOnly": "Summary only. Set maxUrls above 0 to browse URLs.",
+        "empty": "No URLs matched the requested time range.",
+        "missing": "Missing lastmod",
+        "cancelled": "Inspection cancelled.",
+        "error": "Could not load the report. Run the inspection again."
+      },
       "description": "Inspect live remote sitemaps (including nested sitemap indexes and .xml.gz) or local XML files, audit host and lastmod hygiene, filter by URL section, and hand off clean batches directly to IndexNow.",
       "privacyNote": "Uploaded and pasted XML files are parsed locally in your browser. Live sitemap fetches run through submitnow’s stateless SSRF-guarded server with zero database storage.",
       "tabs": {

@@ -46,6 +46,7 @@
     "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
+    "prebuild": "node ../../mcp/apps/build.mjs",
     "build": "tsc -p tsconfig.json && node -e \"const fs=require('node:fs');for(const f of ['dist/mcp/server.js','dist/cli/submitnow.js'])fs.chmodSync(f,0o755);\""
   }
 }

@@ -30,6 +30,18 @@ Add to Claude Code, Cursor, Windsurf, or Antigravity:
 }
 ```
 
+## Interactive reports and IndexNow submission
+
+[MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview) hosts can display these views over stdio or Streamable HTTP in English, Chinese or Japanese. Other hosts still receive JSON text. The views use the host to call tools and need no external web assets.
+
+- `seo_check_robots`: change the test path or edit the rules to simulate access for nine crawlers locally. Reset restores the original rules. If a live preview is truncated, recheck paths through the host instead of testing incomplete rules.
+- `seo_check_redirects`: follow the HTTP hops and inspect the final canonical URL, indexing directives and warnings.
+- `seo_inspect_sitemap` and `indexnow_fetch_sitemap`: filter by path, search term or `lastmod`, then select URLs across pages. Inspection statistics cover all matching URLs, but selection only covers returned entries (`maxUrls` defaults to 200 for inspection).
+
+To try the workflow, ask the host to inspect `https://www.submitnow.dev/sitemap.xml`. When the host allows tool calls, select URLs from a site you own, choose an endpoint, enter your key and preview the batches. Preview sends the inputs through the host to SubmitNow for validation. It does not contact the search engine or check the public key file. Review the domain, destination and normalized URLs, then confirm to submit. After a partial failure, review the failed and unsent batches and confirm again. If delivery is uncertain, check the endpoint first. The app never retries automatically.
+
+**Direct tool calls:** set `dryRun: true` on `indexnow_submit_urls` to open a preview. Omitting `dryRun` or setting it to `false` sends the request immediately, as before. The view then shows the result without resubmitting.
+
 ## Exposed MCP Tools
 
 | Tool | Description |

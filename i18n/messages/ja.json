@@ -1,4 +1,33 @@
 {
+  "McpApps": {
+    "robots": "クローラーのアクセス権",
+    "redirects": "リダイレクトとインデックス診断",
+    "offline": "ルールのシミュレーション",
+    "incomplete": "robots.txt が一部しかないため、ローカルで再テストできません。",
+    "truncated": "robots.txt は一部のみです。公開中のパスを再確認してください。",
+    "apply": "ルールをテスト",
+    "reset": "リセット",
+    "selected": "{count} 件を選択中",
+    "selectAll": "絞り込み結果をすべて選択",
+    "clear": "選択を解除",
+    "prepare": "送信の準備",
+    "preview": "検証とプレビュー",
+    "checking": "検証中…",
+    "privacy": "検証時にホスト経由でキーと URL を SubmitNow に渡します。検索エンジンにはまだ送信しません。",
+    "review": "プレビューです。確認後に以下の URL を送信します。",
+    "readOnly": "プレビューのみです。送信に必要な権限または入力がホストから提供されていません。",
+    "verified": "ドメイン、送信先、URL リストを確認しました",
+    "confirm": "確認して送信",
+    "edit": "編集に戻る",
+    "batches": "URL {count} 件 · {batches} バッチ",
+    "dryRun": "検証済み",
+    "progress": "受理済みの URL：{accepted} 件 · 要確認の URL：{remaining} 件",
+    "accepted": "リクエストは受理されました。インデックス登録を保証するものではありません。",
+    "uncertain": "送信結果が不明です。再試行する前に送信先を確認してください。",
+    "remaining": "残りの URL を確認",
+    "failed": "バッチ {batch} / {total} で停止しました。",
+    "unavailable": "ホストがリクエストを完了できませんでした。"
+  },
   "LanguageDetection": {
     "title": "言語の提案",
     "description": "ブラウザの言語が現在のサイト言語と異なるようです。いつでも言語を切り替えられます。",
@@ -1584,6 +1613,18 @@
         "submitnow sitemap viewer"
       ],
       "title": "XML サイトマップ ビューアー＆検証",
+      "app": {
+        "title": "サイトマップレポート",
+        "refresh": "更新",
+        "findings": "{count} 種類の問題",
+        "partial": "一部のサイトマップまたは URL を確認できませんでした。",
+        "sample": "該当する {total} 件のうち、先頭の {shown} 件が絞り込みの対象です。",
+        "summaryOnly": "集計のみ表示しています。URL 一覧を表示するには maxUrls を 1 以上にしてください。",
+        "empty": "指定期間に該当する URL はありません。",
+        "missing": "lastmod なし",
+        "cancelled": "検査をキャンセルしました。",
+        "error": "レポートを読み込めませんでした。もう一度検査してください。"
+      },
       "description": "公開中のサイトマップ（sitemapindex や .xml.gz を含む）またはローカル XML を解析し、ホスト一貫性と lastmod 品質を診断。パス階層で絞り込んで IndexNow に直接渡せます。",
       "privacyNote": "アップロードおよび貼り付け XML はブラウザ内で完結処理されます。公開 URL 取得は submitnow のステートレスかつ SSRF 保護されたサーバーで実行され、DB には保存されません。",
       "tabs": {

@@ -6,13 +6,14 @@
     "node": "26.x"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "prepare": "node mcp/apps/build.mjs",
+    "dev": "node mcp/apps/build.mjs && next dev",
+    "build": "node mcp/apps/build.mjs && next build",
     "start": "next start",
     "lint": "eslint .",
-    "test": "node --test tests/*.test.ts",
+    "test": "node mcp/apps/build.mjs && node --test tests/*.test.ts",
     "cli": "node cli/submitnow.ts",
-    "mcp": "node mcp/server.ts",
+    "mcp": "node mcp/apps/build.mjs && node mcp/server.ts",
     "build:mcp": "pnpm --dir packages/mcp build",
     "update:next": "pnpm i next@latest react@latest react-dom@latest @next/env@latest @types/react@latest @types/react-dom@latest"
   },
@@ -45,10 +46,12 @@
     "zustand": "^5.0.3"
   },
   "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.7.5",
     "@types/node": "^20",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "autoprefixer": "^10.4.19",
+    "esbuild": "^0.28.2",
     "eslint": "^9",
     "eslint-config-next": "16.0.0",
     "postcss": "^8.4.38",

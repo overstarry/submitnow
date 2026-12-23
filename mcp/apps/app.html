@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SubmitNow</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#fff, #151a1c);
+      --ink: light-dark(#16292a, #eff6f5);
+      --muted: light-dark(#556669, #adbfbe);
+      --line: light-dark(#dce6e5, #374446);
+      --wash: light-dark(#f5f8f8, #20292b);
+      --accent: light-dark(#06766e, #61dac9);
+      --mint: light-dark(#e4f6f2, #163c39);
+      --warning: light-dark(#924409, #ffc47a);
+      --amber: light-dark(#fff5e6, #3b2c1c);
+      font: 13px/1.5 system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      font-variant-numeric: tabular-nums;
+    }
+    :root[data-theme="dark"] { color-scheme: dark }
+    :root[data-theme="light"] { color-scheme: light }
+    * { box-sizing: border-box }
+    [hidden] { display: none !important }
+    body { max-width: 960px; margin: auto; padding: clamp(12px, 3vw, 24px) }
+    header, footer, #filters, button, #sections { display: flex; align-items: center; gap: 8px }
+    header > svg { width: 44px; flex: none; margin-left: -4px }
+    header div { min-width: 0; flex: 1 }
+    h1, p, dl, dd { margin: 0 }
+    h1 { font-size: 18px; letter-spacing: -.03em }
+    #source, dt, #sample, #count, th, #page { color: var(--muted); font-size: 12px }
+    #source, #sections span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+    button, input, select, textarea {
+      padding: 7px 11px; border: 1px solid var(--line); border-radius: 8px;
+      font: inherit; background: var(--bg); color: inherit; min-width: 0;
+    }
+    button, select, summary { cursor: pointer; font-weight: 500 }
+    button:hover:enabled, select:hover { background: var(--wash); border-color: var(--accent) }
+    button:disabled { cursor: default; opacity: .45 }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+    #refresh { flex: none; color: var(--accent) }
+    #status, #partial, details { margin-top: 14px; padding: 10px 13px; background: var(--wash); border-radius: 8px }
+    #status.error, #partial, details { color: var(--warning); background: var(--amber) }
+    ul { padding-left: 18px; margin: 6px 0 0 }
+    li + li { margin-top: 5px }
+    dl { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 18px; background: var(--wash); border-radius: 12px; padding: 14px 0 }
+    dl div { padding: 0 14px }
+    dl div + div { border-left: 1px solid var(--line) }
+    dd { font-size: 23px; font-weight: 650; letter-spacing: -.035em }
+    dd.accent { color: var(--accent) }
+    #sections { flex-wrap: wrap; margin: 10px 0 16px; gap: 6px }
+    #sections button { max-width: 100%; font-size: 12px; padding: 5px 9px }
+    #sections b { color: var(--accent) }
+    #sections button[aria-pressed="true"] { background: var(--mint); border-color: var(--accent) }
+    h2 { margin: 16px 0 0; font-size: 13px; font-weight: 600 }
+    #sample { margin: 10px 0 }
+    #filters { margin: 14px 0 10px }
+    label { display: block; flex: 1; min-width: 0 }
+    #filters label { position: relative }
+    #filters label svg { position: absolute; left: 11px; top: 10px; color: var(--muted) }
+    input, textarea, select { width: 100% }
+    #filters input { padding-left: 34px }
+    #filters select { width: auto }
+    input[type=checkbox] { width: 16px; height: 16px; vertical-align: middle; accent-color: #06766e; cursor: pointer; margin: 0 8px 0 0 }
+    textarea { display: block; resize: vertical; font: 12px/1.6 ui-monospace, monospace }
+    table { width: 100%; table-layout: fixed; border-spacing: 0; text-align: left }
+    th, td { padding: 8px 10px; overflow-wrap: anywhere }
+    th { background: var(--wash); font-weight: 500 }
+    #sitemap th:last-child { width: 28% }
+    #sitemap td label { display: flex; cursor: pointer }
+    #sitemap td input { flex: none; margin-top: 2px }
+    td { border-bottom: 1px solid var(--line) }
+    td + td { color: var(--muted); font-size: 12px }
+    td.warn { color: var(--warning) }
+    #empty { color: var(--muted); padding: 24px 0; text-align: center }
+    footer { margin-top: 12px; flex-wrap: wrap }
+    #count { margin-right: auto }
+    footer button { padding: 4px 10px; font-size: 16px }
+    .actions, .fields, .hop { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px }
+    .actions > span { margin-right: auto }
+    .fields { align-items: end }
+    .fields label { flex: 1 1 170px }
+    label > span { display: block; margin-bottom: 4px; font-weight: 500 }
+    .primary { background: #06665f; color: white; border-color: transparent }
+    .primary:hover:enabled { background: #084c48 }
+    .notice, .good, .warning, .panel { margin-top: 14px; border-radius: 10px; padding: 12px; background: var(--wash) }
+    .warning, .blocked { background: var(--amber); color: var(--warning) }
+    .good, .allowed { background: var(--mint); color: var(--accent) }
+    .badge { display: inline-block; border-radius: 6px; padding: 2px 8px; font-weight: 600; font-size: 12px }
+    .muted, small { color: var(--muted); font-size: 12px }
+    .panel, #diagnostics, #status, #submission { overflow-wrap: anywhere }
+    #diagnostics table { margin-top: 14px }
+    #diagnostics th:nth-child(2) { width: 22% }
+    #diagnostics th:first-child { width: 34% }
+    #diagnostics small { display: block }
+    #diagnostics details { background: var(--wash); color: inherit }
+    #diagnostics textarea, #submission label, #submission p, #diagnostics p + p { margin-top: 8px }
+    .hop { flex-wrap: nowrap; margin: 0; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line) }
+    .hop strong { flex: 1; font-weight: 500 }
+    .hop small { white-space: nowrap }
+    .signal { margin-top: 12px }
+    .signal b { display: block; color: var(--muted); font-size: 12px; margin-bottom: 2px }
+    #submission pre { padding: 10px; max-height: 180px; overflow: auto; white-space: pre-wrap; font-size: 12px; background: var(--wash); border-radius: 8px }
+    #submission .fields { margin: 0 }
+    #submission .primary { margin-left: auto }
+    #selection { font-size: 12px; border-top: 1px solid var(--line); padding-top: 12px }
+    #selection button { padding: 6px 9px }
+    @media (max-width: 520px) {
+      dl { grid-template-columns: repeat(2, 1fr); row-gap: 12px }
+      dl div:nth-child(3) { border-left: 0 }
+      dd { font-size: 20px }
+      #filters { flex-wrap: wrap }
+      #filters label, .fields label { flex-basis: 100% }
+      #filters select { width: 100% }
+      #sitemap th:last-child { width: 36% }
+      #selection > span { flex-basis: 100% }
+      .badge { padding: 2px 4px }
+      th, td { padding: 7px 5px }
+      #count { flex-basis: 100% }
+    }
+  </style>
+</head>
+<body data-tool="">
+  <header>
+    <!-- logo -->
+    <div><h1>SubmitNow</h1><p id="source"></p></div>
+    <button id="refresh" hidden>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10a8 8 0 1 0 0 5M20 4v6h-6"/></svg>
+      <span></span>
+    </button>
+  </header>
+  <p id="status" role="status">…</p>
+  <main id="sitemap" hidden>
+    <dl></dl>
+    <p id="partial" hidden></p>
+    <details><summary></summary><ul></ul></details>
+    <h2></h2>
+    <div id="sections"></div>
+    <p id="sample"></p>
+    <div id="filters">
+      <label>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search">
+      </label>
+      <select></select>
+    </div>
+    <table>
+      <thead><tr><th><input id="page-check" type="checkbox" hidden>URL</th><th>lastmod</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="empty"></p>
+    <footer>
+      <span role="status" id="count"></span>
+      <button id="prev">‹</button><span id="page"></span><button id="next">›</button>
+    </footer>
+    <div id="selection" class="actions" hidden>
+      <span role="status"></span><button id="all"></button><button id="clear"></button>
+      <button id="prepare" class="primary"></button>
+    </div>
+  </main>
+  <section id="diagnostics" hidden></section>
+  <section id="submission" hidden></section>
+  <!-- script -->
+</body>
+</html>

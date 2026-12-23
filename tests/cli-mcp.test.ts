@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import https from 'node:https';
 import path from 'node:path';
+import { PassThrough } from 'node:stream';
 import test from 'node:test';
 import { parseCliArgs } from '../cli/submitnow.ts';
 import {
@@ -14,6 +16,7 @@ import {
   handleMcpOptions,
   handleMcpPost,
 } from '../lib/mcp-http.ts';
+import { remainingUrls, reviewedDraft } from '../mcp/apps/preview.ts';
 import {
   handleJsonRpcMessage,
   MCP_TOOLS,
@@ -101,8 +104,10 @@ test('MCP server handles initialize, notifications, tools/list, and tools/call c
   const initResult = initRes.result as {
     protocolVersion: string;
     serverInfo: { name: string };
+    capabilities: { extensions?: unknown };
   };
   assert.equal(initResult.serverInfo.name, 'submitnow');
+  assert.equal(initResult.capabilities.extensions, undefined);
 
   // Notifications must not emit a response
   const notifRes = await handleJsonRpcMessage({
@@ -205,6 +210,7 @@ test('MCP server handles initialize, notifications, tools/list, and tools/call c
   const robotsResult = robotsRes.result as {
     isError?: boolean;
     content: { text: string }[];
+    structuredContent: unknown;
   };
   assert.equal(robotsResult.isError, false);
   const robotsPayload = JSON.parse(robotsResult.content[0].text) as {
@@ -213,6 +219,7 @@ test('MCP server handles initialize, notifications, tools/list, and tools/call c
     verdicts: { crawler: { id: string }; allowed: boolean }[];
   };
   assert.equal(robotsPayload.ok, true);
+  assert.deepEqual(robotsResult.structuredContent, robotsPayload);
   assert.deepEqual(robotsPayload.sitemaps, ['https://www.example.com/sitemap.xml']);
   assert.equal(
     robotsPayload.verdicts.find((v) => v.crawler.id === 'oaiSearchBot')?.allowed,
@@ -230,6 +237,124 @@ test('MCP server handles initialize, notifications, tools/list, and tools/call c
     method: 'nonexistent/method',
   });
   assert.equal(unknownRes?.error?.code, -32601);
+});
+
+async function rpc(method: string, params = {}) {
+  const response = await handleMcpPost(new Request('https://www.submitnow.dev/mcp', {
+    method: 'POST',
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
+  }));
+  assert.equal(response.status, 200);
+  return response.json();
+}
+
+test('MCP Apps hosts can discover and read the five self-contained tool views over HTTP', async () => {
+  const mimeType = 'text/html;profile=mcp-app';
+  const extension = 'io.modelcontextprotocol/ui';
+  const init = await rpc('initialize', {
+    capabilities: { extensions: { [extension]: { mimeTypes: [mimeType] } } },
+  });
+  assert.deepEqual(init.result.capabilities.extensions, { [extension]: {} });
+  assert.deepEqual(init.result.capabilities.resources, {});
+  const { tools } = (await rpc('tools/list')).result;
+  const uiTools = tools.filter((tool: { _meta?: unknown }) => tool._meta);
+  assert.deepEqual(uiTools.map((tool: { name: string }) => tool.name).sort(), [
+    'indexnow_fetch_sitemap', 'indexnow_submit_urls', 'seo_check_redirects', 'seo_check_robots', 'seo_inspect_sitemap',
+  ]);
+  const { resources } = (await rpc('resources/list')).result;
+  assert.equal(resources.length, uiTools.length);
+  for (const tool of uiTools) {
+    const uri = tool._meta.ui.resourceUri;
+    assert.match(uri, /^ui:\/\//);
+    assert.equal(resources.find((r: { uri: string }) => r.uri === uri)?.mimeType, mimeType);
+    const [resource] = (await rpc('resources/read', { uri })).result.contents;
+    assert.equal(resource.uri, uri);
+    assert.equal(resource.mimeType, mimeType);
+    assert.match(resource.text, /<!doctype html>/i);
+    assert.match(resource.text, /ui\/initialize/);
+    assert.ok(resource.text.includes(`data-tool="${tool.name}"`));
+    assert.doesNotMatch(resource.text, /<script[^>]+src=|<link[^>]+stylesheet/i);
+  }
+  assert.equal((await rpc('resources/read', { uri: 'file:///etc/passwd' })).error.code, -32002);
+  assert.equal((await rpc('resources/read')).error.code, -32602);
+});
+
+test('sitemap UI and text clients receive identical diagnostics even when the URL sample is capped', async (t) => {
+  t.mock.method(https, 'request', (_url: URL, _options: unknown, respond: (res: PassThrough) => void) => {
+    const response = Object.assign(new PassThrough(), { statusCode: 200, headers: {} });
+    respond(response);
+    response.end(`<urlset>
+      <url><loc>https://example.org/a</loc></url>
+      <url><loc>http://example.org/b</loc></url>
+    </urlset>`);
+    return new PassThrough();
+  });
+  const { result } = await rpc('tools/call', {
+    name: 'seo_inspect_sitemap',
+    arguments: { url: 'https://example.org/sitemap.xml', maxUrls: 1 },
+  });
+  const { content, structuredContent } = result;
+  assert.deepEqual(structuredContent, JSON.parse(content[0].text));
+  assert.equal(structuredContent.entries.length, 1);
+  assert.equal(structuredContent.health.totalUrls, 2);
+  assert.equal(structuredContent.health.httpCount, 1);
+  const fetched = await rpc('tools/call', {
+    name: 'indexnow_fetch_sitemap', arguments: { url: 'https://example.org/sitemap.xml' },
+  });
+  assert.deepEqual(fetched.result.structuredContent, JSON.parse(fetched.result.content[0].text));
+  assert.equal(fetched.result.structuredContent.entries.length, 2);
+});
+
+test('redirect view receives the same chain, canonical and noindex warnings as text clients', async (t) => {
+  t.mock.method(https, 'request', (url: URL, _options: unknown, respond: (res: PassThrough) => void) => {
+    const redirect = url.pathname === '/old';
+    const response = Object.assign(new PassThrough(), redirect
+      ? { statusCode: 301, headers: { location: '/new' } }
+      : { statusCode: 200, headers: { 'x-robots-tag': 'noindex', 'content-type': 'text/html' } });
+    respond(response);
+    response.end(redirect ? '' : '<link rel="canonical" href="/new">');
+    return new PassThrough();
+  });
+  const { result } = await rpc('tools/call', {
+    name: 'seo_check_redirects', arguments: { url: 'https://example.org/old' },
+  });
+  const report = result.structuredContent;
+  assert.deepEqual(report, JSON.parse(result.content[0].text));
+  assert.equal(report.redirectCount, 1);
+  assert.equal(report.signals.effectiveCanonical, 'https://example.org/new');
+  assert.ok(report.diagnostics.issues.includes('noindex_detected'));
+  assert.equal(report.diagnostics.readyForIndexNow, false);
+});
+
+test('submission review rejects mismatches and retries only failed and unsent batches', async (t) => {
+  const sent: string[][] = [];
+  t.mock.method(globalThis, 'fetch', async (_url: string, init: RequestInit) => {
+    sent.push(JSON.parse(String(init.body)).urlList);
+    return new Response(null, { status: sent.length === 2 ? 429 : 202 });
+  });
+  const urls = Array.from({ length: 20_001 }, (_, i) => `https://example.org/post/${i}`);
+  const draft = { urls: [urls[0], ...urls], key: generateSecureKey(), endpointId: 'bing' };
+  const name = 'indexnow_submit_urls';
+  const { result } = await rpc('tools/call', { name, arguments: { ...draft, dryRun: true } });
+  const preview = result.structuredContent;
+  assert.deepEqual(preview, JSON.parse(result.content[0].text));
+  assert.equal(sent.length, 0);
+  for (const changes of [
+    { dryRun: false }, { host: 'other.org' }, { endpointId: 'yep' }, { endpointUrl: 'https://other.org/' },
+    { submittedCount: urls.length + 1 }, { batches: [{ index: 1, count: urls.length, status: 0 }] },
+  ]) assert.equal(reviewedDraft(draft, { ...preview, ...changes }), null);
+  const reviewed = reviewedDraft(draft, preview);
+  assert.ok(reviewed);
+  assert.deepEqual(reviewed.urls, urls);
+  const failed = await rpc('tools/call', { name, arguments: { ...reviewed, dryRun: false } });
+  assert.deepEqual(failed.result.structuredContent, JSON.parse(failed.result.content[0].text));
+  assert.equal(failed.result.isError, true);
+  assert.deepEqual(sent, [urls.slice(0, 10_000), urls.slice(10_000, 20_000)]);
+  const failedBatch = failed.result.structuredContent.details.failedBatch;
+  assert.deepEqual(remainingUrls(reviewed.urls, preview.batches, failedBatch), urls.slice(10_000));
+  for (const invalid of [undefined, 0, 1.5, 4]) {
+    assert.equal(remainingUrls(urls, preview.batches, invalid), null);
+  }
 });
 
 test('Streamable HTTP MCP endpoint handles GET/OPTIONS/DELETE, handshake, notifications, batches, and rate limits', async () => {
