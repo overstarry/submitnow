@@ -40,7 +40,7 @@ export const DEFAULT_PROTOCOL_VERSION = '2025-03-26';
 
 export const SERVER_INFO = {
   name: 'submitnow',
-  version: '2.3.0',
+  version: '2.4.0',
 } as const;
 
 export type JsonRpcId = string | number | null;

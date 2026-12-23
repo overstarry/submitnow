@@ -1,11 +1,12 @@
 import { App } from '@modelcontextprotocol/ext-apps';
+import { version } from '../../packages/mcp/package.json';
 
 type Dictionary = typeof import('../../i18n/messages/en.json');
 type Messages = Pick<Dictionary, 'McpApps' | 'IndexNow'> &
   Pick<Dictionary['Tools'], 'sitemapViewer' | 'robotsTxtChecker' | 'redirectChecker'>;
 declare const MESSAGES: Record<string, Messages>;
 
-export const app = new App({ name: 'SubmitNow', version: '1.0.0' });
+export const app = new App({ name: 'SubmitNow', version });
 export const tool = document.body.dataset.tool!;
 export const canCall = () => Boolean(app.getHostCapabilities()?.serverTools);
 export const find = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!;

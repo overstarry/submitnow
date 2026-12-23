@@ -1,7 +1,7 @@
 {
   "name": "submitnow-mcp",
-  "version": "2.3.0",
-  "description": "Zero-dependency IndexNow, Sitemap, Redirect/Canonical & AI Crawler (robots.txt/llms.txt) MCP server and CLI from submitnow.dev",
+  "version": "2.4.0",
+  "description": "IndexNow MCP server and CLI with interactive MCP Apps for sitemaps, redirects, AI crawler access and batch submissions. No runtime dependencies.",
   "mcpName": "io.github.overstarry/submitnow",
   "type": "module",
   "license": "MIT",
@@ -16,6 +16,7 @@
   },
   "keywords": [
     "mcp",
+    "mcp-apps",
     "model-context-protocol",
     "mcp-server",
     "indexnow",
